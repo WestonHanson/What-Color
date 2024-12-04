@@ -7,6 +7,11 @@ To utilize the Color Detector Django API, from within the color_detector directo
 pip install -r requirements.txt
 ```
 
+Start Django development server in separate terminal, run:
+```
+python manage.py runserver
+```
+
 Provide an image to the API from disk, and then add a set of coordinates. Make a request to the API with the PowerShell command:
 ```
 Invoke-RestMethod -Method Post `
