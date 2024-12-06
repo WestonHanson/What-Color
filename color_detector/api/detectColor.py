@@ -48,16 +48,25 @@ def detect_color(request):
                 r, g, b, a = pixel
             else:
                 return JsonResponse({'error': 'Unsupported pixel format'}, status=500)
-
-            # Compute complementary color
-            comp_r = 255 - r
-            comp_g = 255 - g
-            comp_b = 255 - b
-
-            # Convert RGB to HSV
+            
+            # Normalize rgb to [0, 1]
             r_norm = r / 255.0
             g_norm = g / 255.0
             b_norm = b / 255.0
+
+            # Convert to HSV
+            h, s, v = colorsys.rgb_to_hsv(r_norm, g_norm, b_norm)
+
+            # Shift hue by 180 degrees and wrap
+            complement_hue = (h + 0.5) % 1.0
+
+            # Convert back to RGB
+            comp_r, comp_g, comp_b = colorsys.hsv_to_rgb(complement_hue, s, v)
+
+            # Denormalize back to 0-255 scale
+            comp_r, comp_g, comp_b  = (int(comp_r * 255)), (int(comp_g * 255)), (int(comp_b * 255))
+
+            # Convert RGB to HSV
             h, s, v = colorsys.rgb_to_hsv(r_norm, g_norm, b_norm)
 
             # Compute tertiary colors (rotate hue by +/-120 degrees)
@@ -72,6 +81,29 @@ def detect_color(request):
                 b_ter = int(round(b_ter * 255))
                 tertiary_colors.append('#{:02X}{:02X}{:02X}'.format(r_ter, g_ter, b_ter))
 
+            # Computer analogous colors
+            h, l, s = colorsys.rgb_to_hls(r_norm, g_norm, b_norm)
+            h = h * 360
+
+            h1 = (h + 30) % 360  # +30 degrees
+            h2 = (h - 30 + 360) % 360  # -30 degrees
+
+            # Find rgb from hsl
+            def hsl_to_rgb(h, s, l):
+                h = h / 360
+                r, g, b = colorsys.hls_to_rgb(h, l, s)  # Note: colorsys uses HLS
+                return int(round(r * 255)), int(round(g * 255)), int(round(b * 255))
+            
+            # Convert back to RGB
+            analogous_one_r, analogous_one_g, analogous_one_b = hsl_to_rgb(h1, s, l)
+            analogous_two_r, analogous_two_g, analogous_two_b = hsl_to_rgb(h2, s, l)
+
+            analogous_colors = []
+            analogous_colors.append('#{:02X}{:02X}{:02X}'.format(analogous_one_r, analogous_one_g, analogous_one_b))
+            analogous_colors.append('#{:02X}{:02X}{:02X}'.format(analogous_two_r, analogous_two_g, analogous_two_b))
+
+            print(analogous_colors)
+
             # Convert colors to hex
             original_hex = '#{:02X}{:02X}{:02X}'.format(r, g, b)
             comp_hex = '#{:02X}{:02X}{:02X}'.format(comp_r, comp_g, comp_b)
@@ -79,9 +111,9 @@ def detect_color(request):
             result = {
                 'original_color': original_hex,
                 'complementary_color': comp_hex,
-                'tertiary_colors': tertiary_colors
+                'tertiary_colors': tertiary_colors,
+                'analogous_colors': analogous_colors
             }
-
             return JsonResponse(result)
         except json.JSONDecodeError:
             return JsonResponse({'error': 'Invalid JSON input'}, status=400)
