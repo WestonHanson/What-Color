@@ -20,7 +20,7 @@ Invoke-RestMethod -Method Post `
 -Body '{"image_path": "C:\\Users\\pauls\\Documents\\Seattle Pacific University\\Autumn 2024\\Software Engineering\\WhatColor\\images\\shirts.jpg", "coordinate": {"x": 900, "y": 330}}'
 ```
 
-make a color comparison request - Provide and image to the API from disk, and then add a set of coordinates. Make a request to the API with the PowerShell Command:
+Make a color comparison request - Provide and image to the API from disk, and then add a set of coordinates. Make a request to the API with the PowerShell Command:
 ```
 Invoke-RestMethod -Method Post `                                                                                                
 >> -Uri http://localhost:8000/api/compare_color/ `
