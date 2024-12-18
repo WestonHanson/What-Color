@@ -59,28 +59,28 @@ const styles = StyleSheet.create({
   },
   email: {
     height: 50,
-    width: '90%', // Responsive width
+    width: '90%', 
     borderWidth: 1,
-    borderColor: '#000', // Light border color
-    borderRadius: 8, // Rounded corners
-    paddingHorizontal: 10, // Inner spacing
+    borderColor: '#000', 
+    borderRadius: 8, 
+    paddingHorizontal: 10, 
     fontSize: 16,
     color: '#000', // Text color
     marginBottom: 20,
   },
   password: {
     height: 50,
-    width: '90%', // Responsive width
+    width: '90%', 
     borderWidth: 1,
-    borderColor: '#000', // Light border color
-    borderRadius: 8, // Rounded corners
-    paddingHorizontal: 10, // Inner spacing
+    borderColor: '#000', 
+    borderRadius: 8, 
+    paddingHorizontal: 10, 
     fontSize: 16,
     color: '#000', // Text color
     marginBottom: 90,
   },
   buttonText: {
-    color: '#fff', // White text color
+    color: '#fff', 
     fontSize: 16,
     fontWeight: 'bold',
     borderColor: '#000',
