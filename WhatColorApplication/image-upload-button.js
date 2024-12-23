@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Image, Text, TouchableOpacity, Alert, Modal, StyleSheet } from 'react-native';
-import axios from 'axios';
+// import axios from 'axios';
 import * as ImagePicker from 'expo-image-picker';
-import Icon from 'react-native-vector-icons/Feather'; //https://github.com/oblador/react-native-vector-icons/blob/master/README.md
+// import Icon from 'react-native-vector-icons/Feather'; //https://github.com/oblador/react-native-vector-icons/blob/master/README.md
 
 const ImageButton = () => {
 
@@ -138,10 +138,12 @@ const styles = StyleSheet.create ({
         padding: 10,
         elevation: 2,
         marginVertical: 5,
-        backgroundColor: '#2196F3',
+        backgroundColor: 'white',
+        borderColor: 'black',
+        borderWidth: 0.4,
     },
     buttonClose: {
-    backgroundColor: '#f44336',
+        borderColor: 'black',
     },
 });
 
