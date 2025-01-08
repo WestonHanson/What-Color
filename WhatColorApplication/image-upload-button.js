@@ -10,7 +10,7 @@ const ImageButton = () => {
     const [cameraDecisionButtonVisible, setCameraDecisionButtonVisible] = useState(false);
     const [message, setMessage] = useState('');
     const [circleCoords, setCircleCoords] = useState('');
-    const [coordinates, setCoordinates] = useState({ x: 0, y: 0 });
+    const [coordinates, setCoordinates] = useState({ x: 0, y: 0 })
 
     const pickImage = async () => {
         console.log("Pick image test");
@@ -148,6 +148,20 @@ const ImageButton = () => {
                 <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
             </View>
             
+
+                            <TouchableOpacity 
+                                style={[styles.button, styles.buttonClose]}
+                                onPress={() => setCameraDecisionButtonVisible(!cameraDecisionButtonVisible)}
+                                >
+                                <Text>Cancel</Text>
+                            </TouchableOpacity>
+                        </View>
+                        
+                    </View>
+            </Modal>
+            
+            <Image source={{ uri: imageUri }} style={{ width: 300, height: 200, marginRight: 0, padding: 0}} />
+
         </View>
 
             
