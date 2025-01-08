@@ -11,7 +11,9 @@ Start Django development server in separate terminal, run:
 python manage.py runserver
 ```
 
+
 Make a color detection request - provide an image to the API from disk, and then add a set of coordinates. Make a request to the API with the PowerShell command:
+
 ```
 Invoke-RestMethod -Method Post `
 -Uri http://localhost:8000/api/detect_color/ `
