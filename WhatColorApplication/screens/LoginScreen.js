@@ -36,7 +36,7 @@ export default function LoginScreen() {
       />
 
       {/* Login Button */}
-      <TouchableOpacity style={styles.button} onPress={() => console.log('Log In button pressed')}>
+      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Image Upload')}>
         <Text style={styles.buttonText}>LOG IN</Text>
       </TouchableOpacity>
 
