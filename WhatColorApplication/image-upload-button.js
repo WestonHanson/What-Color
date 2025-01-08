@@ -8,6 +8,9 @@ const ImageButton = () => {
 
     const [imageUri, setImageUri] = useState(null);
     const [cameraDecisionButtonVisible, setCameraDecisionButtonVisible] = useState(false);
+    const [message, setMessage] = useState('');
+    const [circleCoords, setCircleCoords] = useState('');
+    const [coordinates, setCoordinates] = useState({ x: 0, y: 0 })
 
     const pickImage = async () => {
         console.log("Pick image test");
@@ -47,6 +50,59 @@ const ImageButton = () => {
         setCameraDecisionButtonVisible(true);
     };
 
+    // Function to process the selected image
+    const processImage = async () => {
+
+        console.log(`coord or cirlce: ${circleCoords}`)
+        console.log("Test line 1");
+        if (!imageUri) {
+            setMessage('Please select an image first.');
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('image', {
+            uri: imageUri,
+            type: 'image/jpeg',  // Adjust the type based on the image format (JPEG, PNG, etc.)
+            name: 'image.jpg',
+        });
+        formData.append('coordinates', JSON.stringify(coordinates))
+        formData.append('circle_or_coordinates', JSON.stringify(circleCoords))
+
+        try {
+            // const response = await axios.post('http://10.0.2.2:5000/process-image', formData, {
+            // headers: {
+            //     'Content-Type': 'multipart/form-data',
+            // },
+            // });
+            const response = await fetch("http://192.168.x.x:8000/api/detect_color/", {
+                method: "POST",
+                body: formData,
+            });
+
+            console.log("test 2");
+
+            // Log the response to check its contents
+            console.log("Response: ");
+            console.log(response.data);
+
+            if (response.status === 200) {
+                const { message, image_path } = response.data;
+                setMessage(message);  // Show the success message from Flask
+            }
+        } catch (error) {
+            setMessage('Error processing the image.');
+            console.error(error);
+        }
+    };
+
+    const getClickCoords = (event) => {
+        const { locationX, locationY } = event.nativeEvent;
+        setCoordinates({ x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) });
+        setCircleCoords('Coordinates');
+        console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
+    };
+
     return(
         <View style={{ alignItems: 'center'}}>
 
@@ -72,6 +128,27 @@ const ImageButton = () => {
                             <TouchableOpacity style={styles.button} onPress={pickImage}>
                                 <Text>Open Camera Roll</Text>
                             </TouchableOpacity>
+                            <TouchableOpacity style={[styles.button, styles.buttonClose]}>
+                                <Text>Cancel</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+
+            </Modal>
+
+            <View>
+                <TouchableOpacity
+                    onPress={(event) => {
+                        getClickCoords(event);
+                        processImage();
+                    }}
+                    >
+                <Image source={{ uri: imageUri }} style={{ width: 300, height: 200, marginRight: 0, padding: 0}} />
+                </TouchableOpacity>
+                <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
+            </View>
+            
+
                             <TouchableOpacity 
                                 style={[styles.button, styles.buttonClose]}
                                 onPress={() => setCameraDecisionButtonVisible(!cameraDecisionButtonVisible)}
@@ -84,6 +161,7 @@ const ImageButton = () => {
             </Modal>
             
             <Image source={{ uri: imageUri }} style={{ width: 300, height: 200, marginRight: 0, padding: 0}} />
+
         </View>
 
             
