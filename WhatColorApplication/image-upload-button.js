@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { View, Image, Text, TouchableOpacity, Alert, Modal, StyleSheet } from 'react-native';
-// import axios from 'axios';
+import axios from 'axios';
 import * as ImagePicker from 'expo-image-picker';
-// import Icon from 'react-native-vector-icons/Feather'; //https://github.com/oblador/react-native-vector-icons/blob/master/README.md
 
 const ImageButton = () => {
 
@@ -11,6 +10,8 @@ const ImageButton = () => {
     const [message, setMessage] = useState('');
     const [circleCoords, setCircleCoords] = useState('');
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 })
+
+    const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/user/createuser';
 
     const pickImage = async () => {
         console.log("Pick image test");
@@ -103,9 +104,54 @@ const ImageButton = () => {
         console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
     };
 
+    const getAPIFunction = async () => {
+        try {
+            const response = await axios.get(`${API_URL}`);
+            
+            // Log the full response to understand its structure
+            console.log('Full Response:', response.data);
+    
+            // Parse the nested body field
+            const body = JSON.parse(response.data.body);
+            const email = body.user.email;
+            const fullName = body.user.fullname;
+            const password = body.user.password;
+    
+            console.log('Email:', email);
+            console.log('Full Name:', fullName);
+            console.log('Password:', password);
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    };
+
+    const postAPIFunction = async () => {
+        const userInformation = {
+            email: 'Username',
+            fullname: 'Full Name',
+            password: 'passw0rd!',
+        };
+
+        const response = await axios.post(API_URL, userInformation)
+            .then(response => {
+                console.log('Response:', response.data);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            })
+    };
+    
+
     return(
         <View style={{ alignItems: 'center'}}>
 
+            
+            <TouchableOpacity 
+                onPress={postAPIFunction}
+                style={styles.plusButton}
+                >
+                <Text style={styles.iconStyle}>Test button</Text>
+            </TouchableOpacity>
             
             <TouchableOpacity 
                 onPress={cameraDecisionButton}
@@ -133,7 +179,6 @@ const ImageButton = () => {
                             </TouchableOpacity>
                         </View>
                     </View>
-
             </Modal>
 
             <View>
@@ -148,17 +193,6 @@ const ImageButton = () => {
                 <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
             </View>
             
-
-                            <TouchableOpacity 
-                                style={[styles.button, styles.buttonClose]}
-                                onPress={() => setCameraDecisionButtonVisible(!cameraDecisionButtonVisible)}
-                                >
-                                <Text>Cancel</Text>
-                            </TouchableOpacity>
-                        </View>
-                        
-                    </View>
-            </Modal>
             
             <Image source={{ uri: imageUri }} style={{ width: 300, height: 200, marginRight: 0, padding: 0}} />
 
