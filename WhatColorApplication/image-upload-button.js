@@ -11,7 +11,7 @@ const ImageButton = () => {
     const [circleCoords, setCircleCoords] = useState('');
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 })
 
-    const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/user/getuserinfo';
+    const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/user/createuser';
 
     const pickImage = async () => {
         console.log("Pick image test");
@@ -104,7 +104,7 @@ const ImageButton = () => {
         console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
     };
 
-    const testAPIFunction = async () => {
+    const getAPIFunction = async () => {
         try {
             const response = await axios.get(`${API_URL}`);
             
@@ -124,6 +124,22 @@ const ImageButton = () => {
             console.error('Error:', error);
         }
     };
+
+    const postAPIFunction = async () => {
+        const userInformation = {
+            email: 'Username',
+            fullname: 'Full Name',
+            password: 'passw0rd!',
+        };
+
+        const response = await axios.post(API_URL, userInformation)
+            .then(response => {
+                console.log('Response:', response.data);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            })
+    };
     
 
     return(
@@ -131,7 +147,7 @@ const ImageButton = () => {
 
             
             <TouchableOpacity 
-                onPress={testAPIFunction}
+                onPress={postAPIFunction}
                 style={styles.plusButton}
                 >
                 <Text style={styles.iconStyle}>Test button</Text>
