@@ -244,7 +244,5 @@ const styles = StyleSheet.create({
   errorMessageText: {
     fontWeight: 'bold',
   }
-
-  
 });
 
