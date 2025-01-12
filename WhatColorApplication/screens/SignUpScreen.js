@@ -1,6 +1,7 @@
-import React from 'react';
-import { View, Text, StyleSheet, Image, TextInput, TouchableOpacity } from 'react-native';
+import React, { useState} from 'react';
+import { View, Text, StyleSheet, Image, TextInput, TouchableOpacity, Modal } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation 
+import axios from 'axios';
 // Download using this:
 //npm install @react-navigation/native 
 //npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons react-native-async-storage/async-storage
@@ -10,6 +11,46 @@ import logo from '../assets/wclogo.png';
 
 export default function SignUpScreen() {
   const navigation = useNavigation();
+
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordMatch, setPasswordMatch] = useState(true);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/user/createuser'; //AWS API URL
+
+  // Function to send user sign up information to AWS
+  const postAPIFunction = async () => {
+
+    if (email == '' || fullName == '' || password == ''){
+      setErrorMessage('Required feild is empty');
+      setPasswordMatch(false);
+      return;
+    }
+
+    if (password !== confirmPassword) { // If passwords dont match
+      setErrorMessage('Passwords do not match');
+      setPasswordMatch(false);
+      return;
+    }
+    
+    const userInformation = {
+        email: email,
+        fullname: fullName,
+        password: password,
+    };
+
+    const response = await axios.post(API_URL, userInformation)
+        .then(response => {
+            console.log('Response:', response.data);
+            navigation.navigate('Welcome')
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        })
+  };
 
   return (
     <View style={styles.container}>
@@ -21,34 +62,42 @@ export default function SignUpScreen() {
 
      {/* Email Input */}
      <TextInput 
-     style={styles.name}
-     placeholder="Full Name"
-     placeholderTextColor="#000"
+      style={styles.name}
+      placeholder="Full Name"
+      placeholderTextColor="#000"
+      value={fullName}
+      onChangeText={text => setFullName(text)}
    />
      <TextInput 
-     style={styles.email}
-     placeholder="Email Address"
-     placeholderTextColor="#000"
+      style={styles.email}
+      placeholder="Email Address"
+      placeholderTextColor="#000"
+      value={email}
+      onChangeText={text => setEmail(text)}
    />
 
    {/* Password Input */}
    <TextInput 
-     style={styles.password}
-     placeholder="Password"
-     placeholderTextColor="#000"
-     secureTextEntry // This hides the password text
+      style={styles.password}
+      placeholder="Password"
+      placeholderTextColor="#000"
+      secureTextEntry // This hides the password text
+      value={password}
+      onChangeText={text => setPassword(text)}
    />
     <TextInput 
-     style={styles.confirm}
-     placeholder="Confirm Your Password"
-     placeholderTextColor="#000"
-     secureTextEntry // This hides the password text
+      style={styles.confirm}
+      placeholder="Confirm Your Password"
+      placeholderTextColor="#000"
+      secureTextEntry // This hides the password text
+      value={confirmPassword}
+      onChangeText={text => setConfirmPassword(text)}
    />
 
     {/* SIGNUP Button */}
-    <TouchableOpacity style={styles.signupbutton} onPress={() => navigation.navigate('Welcome')}>
-  <Text style={styles.signupbuttonText}>SIGN UP</Text>
-</TouchableOpacity>
+    <TouchableOpacity style={styles.signupbutton} onPress={postAPIFunction}>
+      <Text style={styles.signupbuttonText}>SIGN UP</Text>
+    </TouchableOpacity>
     
     {/* LOG IN Link */}
     <View style={styles.loginContainer}>
@@ -56,7 +105,23 @@ export default function SignUpScreen() {
         <TouchableOpacity onPress={() => navigation.navigate('Login')}>
           <Text style={styles.loginLink}>LOG IN Now</Text>
         </TouchableOpacity>
-      </View>
+    </View>
+
+    <Modal 
+      animationType = 'fade'
+      transparent = {true}
+      visible = {!passwordMatch}
+      onRequestClose={() => {setPasswordMatch(true);}}
+      >
+        <View style={styles.errorMessageOverlay}>
+          <View style={styles.errorMessageContent}>
+            <TouchableOpacity style={styles.button} onPress={() => setPasswordMatch(true)}>
+              <Text style={styles.errorMessageText}>{errorMessage}</Text>
+            </TouchableOpacity>
+          </View>
+          
+        </View>
+    </Modal>
 
    </View>
   );
@@ -155,6 +220,30 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginLeft: 5,
   },
+  errorMessageOverlay: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.15)',
+  },
+  errorMessageContent: {
+    margin: 20,
+    backgroundColor: 'white',
+    borderRadius: 20,
+    padding: 35,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {
+    width: 0,
+    height: 2, 
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  errorMessageText: {
+    fontWeight: 'bold',
+  }
 
   
 });
