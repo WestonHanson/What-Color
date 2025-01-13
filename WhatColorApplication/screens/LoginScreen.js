@@ -26,13 +26,13 @@ export default function LoginScreen() {
     console.log("Test function");
     
     const userInformation = {
-        email: email,
-        password: password,
+      email: email,
+      password: password
     };
 
     console.log(userInformation);
 
-    const response = await axios.get(API_URL, userInformation)
+    const response = await axios.post(API_URL, userInformation)
       .then(response => {
         console.log('Response:', response.data);
         if (response.data.statusCode == "200"){
