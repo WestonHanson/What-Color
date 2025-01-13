@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState} from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Modal } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation
+import axios from 'axios';
 // Download using this:
 //npm install @react-navigation/native 
 //npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons react-native-async-storage/async-storage
@@ -11,6 +12,74 @@ import logo from '../assets/wclogo.png';
 
 export default function LoginScreen() {
   const navigation = useNavigation(); // Initialize navigation
+
+  const [email, setEmail] = useState(''); // Initialize email variable
+  const [password, setPassword] = useState(''); // Initialize password variable
+  const [userExists, setUserExists] = useState(true); // Initialize userExists variable
+  const [errorMessage, setErrorMessage] = useState(''); // Initialize error message variable
+
+  const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/login'; //AWS API URL
+
+  // Function to send user login information to AWS
+  const getAPIFunction = async () => {
+
+    console.log("Test function");
+    
+    const userInformation = {
+      email: email,
+      password: password
+    };
+
+    console.log(userInformation);
+
+    const response = await axios.post(API_URL, userInformation)
+      .then(response => {
+        console.log('Response:', response.data);
+        if (response.data.statusCode == "200"){
+          console.log("Test 0");
+          console.log(response.data);
+          setUserExists(true);
+        } else if (response.data.statusCode == "401"){
+          console.log("Test 1");
+          setUserExists(false);
+          setErrorMessage("User does not exist");
+          return;
+        } else if (response.data.statusCode == "500"){
+          console.log("Test 3");
+          setUserExists(false);
+          setErrorMessage("Error in database");
+          return;
+        } else {
+          console.log("Test 2");
+          setUserExists(false);
+          setErrorMessage("Something went wrong");
+          return;
+        }
+      })
+      .catch(error => {
+          console.error('Error:', error);
+      })
+    // try {
+    //   const response = await axios.post(API_URL, userInformation);
+    //   console.log('Response:', response.data);
+    //   if (response.data.statusCode === "200") {
+    //       console.log("Test 0");
+    //       console.log(response.data);
+    //       setUserExists(true);
+    //   } else if (response.data.statusCode === "401") {
+    //       console.log("Test 1");
+    //       setUserExists(false);
+    //       setErrorMessage("User does not exist");
+    //   } else {
+    //       console.log("Test 2");
+    //       setUserExists(false);
+    //       setErrorMessage("Something went wrong");
+    //   }
+    //   } catch (error) {
+    //       console.error('Error:', error);
+    //       setErrorMessage("An error occurred while connecting to the server.");
+    //   }
+  };
 
   return (
     <View style={styles.container}>
@@ -25,6 +94,8 @@ export default function LoginScreen() {
         style={styles.email}
         placeholder="Email Address"
         placeholderTextColor="#000"
+        value={email}
+        onChangeText={text => setEmail(text)}
       />
 
       {/* Password Input */}
@@ -33,10 +104,12 @@ export default function LoginScreen() {
         placeholder="Password"
         placeholderTextColor="#000"
         secureTextEntry // CHECK FOR THIS!!!!!
+        value={password}
+        onChangeText={text => setPassword(text)}
       />
 
       {/* Login Button */}
-      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Image Upload')}>
+      <TouchableOpacity style={styles.button} onPress={getAPIFunction}>
         <Text style={styles.buttonText}>LOG IN</Text>
       </TouchableOpacity>
 
@@ -49,6 +122,22 @@ export default function LoginScreen() {
       </View>
 
       <StatusBar style="auto" />
+
+      <Modal // Error message pop up
+        animationType = 'fade'
+        transparent = {true}
+        visible = {!userExists}
+        onRequestClose={() => {setUserExists(true);}}
+        >
+          <View style={styles.errorMessageOverlay}>
+            <View style={styles.errorMessageContent}>
+              <TouchableOpacity style={styles.button} onPress={() => setUserExists(true)}>
+                <Text style={styles.errorMessageText}>{errorMessage}</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+      </Modal>
+
     </View>
   );
 }
@@ -121,4 +210,28 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginLeft: 5,
   },
+  errorMessageOverlay: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.15)',
+  },
+  errorMessageContent: {
+    margin: 20,
+    backgroundColor: 'white',
+    borderRadius: 20,
+    padding: 35,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {
+    width: 0,
+    height: 2, 
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  errorMessageText: {
+    fontWeight: 'bold',
+  }
 });
