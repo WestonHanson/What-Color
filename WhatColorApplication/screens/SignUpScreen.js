@@ -45,7 +45,7 @@ export default function SignUpScreen() {
     const response = await axios.post(API_URL, userInformation)
         .then(response => {
             console.log('Response:', response.data);
-            navigation.navigate('Welcome')
+            navigation.navigate('Welcome');
         })
         .catch(error => {
             console.error('Error:', error);
