@@ -59,26 +59,6 @@ export default function LoginScreen() {
       .catch(error => {
           console.error('Error:', error);
       })
-    // try {
-    //   const response = await axios.post(API_URL, userInformation);
-    //   console.log('Response:', response.data);
-    //   if (response.data.statusCode === "200") {
-    //       console.log("Test 0");
-    //       console.log(response.data);
-    //       setUserExists(true);
-    //   } else if (response.data.statusCode === "401") {
-    //       console.log("Test 1");
-    //       setUserExists(false);
-    //       setErrorMessage("User does not exist");
-    //   } else {
-    //       console.log("Test 2");
-    //       setUserExists(false);
-    //       setErrorMessage("Something went wrong");
-    //   }
-    //   } catch (error) {
-    //       console.error('Error:', error);
-    //       setErrorMessage("An error occurred while connecting to the server.");
-    //   }
   };
 
   return (
