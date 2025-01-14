@@ -8,7 +8,6 @@ const ImageButton = () => {
     const [imageUri, setImageUri] = useState(null);
     const [cameraDecisionButtonVisible, setCameraDecisionButtonVisible] = useState(false);
     const [message, setMessage] = useState('');
-    const [circleCoords, setCircleCoords] = useState('');
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 })
 
     const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/user/createuser';
@@ -53,9 +52,6 @@ const ImageButton = () => {
 
     // Function to process the selected image
     const processImage = async () => {
-
-        console.log(`coord or cirlce: ${circleCoords}`)
-        console.log("Test line 1");
         if (!imageUri) {
             setMessage('Please select an image first.');
             return;
@@ -68,14 +64,8 @@ const ImageButton = () => {
             name: 'image.jpg',
         });
         formData.append('coordinates', JSON.stringify(coordinates))
-        formData.append('circle_or_coordinates', JSON.stringify(circleCoords))
 
         try {
-            // const response = await axios.post('http://10.0.2.2:5000/process-image', formData, {
-            // headers: {
-            //     'Content-Type': 'multipart/form-data',
-            // },
-            // });
             const response = await fetch("http://192.168.x.x:8000/api/detect_color/", {
                 method: "POST",
                 body: formData,
@@ -100,58 +90,11 @@ const ImageButton = () => {
     const getClickCoords = (event) => {
         const { locationX, locationY } = event.nativeEvent;
         setCoordinates({ x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) });
-        setCircleCoords('Coordinates');
         console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
     };
 
-    const getAPIFunction = async () => {
-        try {
-            const response = await axios.get(`${API_URL}`);
-            
-            // Log the full response to understand its structure
-            console.log('Full Response:', response.data);
-    
-            // Parse the nested body field
-            const body = JSON.parse(response.data.body);
-            const email = body.user.email;
-            const fullName = body.user.fullname;
-            const password = body.user.password;
-    
-            console.log('Email:', email);
-            console.log('Full Name:', fullName);
-            console.log('Password:', password);
-        } catch (error) {
-            console.error('Error:', error);
-        }
-    };
-
-    const postAPIFunction = async () => {
-        const userInformation = {
-            email: 'Username',
-            fullname: 'Full Name',
-            password: 'passw0rd!',
-        };
-
-        const response = await axios.post(API_URL, userInformation)
-            .then(response => {
-                console.log('Response:', response.data);
-            })
-            .catch(error => {
-                console.error('Error:', error);
-            })
-    };
-    
-
     return(
         <View style={{ alignItems: 'center'}}>
-
-            
-            <TouchableOpacity 
-                onPress={postAPIFunction}
-                style={styles.plusButton}
-                >
-                <Text style={styles.iconStyle}>Test button</Text>
-            </TouchableOpacity>
             
             <TouchableOpacity 
                 onPress={cameraDecisionButton}
@@ -193,9 +136,6 @@ const ImageButton = () => {
                 <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
             </View>
             
-            
-            <Image source={{ uri: imageUri }} style={{ width: 300, height: 200, marginRight: 0, padding: 0}} />
-
         </View>
 
             
