@@ -6,6 +6,7 @@ import SignUpScreen from './screens/SignUpScreen';
 import WelcomeScreen from './screens/WelcomeScreen';
 import HomePageScreen from './screens/HomePageScreen';
 import HamburgerScreen from './screens/HamburgerScreen';
+import ColorDetectionPage from './screens/ColorDetectionPage';
 
 const Stack = createStackNavigator();
 
@@ -18,6 +19,7 @@ export default function App() {
         <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }}/>
         <Stack.Screen name="Home" component={HomePageScreen} options={{ headerShown: false }}/>
         <Stack.Screen name="Folder" component={HamburgerScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Color Detection" component={ColorDetectionPage} options={{ headerShown: false }} />
       </Stack.Navigator>
     </NavigationContainer>
   );
