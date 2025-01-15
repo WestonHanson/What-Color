@@ -39,7 +39,7 @@ export default function LoginScreen() {
           console.log("Test 0");
           console.log(response.data);
           setUserExists(true);
-          navigation.navigate('Image Upload');
+          navigation.navigate('Home');
         } else if (response.data.statusCode == "401"){
           console.log("Test 1");
           setUserExists(false);
