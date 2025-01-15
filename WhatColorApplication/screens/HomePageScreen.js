@@ -28,6 +28,8 @@ export default function HomePageScreen() {
           setImageUri(result.assets[0].uri);
         }
         setCameraDecisionButtonVisible(!cameraDecisionButtonVisible);
+        console.log(result.assets[0].uri)
+        navigation.navigate("Color Detection", { paramName: result.assets[0].uri });
     };
 
     const openCamera = async () => {
