@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'; // Import useNavigatio
 import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';  
 
-export default function LoginScreen() {
+export default function HomePageScreen() {
   const navigation = useNavigation(); // Initialize navigation
 
     const [imageUri, setImageUri] = useState(null);

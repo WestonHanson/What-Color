@@ -4,7 +4,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import LoginScreen from './screens/LoginScreen';
 import SignUpScreen from './screens/SignUpScreen';
 import WelcomeScreen from './screens/WelcomeScreen';
-import ImageUploadScreen from './screens/ImageUploadScreen';
+import HomePageScreen from './screens/HomePageScreen';
 import HamburgerScreen from './screens/HamburgerScreen';
 
 const Stack = createStackNavigator();
@@ -16,7 +16,7 @@ export default function App() {
         <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }}/>
         <Stack.Screen name="Sign Up" component={SignUpScreen} options={{ headerShown: false }}/>
         <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }}/>
-        <Stack.Screen name="Image Upload" component={ImageUploadScreen} options={{ headerShown: false }}/>
+        <Stack.Screen name="Home" component={HomePageScreen} options={{ headerShown: false }}/>
         <Stack.Screen name="Folder" component={HamburgerScreen} options={{ headerShown: false }} />
       </Stack.Navigator>
     </NavigationContainer>
