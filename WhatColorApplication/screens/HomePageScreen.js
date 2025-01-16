@@ -9,15 +9,11 @@ export default function HomePageScreen() {
   const navigation = useNavigation(); // Initialize navigation
 
     const [imageUri, setImageUri] = useState(null);
-    const [cameraDecisionButtonVisible, setCameraDecisionButtonVisible] = useState(false);
-    const [message, setMessage] = useState('');
-    const [coordinates, setCoordinates] = useState({ x: 0, y: 0 })
+    const [cameraDecisionButtonVisible, setCameraDecisionButtonVisible] = useState(false); // Variable to show modal the select way to upload image
 
-    const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/user/createuser';
-
+    // Function to upload image from photo gallary
     const pickImage = async () => {
-        console.log("Pick image test");
-        let result = await ImagePicker.launchImageLibraryAsync({
+        let result = await ImagePicker.launchImageLibraryAsync({ // Allows image to be picked from photo gallary
           mediaTypes: ImagePicker.MediaTypeOptions.Images,
           allowsEditing: true,
           aspect: [4, 3],
@@ -28,13 +24,13 @@ export default function HomePageScreen() {
           setImageUri(result.assets[0].uri);
         }
         setCameraDecisionButtonVisible(!cameraDecisionButtonVisible);
-        console.log(result.assets[0].uri)
-        navigation.navigate("Color Detection", { paramName: result.assets[0].uri });
+        navigation.navigate("Color Detection", { imageURI: result.assets[0].uri });
     };
 
+    // Function to upload image from taking a camera 
     const openCamera = async () => {
-        const { status } = await ImagePicker.requestCameraPermissionsAsync();
-        if (status === 'granted') {
+        const { status } = await ImagePicker.requestCameraPermissionsAsync(); // Allows image to be taken from camera
+        if (status === 'granted') { 
             let result = await ImagePicker.launchCameraAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
@@ -45,72 +41,30 @@ export default function HomePageScreen() {
             if (!result.canceled) {
             setImageUri(result.assets[0].uri);
             }
+            navigation.navigate("Color Detection", { imageURI: result.assets[0].uri });
         } else {
             console.log('Camera permission denied');
         }
         setCameraDecisionButtonVisible(!cameraDecisionButtonVisible);
     };
 
+    // Modulates the visibility of the modal to select way to upload image
     const cameraDecisionButton = async () => {
         setCameraDecisionButtonVisible(true);
     };
 
-    // Function to process the selected image
-    const processImage = async () => {
-        if (!imageUri) {
-            setMessage('Please select an image first.');
-            return;
-        }
-
-        const formData = new FormData();
-        formData.append('image', {
-            uri: imageUri,
-            type: 'image/jpeg',  // Adjust the type based on the image format (JPEG, PNG, etc.)
-            name: 'image.jpg',
-        });
-        formData.append('coordinates', JSON.stringify(coordinates))
-
-        try {
-            const response = await fetch("http://192.168.x.x:8000/api/detect_color/", {
-                method: "POST",
-                body: formData,
-            });
-
-            console.log("test 2");
-
-            // Log the response to check its contents
-            console.log("Response: ");
-            console.log(response.data);
-
-            if (response.status === 200) {
-                const { message, image_path } = response.data;
-                setMessage(message);  // Show the success message from Flask
-            }
-        } catch (error) {
-            setMessage('Error processing the image.');
-            console.error(error);
-        }
-    };
-
-    const getClickCoords = (event) => {
-        const { locationX, locationY } = event.nativeEvent;
-        setCoordinates({ x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) });
-        console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
-    };
-
     return(
       <View style={styles.container}>
-
         <View style={{ alignItems: 'center'}}>
             
-            <TouchableOpacity 
+            <TouchableOpacity // Upload button
                 onPress={cameraDecisionButton}
                 style={styles.plusButton}
                 >
                 <Text style={styles.iconStyle}>+</Text>
             </TouchableOpacity>
 
-            <Modal
+            <Modal // Modal to select way to upload image
                 animationType = 'fade'
                 transparent = {true}
                 visible = {cameraDecisionButtonVisible}
@@ -131,18 +85,6 @@ export default function HomePageScreen() {
                     </View>
             </Modal>
 
-            <View>
-                <TouchableOpacity
-                    onPress={(event) => {
-                        getClickCoords(event);
-                        processImage();
-                    }}
-                    >
-                <Image source={{ uri: imageUri }} style={{ width: 300, height: 200, marginRight: 0, padding: 0}} />
-                </TouchableOpacity>
-                <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
-            </View>
-            
         </View>
       </View>
     );
