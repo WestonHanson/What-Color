@@ -38,14 +38,15 @@ export default function HomePageScreen() {
             quality: 1,
             });
 
+            setCameraDecisionButtonVisible(!cameraDecisionButtonVisible);
+
             if (!result.canceled) {
-            setImageUri(result.assets[0].uri);
+                setImageUri(result.assets[0].uri);
+                navigation.navigate("Color Detection", { imageURI: result.assets[0].uri });
             }
-            navigation.navigate("Color Detection", { imageURI: result.assets[0].uri });
         } else {
             console.log('Camera permission denied');
         }
-        setCameraDecisionButtonVisible(!cameraDecisionButtonVisible);
     };
 
     // Modulates the visibility of the modal to select way to upload image
