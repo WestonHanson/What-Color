@@ -11,8 +11,10 @@ export default function ColorDetectionPage() {
 
     const route = useRoute(); // Uses route to get the URI sent in the parameter
     const { imageURI } = route.params || {}; // Sets image URI from parameters
-    const [message, setMessage] = useState(''); // Error or success message from API
+    const [errorMessage, setErrorMessage] = useState(''); // Initialize error message variable
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }) // Coordinate variable that will be sent to API
+
+    const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/color-detection'; //AWS API URL
 
     // Function that gets the coordinates from where user clicks on uploaded image
     const getClickCoordinate = (event) => {
@@ -21,39 +23,37 @@ export default function ColorDetectionPage() {
         console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
     };
 
-     // Function to process the selected image - sends image to API with coordinates and fetches the result
-     const processImageColors = async () => {
-        if (!imageURI) {
-            setMessage('Please select an image first.');
-            return;
-        }
+    // Function to process the selected image - sends image to API with coordinates and fetches the result
+    const processImageColors = async () => {
+        
+        const userInformation = {
+            url: imageURI,
+            coordinates:{
+                x: coordinates.x,
+                y: coordinates.y,
+            },
+        };
 
-        const formData = new FormData(); // Creates form data to send to AIP
-        formData.append('image', {
-            uri: imageURI,
-            type: 'image/jpeg',  // Adjust the type based on the image format
-            name: 'image.jpg',
-        });
-        formData.append('coordinates', JSON.stringify(coordinates))
+        console.log(userInformation);
 
-        try { // Calls API and sends form data
-            const response = await fetch("http://192.168.x.x:8000/api/detect_color/", {
-                method: "POST",
-                body: formData,
-            });
-
-            // Log the response to check its contents
-            console.log("Response: ");
-            console.log(response.data);
-
-            if (response.status === 200) {
-                const { message, image_path } = response.data;
-                setMessage(message);  // Show the success message from Flask
+        const response = await axios.post(API_URL, userInformation)
+        .then(response => {
+            console.log('Response:', response.data);
+            if (response.data.statusCode == "200"){
+            } else if (response.data.statusCode == "401"){
+                setErrorMessage("User does not exist");
+                return;
+            } else if (response.data.statusCode == "500"){
+                setErrorMessage("Error in database");
+                return;
+            } else {
+                setErrorMessage("Something went wrong");
+                return;
             }
-        } catch (error) {
-            setMessage('Error processing the image.');
-            console.error(error);
-        }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        })
     };
 
     return (
