@@ -133,7 +133,6 @@ const ImageButton = () => {
                     >
                 <Image source={{ uri: imageUri }} style={{ width: 300, height: 200, marginRight: 0, padding: 0}} />
                 </TouchableOpacity>
-                <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
             </View>
             
         </View>
