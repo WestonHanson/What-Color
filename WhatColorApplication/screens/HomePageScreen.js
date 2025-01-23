@@ -3,8 +3,8 @@ import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import ImageButton from '../image-upload-button';
 import logo from '../assets/wclogo.png';
-import folderIcon from '../assets/foldericon.png'; // Path to your folder icon
-import match from '../assets/match.jpg'; // Path to your match icon
+import folderIcon from '../assets/foldericon.png'; // Path to folder icon
+import match from '../assets/match.jpg'; // Path to match icon
 
 export default function HomepageScreen() {
     const navigation = useNavigation();
@@ -13,8 +13,6 @@ export default function HomepageScreen() {
         <View style={styles.container}>
             {/* Header */}
             <View style={styles.header}>
-                {/* Hamburger Menu */}
-               
 
                 {/* Logo */}
                 <View style={styles.logoContainer}>

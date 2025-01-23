@@ -32,7 +32,6 @@ export default function App() {
         <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Sign Up" component={SignUpScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: true }} />
-        {/* Use 'Main' instead of 'Home' to distinguish stack navigation */}
         <Stack.Screen name="Home" component={DrawerNavigator} options={{ headerShown: false }} />
       </Stack.Navigator>
     </NavigationContainer>

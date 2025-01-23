@@ -5,7 +5,7 @@ import { useNavigation, useRoute } from '@react-navigation/native'; // Import us
 import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';  
 import ImageButton from '../image-upload-button';
-import logo from '../assets/wclogo.png'; // Path to your logo
+import logo from '../assets/wclogo.png'; 
 
 
 export default function ColorDetectionPage() {
@@ -95,26 +95,14 @@ export default function ColorDetectionPage() {
   <Text style={styles.CompareButtonText}>COMPARE</Text>
 </TouchableOpacity>
 
- {/* Results Box */}
+        {/* Results Box */}
 
-
- 
-
-<View style={styles.resultBox}>
-<Text style={styles.resulttext}>RESULT</Text>
-            </View>
-        
-
-
-
-
-        {/* Coordinates */}
-        
-    </View>
-</View>
-
-
-
+         <View style={styles.resultBox}>
+            <Text style={styles.resulttext}>RESULT</Text>
+         </View>
+                                    
+       </View>
+     </View>
         
       );
 };
@@ -204,8 +192,8 @@ const styles = StyleSheet.create ({
         paddingVertical: 10,
     },
     iconStyle: {
-        color: 'black', // Set icon color to white or your preferred color
-        fontSize: 40, // Set icon size if needed
+        color: 'black', 
+        fontSize: 40, 
         padding: 0,
         margin: 0,
         textAlign: 'center',
