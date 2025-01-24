@@ -27,7 +27,7 @@ export default function LoginScreen() {
     
     const userInformation = {
       email: email,
-      password: password
+      password: email,
     };
 
     console.log(userInformation);
@@ -59,8 +59,49 @@ export default function LoginScreen() {
       })
       .catch(error => {
           console.error('Error:', error);
+          // For testing purposes - DELETE BEFORE UPLOADING
+          // navigation.navigate('Home');  
+          // End testing 
       })
   };
+
+  // const getAPIFunction = async () => {
+  //   console.log("Test function");
+  
+  //   const userInformation = {
+  //     email: email,
+  //     password: password,
+  //   };
+  
+  //   console.log("Payload:", userInformation);
+  
+  //   try {
+  //     const headers = { 'Content-Type': 'application/json' };
+  //     const response = await axios.post(API_URL, userInformation, { headers });
+  
+  //     console.log("Response:", response.data);
+  
+  //     if (response.data.statusCode === "200") {
+  //       setUserExists(true);
+  //       navigation.navigate("Home");
+  //     } else {
+  //       setUserExists(false);
+  //       setErrorMessage(response.data.message || "An error occurred");
+  //     }
+  //   } catch (error) {
+  //     if (error.response) {
+  //       console.error("Response data:", error.response.data);
+  //       console.error("Response status:", error.response.status);
+  //       setErrorMessage(error.response.data.message || "Request failed");
+  //     } else {
+  //       console.error("Error message:", error.message);
+  //       setErrorMessage("Something went wrong. Please try again.");
+  //     }
+  //     setUserExists(false);
+  //   }
+  // };
+  
+  
 
   return (
     <View style={styles.container}>
