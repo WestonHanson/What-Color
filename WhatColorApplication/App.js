@@ -1,14 +1,31 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
+import { createDrawerNavigator } from '@react-navigation/drawer';
 import LoginScreen from './screens/LoginScreen';
 import SignUpScreen from './screens/SignUpScreen';
 import WelcomeScreen from './screens/WelcomeScreen';
-import HomePageScreen from './screens/HomePageScreen';
-import HamburgerScreen from './screens/HamburgerScreen';
-import ColorDetectionScreen from './screens/ColorDetectionScreen';
+import CompareScreen from './screens/CompareScreen';
+import HomepageScreen from './screens/HomePageScreen';
+import DrawerContent from './components/DrawerContent'; // Custom drawer content
+import FolderScreen from './screens/FolderScreen';
+import ColorDetectionScreen from './screens/ColorDetectionScreen'
 
 const Stack = createStackNavigator();
+const Drawer = createDrawerNavigator();
+
+function DrawerNavigator() {
+  return (
+    <Drawer.Navigator
+      drawerContent={(props) => <DrawerContent {...props} />} // Custom drawer content
+    >
+      <Drawer.Screen name="Home" component={HomepageScreen} />
+      <Drawer.Screen name="Folder" component={FolderScreen} />
+      <Drawer.Screen name="Compare" component={CompareScreen} />
+      <Drawer.Screen name="Color Detection" component={ColorDetectionScreen} />
+    </Drawer.Navigator>
+  );
+}
 
 export default function App() {
   return (

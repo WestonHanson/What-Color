@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { View, Image, Text, TouchableOpacity, Alert, Modal, StyleSheet } from 'react-native';
+import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 import axios from 'axios';
 import * as ImagePicker from 'expo-image-picker';
 
 const ImageButton = () => {
+
+    const navigation = useNavigation(); // Initialize navigation
 
     const [imageUri, setImageUri] = useState(null);
     const [cameraDecisionButtonVisible, setCameraDecisionButtonVisible] = useState(false);
@@ -12,9 +15,9 @@ const ImageButton = () => {
 
     const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/user/createuser';
 
+    // Function to upload image from photo gallary
     const pickImage = async () => {
-        console.log("Pick image test");
-        let result = await ImagePicker.launchImageLibraryAsync({
+        let result = await ImagePicker.launchImageLibraryAsync({ // Allows image to be picked from photo gallary
           mediaTypes: ImagePicker.MediaTypeOptions.Images,
           allowsEditing: true,
           aspect: [4, 3],
@@ -25,6 +28,7 @@ const ImageButton = () => {
           setImageUri(result.assets[0].uri);
         }
         setCameraDecisionButtonVisible(!cameraDecisionButtonVisible);
+        navigation.navigate("Color Detection", { imageURI: result.assets[0].uri });
     };
 
     const openCamera = async () => {
@@ -51,47 +55,47 @@ const ImageButton = () => {
     };
 
     // Function to process the selected image
-    const processImage = async () => {
-        if (!imageUri) {
-            setMessage('Please select an image first.');
-            return;
-        }
+    // const processImage = async () => {
+    //     if (!imageUri) {
+    //         setMessage('Please select an image first.');
+    //         return;
+    //     }
 
-        const formData = new FormData();
-        formData.append('image', {
-            uri: imageUri,
-            type: 'image/jpeg',  // Adjust the type based on the image format (JPEG, PNG, etc.)
-            name: 'image.jpg',
-        });
-        formData.append('coordinates', JSON.stringify(coordinates))
+    //     const formData = new FormData();
+    //     formData.append('image', {
+    //         uri: imageUri,
+    //         type: 'image/jpeg',  // Adjust the type based on the image format (JPEG, PNG, etc.)
+    //         name: 'image.jpg',
+    //     });
+    //     formData.append('coordinates', JSON.stringify(coordinates))
 
-        try {
-            const response = await fetch("http://192.168.x.x:8000/api/detect_color/", {
-                method: "POST",
-                body: formData,
-            });
+    //     try {
+    //         const response = await fetch("http://192.168.x.x:8000/api/detect_color/", {
+    //             method: "POST",
+    //             body: formData,
+    //         });
 
-            console.log("test 2");
+    //         console.log("test 2");
 
-            // Log the response to check its contents
-            console.log("Response: ");
-            console.log(response.data);
+    //         // Log the response to check its contents
+    //         console.log("Response: ");
+    //         console.log(response.data);
 
-            if (response.status === 200) {
-                const { message, image_path } = response.data;
-                setMessage(message);  // Show the success message from Flask
-            }
-        } catch (error) {
-            setMessage('Error processing the image.');
-            console.error(error);
-        }
-    };
+    //         if (response.status === 200) {
+    //             const { message, image_path } = response.data;
+    //             setMessage(message);  // Show the success message from Flask
+    //         }
+    //     } catch (error) {
+    //         setMessage('Error processing the image.');
+    //         console.error(error);
+    //     }
+    // };
 
-    const getClickCoords = (event) => {
-        const { locationX, locationY } = event.nativeEvent;
-        setCoordinates({ x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) });
-        console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
-    };
+    // const getClickCoords = (event) => {
+    //     const { locationX, locationY } = event.nativeEvent;
+    //     setCoordinates({ x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) });
+    //     console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
+    // };
 
     return(
         <View style={{ alignItems: 'center'}}>
@@ -117,14 +121,17 @@ const ImageButton = () => {
                             <TouchableOpacity style={styles.button} onPress={pickImage}>
                                 <Text>Open Camera Roll</Text>
                             </TouchableOpacity>
-                            <TouchableOpacity style={[styles.button, styles.buttonClose]}>
+                            <TouchableOpacity 
+                                style={[styles.button, styles.buttonClose]}
+                                onPress={() => setCameraDecisionButtonVisible(false)}
+                                >
                                 <Text>Cancel</Text>
                             </TouchableOpacity>
                         </View>
                     </View>
             </Modal>
 
-            <View>
+            {/* <View>
                 <TouchableOpacity
                     onPress={(event) => {
                         getClickCoords(event);
@@ -133,9 +140,8 @@ const ImageButton = () => {
                     >
                 <Image source={{ uri: imageUri }} style={{ width: 300, height: 200, marginRight: 0, padding: 0}} />
                 </TouchableOpacity>
-                <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
-            </View>
-            
+            </View> */}
+
         </View>
 
             

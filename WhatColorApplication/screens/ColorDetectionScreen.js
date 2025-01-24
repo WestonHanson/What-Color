@@ -3,6 +3,8 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native'; // Import useNavigation
 import * as ImagePicker from 'expo-image-picker';
+
+import logo from '../assets/wclogo.png';
 import axios from 'axios';  
 
 export default function ColorDetectionPage() {
@@ -11,8 +13,10 @@ export default function ColorDetectionPage() {
 
     const route = useRoute(); // Uses route to get the URI sent in the parameter
     const { imageURI } = route.params || {}; // Sets image URI from parameters
-    const [message, setMessage] = useState(''); // Error or success message from API
+    const [errorMessage, setErrorMessage] = useState(''); // Initialize error message variable
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }) // Coordinate variable that will be sent to API
+
+    const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/color-detection'; //AWS API URL
 
     // Function that gets the coordinates from where user clicks on uploaded image
     const getClickCoordinate = (event) => {
@@ -21,53 +25,64 @@ export default function ColorDetectionPage() {
         console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
     };
 
-     // Function to process the selected image - sends image to API with coordinates and fetches the result
-     const processImageColors = async () => {
-        if (!imageURI) {
-            setMessage('Please select an image first.');
-            return;
-        }
+    // Function to process the selected image - sends image to API with coordinates and fetches the result
+    const processImageColors = async () => {
+        
+        const userInformation = {
+            url: imageURI,
+            coordinates:{
+                x: coordinates.x,
+                y: coordinates.y,
+            },
+        };
 
-        const formData = new FormData(); // Creates form data to send to AIP
-        formData.append('image', {
-            uri: imageURI,
-            type: 'image/jpeg',  // Adjust the type based on the image format
-            name: 'image.jpg',
-        });
-        formData.append('coordinates', JSON.stringify(coordinates))
+        console.log(userInformation);
 
-        try { // Calls API and sends form data
-            const response = await fetch("http://192.168.x.x:8000/api/detect_color/", {
-                method: "POST",
-                body: formData,
-            });
-
-            // Log the response to check its contents
-            console.log("Response: ");
-            console.log(response.data);
-
-            if (response.status === 200) {
-                const { message, image_path } = response.data;
-                setMessage(message);  // Show the success message from Flask
+        const response = await axios.post(API_URL, userInformation)
+        .then(response => {
+            console.log('Response:', response.data);
+            if (response.data.statusCode == "200"){
+            } else if (response.data.statusCode == "401"){
+                setErrorMessage("User does not exist");
+                return;
+            } else if (response.data.statusCode == "500"){
+                setErrorMessage("Error in database");
+                return;
+            } else {
+                setErrorMessage("Something went wrong");
+                return;
             }
-        } catch (error) {
-            setMessage('Error processing the image.');
-            console.error(error);
-        }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        })
     };
 
     return (
         <View style={styles.container}>
-            <View>
-                <TouchableOpacity // Uploaded image as a button so user can click it 
-                    onPress={(event) => {
-                        getClickCoordinate(event);
-                        processImageColors();
-                    }}
-                    >
-                <Image source={{ uri: imageURI }} style={{ width: 300, height: 200, marginRight: 0, padding: 0}} />
-                </TouchableOpacity>
-                <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
+
+            {/* Header */}
+            <View style={styles.header}>
+
+                {/* Logo */}
+                <View style={styles.logoContainer}>
+                    <Image source={logo} style={styles.logo} />
+                </View>
+            </View>
+
+            <View style={styles.contentContainer}>
+                <View style={styles.imageContainer}>
+                    <TouchableOpacity // Uploaded image as a button so user can click it 
+                        onPress={(event) => {
+                            getClickCoordinate(event);
+                            processImageColors();
+                        }}
+                        >
+                    <Image source={{ uri: imageURI }} style={styles.image} />
+                    </TouchableOpacity>
+                    <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
+                </View>
+
             </View>
         </View>
       );
@@ -76,29 +91,42 @@ export default function ColorDetectionPage() {
 const styles = StyleSheet.create ({ 
     container: {
         flex: 1,
-        backgroundColor: '#ffff',
+        backgroundColor: '#fff',
+        justifyContent: 'space-between',
+    },
+    header: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingHorizontal: 15,
+        borderBottomWidth: 1,
+        borderBottomColor: '#ccc',
+    },
+    logoContainer: {
+        flex: 1,
+        alignItems: 'center',
+    },
+    logo: {
+        width: 120,
+        height: 80,
+        resizeMode: 'contain',
+    },
+    hamburger: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        color: '#000',
+    },
+    contentContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    imageContainer: {
         alignItems: 'center',
         justifyContent: 'center',
-        paddingHorizontal: 20,
     },
-    plusButton: {
-        width: 70,
-        height: 70,
-        borderRadius: 70/2,
-        borderWidth: 1.5,
-        borderColor: 'black',
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#f1f1f1',
-        padding: 0,
-        margin: 0
-    },
-    iconStyle: {
-        color: 'black', // Set icon color to white or your preferred color
-        fontSize: 40, // Set icon size if needed
-        padding: 0,
-        margin: 0,
-        textAlign: 'center',
-        lineHeight: 44, 
+    image: {
+        width: 300,
+        height: 200,
     },
 });
