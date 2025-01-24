@@ -12,52 +12,6 @@ import axios from 'axios';
 export default function HomePageScreen() {
   const navigation = useNavigation(); // Initialize navigation
 
-    // const [imageUri, setImageUri] = useState(null);
-    // const [cameraDecisionButtonVisible, setCameraDecisionButtonVisible] = useState(false); // Variable to show modal the select way to upload image
-
-    // // Function to upload image from photo gallary
-    // const pickImage = async () => {
-    //     let result = await ImagePicker.launchImageLibraryAsync({ // Allows image to be picked from photo gallary
-    //       mediaTypes: ImagePicker.MediaTypeOptions.Images,
-    //       allowsEditing: true,
-    //       aspect: [4, 3],
-    //       quality: 1,
-    //     });
-      
-    //     if (!result.canceled) {
-    //       setImageUri(result.assets[0].uri);
-    //     }
-    //     setCameraDecisionButtonVisible(!cameraDecisionButtonVisible);
-    //     navigation.navigate("Color Detection", { imageURI: result.assets[0].uri });
-    // };
-
-    // // Function to upload image from taking a camera 
-    // const openCamera = async () => {
-    //     const { status } = await ImagePicker.requestCameraPermissionsAsync(); // Allows image to be taken from camera
-    //     if (status === 'granted') { 
-    //         let result = await ImagePicker.launchCameraAsync({
-    //         mediaTypes: ImagePicker.MediaTypeOptions.Images,
-    //         allowsEditing: true,
-    //         aspect: [4, 3],
-    //         quality: 1,
-    //         });
-
-    //         setCameraDecisionButtonVisible(!cameraDecisionButtonVisible);
-
-    //         if (!result.canceled) {
-    //             setImageUri(result.assets[0].uri);
-    //             navigation.navigate("Color Detection", { imageURI: result.assets[0].uri });
-    //         }
-    //     } else {
-    //         console.log('Camera permission denied');
-    //     }
-    // };
-
-    // // Modulates the visibility of the modal to select way to upload image
-    // const cameraDecisionButton = async () => {
-    //     setCameraDecisionButtonVisible(true);
-    // };
-
     return (
         <View style={styles.container}>
             {/* Header */}
