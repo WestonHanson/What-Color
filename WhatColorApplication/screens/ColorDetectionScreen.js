@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native'; // Import useNavigation
 import * as ImagePicker from 'expo-image-picker';
+import logo from '../assets/wclogo.png';
 import axios from 'axios';  
 
 export default function ColorDetectionPage() {
@@ -58,16 +59,27 @@ export default function ColorDetectionPage() {
 
     return (
         <View style={styles.container}>
-            <View>
-                <TouchableOpacity // Uploaded image as a button so user can click it 
-                    onPress={(event) => {
-                        getClickCoordinate(event);
-                        processImageColors();
-                    }}
-                    >
-                <Image source={{ uri: imageURI }} style={{ width: 300, height: 200, marginRight: 0, padding: 0}} />
-                </TouchableOpacity>
-                <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
+            {/* Header */}
+            <View style={styles.header}>
+
+                {/* Logo */}
+                <View style={styles.logoContainer}>
+                    <Image source={logo} style={styles.logo} />
+                </View>
+            </View>
+
+            <View style={styles.contentContainer}>
+                <View style={styles.imageContainer}>
+                    <TouchableOpacity // Uploaded image as a button so user can click it 
+                        onPress={(event) => {
+                            getClickCoordinate(event);
+                            processImageColors();
+                        }}
+                        >
+                    <Image source={{ uri: imageURI }} style={styles.image} />
+                    </TouchableOpacity>
+                    <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
+                </View>
             </View>
         </View>
       );
@@ -76,29 +88,42 @@ export default function ColorDetectionPage() {
 const styles = StyleSheet.create ({ 
     container: {
         flex: 1,
-        backgroundColor: '#ffff',
+        backgroundColor: '#fff',
+        justifyContent: 'space-between',
+    },
+    header: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingHorizontal: 15,
+        borderBottomWidth: 1,
+        borderBottomColor: '#ccc',
+    },
+    logoContainer: {
+        flex: 1,
+        alignItems: 'center',
+    },
+    logo: {
+        width: 120,
+        height: 80,
+        resizeMode: 'contain',
+    },
+    hamburger: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        color: '#000',
+    },
+    contentContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    imageContainer: {
         alignItems: 'center',
         justifyContent: 'center',
-        paddingHorizontal: 20,
     },
-    plusButton: {
-        width: 70,
-        height: 70,
-        borderRadius: 70/2,
-        borderWidth: 1.5,
-        borderColor: 'black',
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#f1f1f1',
-        padding: 0,
-        margin: 0
-    },
-    iconStyle: {
-        color: 'black', // Set icon color to white or your preferred color
-        fontSize: 40, // Set icon size if needed
-        padding: 0,
-        margin: 0,
-        textAlign: 'center',
-        lineHeight: 44, 
+    image: {
+        width: 300,
+        height: 200,
     },
 });

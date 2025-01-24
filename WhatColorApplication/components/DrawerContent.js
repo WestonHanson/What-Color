@@ -3,31 +3,42 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 export default function DrawerContent({ navigation }) {
-  const resetToLogin = () => {
-    navigation.reset({
-      index: 0,
-      routes: [{ name: 'Login' }],
-    });
-  };
-
   return (
     <View style={styles.drawerContainer}>
       {/* Menu Items */}
       <TouchableOpacity
         style={styles.menuItem}
-        onPress={() => navigation.navigate('Folder')}
+        onPress={() => navigation.navigate('Home')} // Navigate to Home
+      >
+        <Text style={styles.menuText}>Home</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.menuItem}
+        onPress={() => navigation.navigate('Compare')} // Navigate to Compare
+      >
+        <Text style={styles.menuText}>Compare</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.menuItem}
+        onPress={() => navigation.navigate('Folder')} // Navigate to Folder
       >
         <Text style={styles.menuText}>Folder</Text>
       </TouchableOpacity>
+
       <TouchableOpacity
         style={styles.menuItem}
-        onPress={() => navigation.navigate('Settings')}
+        onPress={() => navigation.navigate('Settings')} // Navigate to Settings
       >
         <Text style={styles.menuText}>Settings</Text>
       </TouchableOpacity>
 
       {/* Sign Out Button */}
-      <TouchableOpacity style={styles.signOutButton} onPress={resetToLogin}>
+      <TouchableOpacity
+        style={styles.signOutButton}
+        onPress={() => navigation.reset({ index: 0, routes: [{ name: 'Login' }] })} // Reset to Login screen
+      >
         <Text style={styles.signOutText}>Sign Out</Text>
       </TouchableOpacity>
     </View>
