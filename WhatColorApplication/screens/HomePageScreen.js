@@ -11,6 +11,8 @@ import axios from 'axios';
 
 export default function HomePageScreen() {
   const navigation = useNavigation(); // Initialize navigation
+  const [imageUri, setImageUri] = useState(null); // State to store the selected image URI
+
 
     return (
         <View style={styles.container}>
@@ -25,9 +27,9 @@ export default function HomePageScreen() {
 
             {/* Upload Button */}
             <View style={styles.uploadContainer}>
-                <ImageButton />
+                {/* <ImageButton detectColors={true} /> */}
+                <ImageButton detectColors={true} setImageUri={setImageUri} />
             </View>
-            
 
             {/* Footer */}
             <View style={styles.footer}>
