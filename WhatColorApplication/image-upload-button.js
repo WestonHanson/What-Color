@@ -4,11 +4,11 @@ import { useNavigation } from '@react-navigation/native'; // Import useNavigatio
 import axios from 'axios';
 import * as ImagePicker from 'expo-image-picker';
 
-const ImageButton = () => {
+const ImageButton = ({ detectColors, setImageUri  }) => {
 
     const navigation = useNavigation(); // Initialize navigation
 
-    const [imageUri, setImageUri] = useState(null);
+    // const [imageUri, setImageUri] = useState(null);
     const [cameraDecisionButtonVisible, setCameraDecisionButtonVisible] = useState(false);
     const [message, setMessage] = useState('');
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 })
@@ -25,10 +25,14 @@ const ImageButton = () => {
         });
       
         if (!result.canceled) {
-          setImageUri(result.assets[0].uri);
+            if (detectColors == true){
+                navigation.navigate("Color Detection", { imageURI: result.assets[0].uri });
+            } else {
+                console.log("Updating Parent State with URI:", result.assets[0].uri);
+                setImageUri(result.assets[0].uri);
+            }
         }
         setCameraDecisionButtonVisible(!cameraDecisionButtonVisible);
-        navigation.navigate("Color Detection", { imageURI: result.assets[0].uri });
     };
 
     const openCamera = async () => {
@@ -42,7 +46,7 @@ const ImageButton = () => {
             });
 
             if (!result.canceled) {
-            setImageUri(result.assets[0].uri);
+                setImageUri(result.assets[0].uri);
             }
         } else {
             console.log('Camera permission denied');

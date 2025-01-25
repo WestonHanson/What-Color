@@ -12,6 +12,9 @@ export default function ColorDetectionPage() {
 
     // Page after uploading an image from home page
 
+    const [imageUriTop, setImageUriTop] = useState(null); // State to store the selected image URI
+    const [imageUriBottom, setImageUriBottom] = useState(null); // State to store the selected image URI
+
     const route = useRoute(); // Uses route to get the URI sent in the parameter
     const { imageURI } = route.params || {}; // Sets image URI from parameters
     const [message, setMessage] = useState(''); // Error or success message from API
@@ -70,33 +73,80 @@ export default function ColorDetectionPage() {
 
             {/* Main Content */}
             <View>
-                <TouchableOpacity
-                    onPress={(event) => {
-                        getClickCoordinate(event);
-                        processImageColors();
-                    }}
-                >
-                    <Image source={{ uri: imageURI }} style={{ width: 300, height: 200 }} />
-                </TouchableOpacity>
 
                 {/* Buttons Row */}
 
                 <View style={styles.uploadContainer}>
-                    <ImageButton />
+                    <View style={styles.imageOneContainer}>
+                        {imageUriTop ? (
+                            <>
+                                <TouchableOpacity // Uploaded image as a button so user can click it 
+                                    onPress={(event) => {
+                                        getClickCoordinate(event);
+                                        processImageColors();
+                                    }}
+                                >
+                                    <Image source={{ uri: imageUriTop }} style={styles.imageOne} />
+                                </TouchableOpacity>
+                                <TouchableOpacity 
+                                    style={styles.resetButtonContainer}
+                                    onPress={() => setImageUriTop(null)}    
+                                >
+                                    <Text style={styles.resetText}>Reset Image One</Text>
+                                </TouchableOpacity>
+                        </>
+                        ) : (
+                            <ImageButton detectColors={false} setImageUri={setImageUriTop} />
+                        )}
+                    </View>
+
+
+                    <View style={styles.imageTwoContainer}>
+                        <View>
+                            {imageUriBottom ? (
+                                <>
+                                    <TouchableOpacity // Uploaded image as a button so user can click it 
+                                        onPress={(event) => {
+                                            getClickCoordinate(event);
+                                            processImageColors();
+                                        }}
+                                        >
+                                        <Image source={{ uri: imageUriBottom }} style={styles.imageTwo} />
+                                    </TouchableOpacity>
+                                    <TouchableOpacity 
+                                        style={styles.resetButtonContainer}
+                                        onPress={() => setImageUriBottom(null)}
+                                    >
+                                        <Text style={styles.resetText}>Reset Image Two</Text>
+                                    </TouchableOpacity>
+                                </>
+                            ) : (
+                                <ImageButton detectColors={false} setImageUri={setImageUriBottom} />
+                            )}
+                        </View>
+                    </View>
                 </View>
 
-                <View style={styles.uploadContainer2}>
-                    <ImageButton />
-                </View>
+                {/* <View style={styles.resetBoxContainer}>
+                    <View style={styles.resetButtonBox}>
+                        <TouchableOpacity style={styles.resetButton} onPress={() => setImageUriTop(null)}>
+                            <Text style={styles.CompareButtonText}>Reset Image One</Text>
+                        </TouchableOpacity>
 
-                <TouchableOpacity style={styles.CompareButton} onPress={() => navigation.navigate('Compare')}>
-                <Text style={styles.CompareButtonText}>COMPARE</Text>
+                        <TouchableOpacity style={styles.resetButton} onPress={() => setImageUriBottom(null)}>
+                            <Text style={styles.CompareButtonText}>Reset Image Two</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View> */}
+
+                <TouchableOpacity style={styles.CompareButton} onPress={() => console.log("Compare button pressed")}>
+                    <Text style={styles.CompareButtonText}>COMPARE</Text>
                 </TouchableOpacity>
 
                 {/* Results Box */}
 
                 <View style={styles.resultBox}>
-                    <Text style={styles.resulttext}>RESULT</Text>
+                    <Text style={styles.resultsText}>RESULT</Text>
                 </View>
                                                 
             </View>
@@ -137,18 +187,39 @@ const styles = StyleSheet.create ({
         left: 15,
     },
     uploadContainer: {
-        position: "absolute",
-        top: -200,
-        left: 0,
-        bottom: 0,
-        right: 0,
+        marginTop: 50,
+        marginBottom: 150,
     },
-    uploadContainer2: {
-        position: 'relative',
-        top: -150,
-        left: 5,
-        bottom: 0,
-        right: 0
+    imageOneContainer: {
+        alignItems: 'center', // Center the contents of this container
+        marginBottom: 20, // Add spacing between image one and other content
+        minHeight: 200, // Reserve space for the image or ImageButton
+        justifyContent: 'center', // Center the ImageButton vertically when the image is not present
+    },
+    imageTwoContainer: {
+        alignItems: 'center', // Center the contents of this container
+        marginTop: 10, // Add spacing between image two and other content
+        minHeight: 200, // Reserve space for the image or ImageButton
+        justifyContent: 'center', // Center the ImageButton vertically when the image is not present
+    },
+    resetButtonContainer: {
+        marginTop: 10, // Add space between the image and reset button
+    },
+    resetText: {
+        color: '#FF0000', // Customize as needed
+        fontSize: 16,
+        fontWeight: 'bold',
+        textAlign: 'center',
+    },
+    imageOne: {
+        width: 300,
+        height: 200,
+        resizeMode: 'cover', // Ensure the image fills the space proportionally
+    },
+    imageTwo: {
+        width: 300,
+        height: 200,
+        resizeMode: 'cover', // Ensure the image fills the space proportionally
     },
     CompareButton: {
         width: '30%',
@@ -157,7 +228,7 @@ const styles = StyleSheet.create ({
         alignItems: 'center',
         backgroundColor: '#000',
         borderRadius: 5,
-        marginBottom: 20,
+        marginBottom: -40,
         marginHorizontal:140,
         top: -90,
     },
@@ -165,9 +236,9 @@ const styles = StyleSheet.create ({
         color: '#fff',
         fontSize: 16,
         fontWeight: 'bold',
-      },
-      resultBox: {
-        height: 20,
+    },
+    resultBox: {
+        height: 40,
         backgroundColor: '#f1f1f1',
         justifyContent: 'center',
         alignItems: 'center',
@@ -176,24 +247,37 @@ const styles = StyleSheet.create ({
         borderColor: '#ccc',
     },
     resultsText: {
-        height:50,
         fontSize: 16,
         color: '#000',
         textAlign: 'center',
         paddingHorizontal: 10,
     },
-    footer: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        paddingHorizontal: 30,
-        paddingVertical: 10,
-    },
-    iconStyle: {
-        color: 'black', 
-        fontSize: 40, 
-        padding: 0,
-        margin: 0,
-        textAlign: 'center',
-        lineHeight: 44, 
-    },
+    // footer: {
+    //     flexDirection: 'row',
+    //     justifyContent: 'space-between',
+    //     paddingHorizontal: 30,
+    //     paddingVertical: 10,
+    // },
+    // iconStyle: {
+    //     color: 'black', 
+    //     fontSize: 40, 
+    //     padding: 0,
+    //     margin: 0,
+    //     textAlign: 'center',
+    //     lineHeight: 44, 
+    // },
+    // imageOne: {
+    //     width: 300,
+    //     height: 200,
+    //     top: 75,
+    //     left: 50,
+    //     marginBottom: -90,
+    // },
+    // imageTwo: {
+    //     width: 300,
+    //     height: 200,
+    //     top: 75,
+    //     left: 50,
+    //     marginBottom: 0,
+    // },
 });

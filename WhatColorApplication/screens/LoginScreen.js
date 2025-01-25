@@ -54,6 +54,7 @@ export default function LoginScreen() {
           console.log("Test 2");
           setUserExists(false);
           setErrorMessage("Something went wrong");
+          navigation.navigate('Home'); 
           return;
         }
       })
