@@ -35,6 +35,24 @@ export default function SignUpScreen() {
       setPasswordMatch(false);
       return;
     }
+
+    if (password.length < 8) {
+      setErrorMessage('Password must be at least 8 characters long');
+      setPasswordMatch(false);
+      return;
+    } if (!(/[!@#$%^&*()]/.test(password))){
+      setErrorMessage('Password must have a special character:\n !@#$%^&*()');
+      setPasswordMatch(false);
+      return;
+    } if (!(/[0-9]/.test(password))) {
+      setErrorMessage('Password must have at least one number');
+      setPasswordMatch(false);
+      return;
+    } if (!(/[A-Z]/.test(password))) {
+      setErrorMessage('Password must have a capital letter');
+      setPasswordMatch(false);
+      return;
+    }
     
     const userInformation = {
         email: email,
@@ -243,6 +261,7 @@ const styles = StyleSheet.create({
   },
   errorMessageText: {
     fontWeight: 'bold',
+    textAlign: 'center',
   }
 });
 
