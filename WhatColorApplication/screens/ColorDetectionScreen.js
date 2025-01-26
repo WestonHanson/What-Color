@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native'; // Import useNavigation
 import * as ImagePicker from 'expo-image-picker';
+
 import logo from '../assets/wclogo.png';
 import axios from 'axios';  
 
@@ -89,6 +90,7 @@ export default function ColorDetectionPage() {
 
     return (
         <View style={styles.container}>
+
             {/* Header */}
             <View style={styles.header}>
 
@@ -110,6 +112,7 @@ export default function ColorDetectionPage() {
                     </TouchableOpacity>
                     <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
                 </View>
+
             </View>
 
             {/* Testing upload to AIP */}
