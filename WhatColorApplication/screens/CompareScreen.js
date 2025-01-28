@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal,result } from 'react-native';
+import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal,result,ScrollView } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native'; // Import useNavigation
 import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';  
@@ -63,6 +63,11 @@ export default function ColorDetectionPage() {
     };
 
     return (
+        <ScrollView style={styles.scrollContainer}>
+
+
+
+
         <View style={styles.container}>
             {/* Header */}
             <View style={styles.header}>
@@ -75,6 +80,10 @@ export default function ColorDetectionPage() {
             <View>
 
                 {/* Buttons Row */}
+
+
+
+                
 
                 <View style={styles.uploadContainer}>
                     <View style={styles.imageOneContainer}>
@@ -151,7 +160,7 @@ export default function ColorDetectionPage() {
                                                 
             </View>
         </View>
-        
+        </ScrollView>
     );
 };
 
