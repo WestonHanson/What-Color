@@ -58,49 +58,6 @@ const ImageButton = ({ detectColors, setImageUri  }) => {
         setCameraDecisionButtonVisible(true);
     };
 
-    // Function to process the selected image
-    // const processImage = async () => {
-    //     if (!imageUri) {
-    //         setMessage('Please select an image first.');
-    //         return;
-    //     }
-
-    //     const formData = new FormData();
-    //     formData.append('image', {
-    //         uri: imageUri,
-    //         type: 'image/jpeg',  // Adjust the type based on the image format (JPEG, PNG, etc.)
-    //         name: 'image.jpg',
-    //     });
-    //     formData.append('coordinates', JSON.stringify(coordinates))
-
-    //     try {
-    //         const response = await fetch("http://192.168.x.x:8000/api/detect_color/", {
-    //             method: "POST",
-    //             body: formData,
-    //         });
-
-    //         console.log("test 2");
-
-    //         // Log the response to check its contents
-    //         console.log("Response: ");
-    //         console.log(response.data);
-
-    //         if (response.status === 200) {
-    //             const { message, image_path } = response.data;
-    //             setMessage(message);  // Show the success message from Flask
-    //         }
-    //     } catch (error) {
-    //         setMessage('Error processing the image.');
-    //         console.error(error);
-    //     }
-    // };
-
-    // const getClickCoords = (event) => {
-    //     const { locationX, locationY } = event.nativeEvent;
-    //     setCoordinates({ x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) });
-    //     console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
-    // };
-
     return(
         <View style={{ alignItems: 'center'}}>
             

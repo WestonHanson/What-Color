@@ -59,34 +59,64 @@ export default function ColorDetectionPage() {
     };
 
     // Test Function for uploading to API
-    const uploadFuncttion = async () => {
-        const uploadinfo = {
-            url: imageURI,
-        };
+    // const uploadFuncttion = async () => {
+    //     const uploadinfo = {
+    //         url: imageURI,
+    //     };
 
-        console.log(uploadinfo);
+    //     console.log(uploadinfo);
 
-        newAPIURL= "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload";
+    //     newAPIURL= "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload";
 
-        const response = await axios.post(newAPIURL, uploadinfo)
-        .then(response => {
-            console.log('Response:', response.data);
-            if (response.data.statusCode == "200"){
-            } else if (response.data.statusCode == "401"){
-                setErrorMessage("User does not exist");
-                return;
-            } else if (response.data.statusCode == "500"){
-                setErrorMessage("Error in database");
-                return;
-            } else {
-                setErrorMessage("Something went wrong");
-                return;
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        })
-    }
+    //     const response = await axios.post(newAPIURL, uploadinfo)
+    //     .then(response => {
+    //         console.log('Response:', response.data);
+    //         if (response.data.statusCode == "200"){
+    //         } else if (response.data.statusCode == "401"){
+    //             setErrorMessage("User does not exist");
+    //             return;
+    //         } else if (response.data.statusCode == "500"){
+    //             setErrorMessage("Error in database");
+    //             return;
+    //         } else {
+    //             setErrorMessage("Something went wrong");
+    //             return;
+    //         }
+    //     })
+    //     .catch(error => {
+    //         console.error('Error:', error);
+    //     })
+    // }
+
+    // Test Function for getting userinfo from API
+    // const getuserInfoFuncttion = async () => {
+    //     const userInfo = {
+    //         email: 'test',
+    //     };
+
+    //     console.log(userInfo);
+
+    //     infroAPI= "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/user-account-info";
+
+    //     const response = await axios.post(infroAPI, userInfo)
+    //     .then(response => {
+    //         console.log('Response:', response.data);
+    //         if (response.data.statusCode == "200"){
+    //         } else if (response.data.statusCode == "404"){
+    //             setErrorMessage("User does not exist");
+    //             return;
+    //         } else if (response.data.statusCode == "500"){
+    //             setErrorMessage("Error in database");
+    //             return;
+    //         } else {
+    //             setErrorMessage("Something went wrong");
+    //             return;
+    //         }
+    //     })
+    //     .catch(error => {
+    //         console.error('Error:', error);
+    //     })
+    // }
 
     return (
         <View style={styles.container}>
@@ -114,21 +144,6 @@ export default function ColorDetectionPage() {
                 </View>
 
             </View>
-
-            {/* Testing upload to AIP */}
-            <View style={styles.contentContainer}>
-                <View style={styles.imageContainer}>
-                    <TouchableOpacity // Uploaded image as a button so user can click it 
-                        onPress={(event) => {
-                            uploadFuncttion();
-                        }}
-                        >
-                    <Text>Upload</Text>
-                    </TouchableOpacity>
-                    
-                </View>
-            </View>
-            {/* End testing */}
         </View>
       );
 };
