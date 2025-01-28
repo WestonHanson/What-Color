@@ -65,9 +65,6 @@ export default function ColorDetectionPage() {
     return (
         <ScrollView style={styles.scrollContainer}>
 
-
-
-
         <View style={styles.container}>
             {/* Header */}
             <View style={styles.header}>

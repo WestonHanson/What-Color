@@ -146,7 +146,7 @@ export default function ColorDetectionPage() {
                
                
     
-                {/* ✅ Display color data if available, otherwise show instruction */}
+                {/*Display color data if available */}
                 {colorData ? (
                     <View style={styles.colorInfoContainer}>
                         <Text style={styles.colorName}>Name: {colorData.name}</Text>
@@ -157,20 +157,21 @@ export default function ColorDetectionPage() {
                 )}
             </View>
 
-                 {/* Name Input */}
-     
-      <TextInput 
-        style={styles.ExColorName}
-        placeholder="Name: Sky Blue"
-        placeholderTextColor="#000"
-      />
+        
+    {/* For Demo purposes only(Can delete Later.) */}
+        {/* Name Input */}
+        <TextInput 
+            style={styles.ExColorName}
+            placeholder="Name: Sky Blue"
+            placeholderTextColor="#000"
+        />
 
-      {/* HEX Input */}
-      <TextInput 
-        style={styles.ExColorHex}
-        placeholder="HEX: #1DDEFF"
-        placeholderTextColor="#000"
-      />
+        {/* HEX Input */}
+        <TextInput 
+            style={styles.ExColorHex}
+            placeholder="HEX: #1DDEFF"
+            placeholderTextColor="#000"
+        />
 
             <TouchableOpacity style={styles.SaveButton} onPress={() => console.log("Save button pressed")}>
                     <Text style={styles.SaveButtonText}>Save</Text>
