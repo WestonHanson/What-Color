@@ -19,7 +19,7 @@ export default function SignUpScreen() {
   const [passwordMatch, setPasswordMatch] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/signup'; //AWS API URL
+  const API_URL = 'https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/signup'; //AWS API URL
 
   // Function to send user sign up information to AWS
   const postAPIFunction = async () => {
