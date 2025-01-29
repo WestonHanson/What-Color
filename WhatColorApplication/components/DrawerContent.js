@@ -34,6 +34,14 @@ export default function DrawerContent({ navigation }) {
         <Text style={styles.menuText}>Settings</Text>
       </TouchableOpacity>
 
+          {/* Color detection */}
+          <TouchableOpacity
+        style={styles.menuItem}
+        onPress={() => navigation.navigate('Color Detection')} // Navigate to Compare
+      >
+        <Text style={styles.menuText}>Color Detection</Text>
+      </TouchableOpacity>
+
       {/* Sign Out Button */}
       <TouchableOpacity
         style={styles.signOutButton}
@@ -41,6 +49,9 @@ export default function DrawerContent({ navigation }) {
       >
         <Text style={styles.signOutText}>Sign Out</Text>
       </TouchableOpacity>
+
+
+
     </View>
   );
 }

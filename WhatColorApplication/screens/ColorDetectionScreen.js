@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal } from 'react-native';
+import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal} from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native'; // Import useNavigation
 import * as ImagePicker from 'expo-image-picker';
 
@@ -14,7 +14,8 @@ export default function ColorDetectionPage() {
     const route = useRoute(); // Uses route to get the URI sent in the parameter
     const { imageURI } = route.params || {}; // Sets image URI from parameters
     const [errorMessage, setErrorMessage] = useState(''); // Initialize error message variable
-    const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }) // Coordinate variable that will be sent to API
+    const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }); // Coordinate variable that will be sent to API
+    const [colorData, setColorData] = useState(null)
 
     const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/color-detection'; //AWS API URL
 
@@ -42,6 +43,7 @@ export default function ColorDetectionPage() {
         .then(response => {
             console.log('Response:', response.data);
             if (response.data.statusCode == "200"){
+                setColorData(response.data.color);
             } else if (response.data.statusCode == "401"){
                 setErrorMessage("User does not exist");
                 return;
@@ -120,73 +122,164 @@ export default function ColorDetectionPage() {
 
     return (
         <View style={styles.container}>
-
+    
             {/* Header */}
             <View style={styles.header}>
-
-                {/* Logo */}
                 <View style={styles.logoContainer}>
                     <Image source={logo} style={styles.logo} />
                 </View>
             </View>
-
+    
             <View style={styles.contentContainer}>
                 <View style={styles.imageContainer}>
-                    <TouchableOpacity // Uploaded image as a button so user can click it 
+                    <TouchableOpacity
                         onPress={(event) => {
                             getClickCoordinate(event);
                             processImageColors();
                         }}
-                        >
-                    <Image source={{ uri: imageURI }} style={styles.image} />
+                    >
+                        <Image source={{ uri: imageURI }} style={styles.image} />
                     </TouchableOpacity>
-                    <Text>Coordinates: ({coordinates.x.toFixed(2)}, {coordinates.y.toFixed(2)})</Text>
+                    
                 </View>
-
+    
+               
+               
+    
+                {/*Display color data if available */}
+                {colorData ? (
+                    <View style={styles.colorInfoContainer}>
+                        <Text style={styles.colorName}>Name: {colorData.name}</Text>
+                        <Text style={styles.hexCode}>HEX: {colorData.hex}</Text>
+                    </View>
+                ) : (
+                    !errorMessage && <Text style={styles.infoText}>Click on the image to detect color</Text>
+                )}
             </View>
-        </View>
-      );
-};
 
-const styles = StyleSheet.create ({ 
-    container: {
-        flex: 1,
-        backgroundColor: '#fff',
-        justifyContent: 'space-between',
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 15,
-        borderBottomWidth: 1,
-        borderBottomColor: '#ccc',
-    },
-    logoContainer: {
-        flex: 1,
-        alignItems: 'center',
-    },
-    logo: {
-        width: 120,
-        height: 80,
-        resizeMode: 'contain',
-    },
-    hamburger: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        color: '#000',
-    },
-    contentContainer: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    imageContainer: {
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    image: {
-        width: 300,
-        height: 200,
-    },
+        
+    {/* For Demo purposes only(Can delete Later.) */}
+        {/* Name Input */}
+        <TextInput 
+            style={styles.ExColorName}
+            placeholder="Name: Sky Blue"
+            placeholderTextColor="#000"
+        />
+
+        {/* HEX Input */}
+        <TextInput 
+            style={styles.ExColorHex}
+            placeholder="HEX: #1DDEFF"
+            placeholderTextColor="#000"
+        />
+
+            <TouchableOpacity style={styles.SaveButton} onPress={() => console.log("Save button pressed")}>
+                    <Text style={styles.SaveButtonText}>Save</Text>
+                </TouchableOpacity>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({ 
+        container: {
+            flex: 1,
+            backgroundColor: '#fff',
+            justifyContent: 'space-between',
+        },
+        header: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: 15,
+            borderBottomWidth: 1,
+            borderBottomColor: '#ccc',
+        },
+        logoContainer: {
+            flex: 1,
+            alignItems: 'center',
+        },
+        logo: {
+            width: 120,
+            height: 80,
+            resizeMode: 'contain',
+        },
+        hamburger: {
+            fontSize: 24,
+            fontWeight: 'bold',
+            color: '#000',
+        },
+        contentContainer: {
+            flex: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+        },
+        imageContainer: {
+            alignItems: 'center',
+            justifyContent: 'center',
+        },
+        image: {
+            width: 300,
+            height: 200,
+        },
+        colorInfoContainer: { 
+            backgroundColor: '#fff',
+            padding: 20,
+            borderRadius: 10,
+            alignItems: 'center',
+            marginTop: 50,
+        },
+        colorName: {
+            fontSize: 18,
+            fontWeight: 'bold',
+        },
+        hexCode: {
+            fontSize: 16,
+            color: '#333',
+        },
+        SaveButton: {
+            width: '30%',
+            height: 50,
+            justifyContent: 'center',
+            alignItems: 'center',
+            backgroundColor: '#000',
+            borderRadius: 5,
+            marginBottom: -70,
+            marginHorizontal:140,
+            top: -90,
+        },
+        ExColorName: {
+            height: 50,
+            width: '50%', 
+            borderWidth: 1,
+            borderColor: '#000', 
+            borderRadius: 8, 
+            paddingHorizontal: 10, 
+            fontSize: 16,
+            color: '#000',
+            marginBottom: 20,
+            marginHorizontal:20,
+            fontWeight: 'bold',
+          },
+          ExColorHex: {
+            height: 50,
+            width: '50%', 
+            borderWidth: 1,
+            borderColor: '#000', 
+            borderRadius: 8, 
+            paddingHorizontal: 10, 
+            fontSize: 16,
+            color: '#000',
+            marginBottom: 120,
+            marginHorizontal:20,
+            fontWeight: 'bold',
+          },
+        SaveButtonText: {
+            color: '#fff',
+            fontSize: 26,
+            fontWeight: 'bold',
+        },
+    
+        
+
+
 });
