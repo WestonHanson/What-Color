@@ -88,7 +88,7 @@ export default function SignUpScreen() {
    />
      <TextInput 
       style={styles.email}
-      placeholder="Email Address"
+      placeholder="Sign Up Email Address"
       placeholderTextColor="#000"
       value={email}
       onChangeText={text => setEmail(text)}
@@ -97,7 +97,7 @@ export default function SignUpScreen() {
    {/* Password Input */}
    <TextInput 
       style={styles.password}
-      placeholder="Password"
+      placeholder="Sign Up Password"
       placeholderTextColor="#000"
       secureTextEntry // This hides the password text
       value={password}
