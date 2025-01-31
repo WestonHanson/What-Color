@@ -206,7 +206,7 @@ input: {
   color: '#000',
 },
 button: {
-  width: '90%',
+  width: '30%',
   backgroundColor: '#000',
   paddingVertical: 12,
   alignItems: 'center',
