@@ -3,7 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 // import * as ImagePicker from 'expo-image-picker';
-import ImageButton from '../image-upload-button';
+import ImageUploadButton from '../image-upload-button';
 import logo from '../assets/wclogo.png';
 import folderIcon from '../assets/foldericon.png'; // Path to folder icon
 import match from '../assets/match.jpg'; // Path to match icon
@@ -11,6 +11,13 @@ import axios from 'axios';
 
 export default function HomePageScreen() {
   const navigation = useNavigation(); // Initialize navigation
+  const [selectedImage, setSelectedImage] = useState(null);
+  const handleImageSelected = (uri) => {
+    setSelectedImage(uri);
+    // Handle the selected image URI as needed
+  };
+  
+
 
     return (
         <View style={styles.container}>
@@ -25,7 +32,7 @@ export default function HomePageScreen() {
 
             {/* Upload Button */}
             <View style={styles.uploadContainer}>
-                <ImageButton />
+            <ImageUploadButton onImageSelected={handleImageSelected} />
             </View>
             
 
@@ -75,6 +82,18 @@ const styles = StyleSheet.create({
     uploadContainer: {
         alignItems: 'center',
         justifyContent: 'center',
+    },
+
+    uploadButton: {
+       //backgroundColor: '#000',
+        padding: 10,
+        borderRadius:8,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    uploadIcon: {
+        width: 44,
+        height: 44,
     },
     uploadText: {
         marginTop: 10,

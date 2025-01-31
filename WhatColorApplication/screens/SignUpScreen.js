@@ -6,7 +6,7 @@ import axios from 'axios';
 //npm install @react-navigation/native 
 //npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons react-native-async-storage/async-storage
 //npm install @react-navigation/stack
-
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import logo from '../assets/wclogo.png'; 
 
 export default function SignUpScreen() {
@@ -15,6 +15,7 @@ export default function SignUpScreen() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordVisible, setPasswordVisible] = useState(false); // Initialize password visibility variable
   const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordMatch, setPasswordMatch] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
@@ -103,7 +104,7 @@ export default function SignUpScreen() {
     <View style={styles.loginContainer}>
         <Text style={styles.loginText}>Alread Have an Account?</Text>
         <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-          <Text style={styles.loginLink}>LOG IN Now</Text>
+          <Text style={styles.loginLink}>Log In Now</Text>
         </TouchableOpacity>
     </View>
 

@@ -4,7 +4,7 @@ import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Moda
 import { useNavigation, useRoute } from '@react-navigation/native'; // Import useNavigation
 import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';  
-import ImageButton from '../image-upload-button';
+import ImageUploadButton from '../image-upload-button';
 import logo from '../assets/wclogo.png'; 
 
 
@@ -81,17 +81,17 @@ export default function ColorDetectionPage() {
 
                 {/* Buttons Row */}
 
-                <View style={styles.uploadContainer}>
-                    <ImageButton />
+                <View style={styles.uploadWrapper}>
+                    <ImageUploadButton />
+                    <ImageUploadButton />
                 </View>
 
-                <View style={styles.uploadContainer2}>
-                    <ImageButton />
+                <View style={{ alignItems: 'center', marginTop: 20 }}>
+                    <TouchableOpacity style={styles.CompareButton} onPress={() => navigation.navigate('Compare')}>
+                        <Text style={styles.CompareButtonText}>COMPARE</Text>
+                    </TouchableOpacity>
                 </View>
 
-                <TouchableOpacity style={styles.CompareButton} onPress={() => navigation.navigate('Compare')}>
-                <Text style={styles.CompareButtonText}>COMPARE</Text>
-                </TouchableOpacity>
 
                 {/* Results Box */}
 
@@ -136,20 +136,15 @@ const styles = StyleSheet.create ({
         position: 'absolute',
         left: 15,
     },
-    uploadContainer: {
-        position: "absolute",
-        top: -200,
-        left: 0,
-        bottom: 0,
-        right: 0,
+    uploadWrapper: {
+        flexDirection: "column", 
+        alignItems: "center", 
+        justifyContent: "center",
+        position: "relative",
+        top: -170,  // Move both buttons up
+        gap: 120,
     },
-    uploadContainer2: {
-        position: 'relative',
-        top: -150,
-        left: 5,
-        bottom: 0,
-        right: 0
-    },
+    
     CompareButton: {
         width: '30%',
         height: 50,
@@ -158,23 +153,30 @@ const styles = StyleSheet.create ({
         backgroundColor: '#000',
         borderRadius: 5,
         marginBottom: 20,
-        marginHorizontal:140,
-        top: -90,
+        alignSelf: 'center', 
+        top: -80,
     },
+    
     CompareButtonText: {
         color: '#fff',
         fontSize: 16,
         fontWeight: 'bold',
       },
+
       resultBox: {
-        height: 20,
+        width: 380,  // Adjust width to fit better
+        height: 140,
         backgroundColor: '#f1f1f1',
         justifyContent: 'center',
         alignItems: 'center',
-        borderRadius: 5,
+        borderRadius: 15,
         borderWidth: 1,
         borderColor: '#ccc',
+        position: 'relative',
+        top: -40,
+        alignSelf: 'center', 
     },
+
     resultsText: {
         height:50,
         fontSize: 16,

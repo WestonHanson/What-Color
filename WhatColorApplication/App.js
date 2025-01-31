@@ -6,7 +6,7 @@ import LoginScreen from './screens/LoginScreen';
 import SignUpScreen from './screens/SignUpScreen';
 import WelcomeScreen from './screens/WelcomeScreen';
 import CompareScreen from './screens/CompareScreen';
-import HomepageScreen from './screens/HomePageScreen';
+import HomePageScreen from './screens/HomePageScreen';
 import DrawerContent from './components/DrawerContent'; // Custom drawer content
 import FolderScreen from './screens/FolderScreen';
 import ColorDetectionScreen from './screens/ColorDetectionScreen'
@@ -19,7 +19,7 @@ function DrawerNavigator() {
     <Drawer.Navigator
       drawerContent={(props) => <DrawerContent {...props} />} // Custom drawer content
     >
-      <Drawer.Screen name="Home" component={HomepageScreen} />
+      <Drawer.Screen name="Home" component={HomePageScreen} />
       <Drawer.Screen name="Folder" component={FolderScreen} />
       <Drawer.Screen name="Compare" component={CompareScreen} />
       <Drawer.Screen name="Color Detection" component={ColorDetectionScreen} />
@@ -35,7 +35,8 @@ export default function App() {
         <Stack.Screen name="Sign Up" component={SignUpScreen} options={{ headerShown: false }}/>
         <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }}/>
         <Stack.Screen name="Home" component={HomePageScreen} options={{ headerShown: false }}/>
-        <Stack.Screen name="Folder" component={HamburgerScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Folder" component={FolderScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Compare" component={CompareScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Color Detection" component={ColorDetectionScreen} options={{ headerShown: false }} />
       </Stack.Navigator>
     </NavigationContainer>
