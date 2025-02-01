@@ -46,7 +46,12 @@ const ImageButton = ({ detectColors, setImageUri  }) => {
             });
 
             if (!result.canceled) {
-                setImageUri(result.assets[0].uri);
+                if (detectColors == true){
+                    navigation.navigate("Color Detection", { imageURI: result.assets[0].uri });
+                } else {
+                    console.log("Updating Parent State with URI:", result.assets[0].uri);
+                    setImageUri(result.assets[0].uri);
+                }
             }
         } else {
             console.log('Camera permission denied');
