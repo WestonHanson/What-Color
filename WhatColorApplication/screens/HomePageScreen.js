@@ -27,7 +27,6 @@ export default function HomePageScreen() {
 
             {/* Upload Button */}
             <View style={styles.uploadContainer}>
-                {/* <ImageButton detectColors={true} /> */}
                 <ImageButton detectColors={true} setImageUri={setImageUri} />
             </View>
 

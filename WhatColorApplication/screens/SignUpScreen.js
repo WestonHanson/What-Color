@@ -1,5 +1,5 @@
 import React, { useState} from 'react';
-import { View, Text, StyleSheet, Image, TextInput, TouchableOpacity, Modal } from 'react-native';
+import { View, Text, StyleSheet, Image, TextInput, TouchableOpacity, Modal, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation 
 import axios from 'axios';
 // Download using this:
@@ -36,8 +36,8 @@ export default function SignUpScreen() {
       return;
     }
 
-    if (password.length < 8) {
-      setErrorMessage('Password must be at least 8 characters long');
+    if (password.length < 8 || password.length > 50) {
+      setErrorMessage('Password must be at least 8 characters long and no more than 50 characters long');
       setPasswordMatch(false);
       return;
     } if (!(/[!@#$%^&*()]/.test(password))){
@@ -71,77 +71,82 @@ export default function SignUpScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      {/* LOGO */}
-      <Image source={logo} style={styles.logo} />
+    // Added views allow screen to go up when use clicks into text box 
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}> 
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <ScrollView contentContainerStyle={styles.container}>
+          {/* LOGO */}
+          <Image source={logo} style={styles.logo} />
 
-      {/* SIGNUP Heading */}
-      <Text style={styles.heading}>Sign Up</Text>
+          {/* SIGNUP Heading */}
+          <Text style={styles.heading}>Sign Up</Text>
 
-     {/* Email Input */}
-     <TextInput 
-      style={styles.name}
-      placeholder="Full Name"
-      placeholderTextColor="#000"
-      value={fullName}
-      onChangeText={text => setFullName(text)}
-   />
-     <TextInput 
-      style={styles.email}
-      placeholder="Sign Up Email Address"
-      placeholderTextColor="#000"
-      value={email}
-      onChangeText={text => setEmail(text)}
-   />
+          {/* Email Input */}
+          <TextInput 
+            style={styles.name}
+            placeholder="Full Name"
+            placeholderTextColor="#000"
+            value={fullName}
+            onChangeText={text => setFullName(text)}
+          />
+          <TextInput 
+            style={styles.email}
+            placeholder="Sign Up Email Address"
+            placeholderTextColor="#000"
+            value={email}
+            onChangeText={text => setEmail(text)}
+          />
 
-   {/* Password Input */}
-   <TextInput 
-      style={styles.password}
-      placeholder="Sign Up Password"
-      placeholderTextColor="#000"
-      secureTextEntry // This hides the password text
-      value={password}
-      onChangeText={text => setPassword(text)}
-   />
-    <TextInput 
-      style={styles.confirm}
-      placeholder="Confirm Your Password"
-      placeholderTextColor="#000"
-      secureTextEntry // This hides the password text
-      value={confirmPassword}
-      onChangeText={text => setConfirmPassword(text)}
-   />
+          {/* Password Input */}
+          <TextInput 
+            style={styles.password}
+            placeholder="Sign Up Password"
+            placeholderTextColor="#000"
+            secureTextEntry // This hides the password text
+            value={password}
+            onChangeText={text => setPassword(text)}
+          />
+          <TextInput 
+            style={styles.confirm}
+            placeholder="Confirm Your Password"
+            placeholderTextColor="#000"
+            secureTextEntry // This hides the password text
+            value={confirmPassword}
+            onChangeText={text => setConfirmPassword(text)}
+          />
 
-    {/* SIGNUP Button */}
-    <TouchableOpacity style={styles.signupbutton} onPress={postAPIFunction}>
-      <Text style={styles.signupbuttonText}>SIGN UP</Text>
-    </TouchableOpacity>
-    
-    {/* LOG IN Link */}
-    <View style={styles.loginContainer}>
-        <Text style={styles.loginText}>Alread Have an Account?</Text>
-        <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-          <Text style={styles.loginLink}>LOG IN Now</Text>
-        </TouchableOpacity>
-    </View>
-
-    <Modal 
-      animationType = 'fade'
-      transparent = {true}
-      visible = {!passwordMatch}
-      onRequestClose={() => {setPasswordMatch(true);}}
-      >
-        <View style={styles.errorMessageOverlay}>
-          <View style={styles.errorMessageContent}>
-            <TouchableOpacity style={styles.button} onPress={() => setPasswordMatch(true)}>
-              <Text style={styles.errorMessageText}>{errorMessage}</Text>
-            </TouchableOpacity>
-          </View>
+          {/* SIGNUP Button */}
+          <TouchableOpacity style={styles.signupbutton} onPress={postAPIFunction}>
+            <Text style={styles.signupbuttonText}>SIGN UP</Text>
+          </TouchableOpacity>
           
-        </View>
-    </Modal>
+          {/* LOG IN Link */}
+          <View style={styles.loginContainer}>
+              <Text style={styles.loginText}>Alread Have an Account?</Text>
+              <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+                <Text style={styles.loginLink}>LOG IN Now</Text>
+              </TouchableOpacity>
+          </View>
 
-   </View>
+          <Modal 
+            animationType = 'fade'
+            transparent = {true}
+            visible = {!passwordMatch}
+            onRequestClose={() => {setPasswordMatch(true);}}
+            >
+              <View style={styles.errorMessageOverlay}>
+                <View style={styles.errorMessageContent}>
+                  <TouchableOpacity style={styles.button} onPress={() => setPasswordMatch(true)}>
+                    <Text style={styles.errorMessageText}>{errorMessage}</Text>
+                  </TouchableOpacity>
+                </View>
+                
+              </View>
+          </Modal>
+          
+        </ScrollView>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
   );
 }
 
