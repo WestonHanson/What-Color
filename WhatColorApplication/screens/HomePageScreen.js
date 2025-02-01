@@ -11,7 +11,12 @@ import axios from 'axios';
 
 export default function HomePageScreen() {
   const navigation = useNavigation(); // Initialize navigation
-  const [imageUri, setImageUri] = useState(null); // State to store the selected image URI
+  const [selectedImage, setSelectedImage] = useState(null);
+  const handleImageSelected = (uri) => {
+    setSelectedImage(uri);
+    // Handle the selected image URI as needed
+  };
+  
 
 
     return (
@@ -27,7 +32,7 @@ export default function HomePageScreen() {
 
             {/* Upload Button */}
             <View style={styles.uploadContainer}>
-                <ImageButton detectColors={true} setImageUri={setImageUri} />
+            <ImageButton detectColors={true} onImageSelected={handleImageSelected} />
             </View>
 
             {/* Footer */}
@@ -76,6 +81,18 @@ const styles = StyleSheet.create({
     uploadContainer: {
         alignItems: 'center',
         justifyContent: 'center',
+    },
+
+    uploadButton: {
+       //backgroundColor: '#000',
+        padding: 10,
+        borderRadius:8,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    uploadIcon: {
+        width: 44,
+        height: 44,
     },
     uploadText: {
         marginTop: 10,

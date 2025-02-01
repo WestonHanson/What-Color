@@ -6,7 +6,7 @@ import axios from 'axios';
 //npm install @react-navigation/native 
 //npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons react-native-async-storage/async-storage
 //npm install @react-navigation/stack
-
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import logo from '../assets/wclogo.png'; 
 
 export default function SignUpScreen() {
@@ -15,6 +15,8 @@ export default function SignUpScreen() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordVisible, setPasswordVisible] = useState(false); // Initialize password visibility variable
+  const [passwordConfirmVisible, setPasswordConfirmVisible] = useState(false); // Initialize confirm password visibility variable
   const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordMatch, setPasswordMatch] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
@@ -36,8 +38,12 @@ export default function SignUpScreen() {
       return;
     }
 
-    if (password.length < 8 || password.length > 50) {
-      setErrorMessage('Password must be at least 8 characters long and no more than 50 characters long');
+    if (password.length < 8) {
+      setErrorMessage('Password must be at least 8 characters long');
+      setPasswordMatch(false);
+      return;
+    } if (password.length > 50){
+      setErrorMessage('Password must be less than 50 characters long');
       setPasswordMatch(false);
       return;
     } if (!(/[!@#$%^&*()]/.test(password))){
@@ -98,35 +104,47 @@ export default function SignUpScreen() {
           />
 
           {/* Password Input */}
-          <TextInput 
-            style={styles.password}
-            placeholder="Sign Up Password"
-            placeholderTextColor="#000"
-            secureTextEntry // This hides the password text
-            value={password}
-            onChangeText={text => setPassword(text)}
-          />
-          <TextInput 
-            style={styles.confirm}
-            placeholder="Confirm Your Password"
-            placeholderTextColor="#000"
-            secureTextEntry // This hides the password text
-            value={confirmPassword}
-            onChangeText={text => setConfirmPassword(text)}
-          />
-
-          {/* SIGNUP Button */}
-          <TouchableOpacity style={styles.signupbutton} onPress={postAPIFunction}>
-            <Text style={styles.signupbuttonText}>SIGN UP</Text>
-          </TouchableOpacity>
-          
-          {/* LOG IN Link */}
-          <View style={styles.loginContainer}>
-              <Text style={styles.loginText}>Alread Have an Account?</Text>
-              <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-                <Text style={styles.loginLink}>LOG IN Now</Text>
-              </TouchableOpacity>
+          <View style={styles.inputContainer}>
+            <TextInput
+              style={styles.password}
+              placeholder="Password"
+              placeholderTextColor="#808080"
+              secureTextEntry={!passwordVisible}
+              value={password}
+              onChangeText={setPassword}
+            />
+            <TouchableOpacity onPress={() => setPasswordVisible(!passwordVisible)}>
+              <Icon name={passwordVisible ? 'eye-off' : 'eye'} size={24} color="#808080" />
+            </TouchableOpacity>
           </View>
+
+          {/* Confirm Password Input */}
+          <View style={styles.inputContainer}>
+            <TextInput
+              style={styles.confirm}
+              placeholder="Confirm Your Password"
+              placeholderTextColor="#808080"
+              secureTextEntry={!passwordConfirmVisible}
+              value={confirmPassword}
+              onChangeText={text => setConfirmPassword(text)}
+            />
+            <TouchableOpacity onPress={() => setPasswordConfirmVisible(!passwordConfirmVisible)}>
+              <Icon name={passwordConfirmVisible ? 'eye-off' : 'eye'} size={24} color="#808080" />
+            </TouchableOpacity>
+          </View>
+
+    {/* SIGNUP Button */}
+    <TouchableOpacity style={styles.signupbutton} onPress={postAPIFunction}>
+      <Text style={styles.signupbuttonText}>SIGN UP</Text>
+    </TouchableOpacity>
+    
+    {/* LOG IN Link */}
+    <View style={styles.loginContainer}>
+        <Text style={styles.loginText}>Alread Have an Account?</Text>
+        <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+          <Text style={styles.loginLink}>Log In Now</Text>
+        </TouchableOpacity>
+    </View>
 
           <Modal 
             animationType = 'fade'
@@ -191,27 +209,26 @@ const styles = StyleSheet.create({
     color: '#000',
     marginBottom: 20,
   },
-  password: {
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
     height: 50,
-    width: '90%', 
+    width: '90%',
     borderWidth: 1,
-    borderColor: '#000', 
-    borderRadius: 8, 
-    paddingHorizontal: 10, 
-    fontSize: 16,
-    color: '#000',
+    borderColor: '#000',
+    borderRadius: 8,
+    paddingHorizontal: 10,
     marginBottom: 20,
   },
-  confirm: {
-    height: 50,
-    width: '90%', 
-    borderWidth: 1,
-    borderColor: '#000', 
-    borderRadius: 8, 
-    paddingHorizontal: 10, 
+  password: {
+    flex: 1,
     fontSize: 16,
     color: '#000',
-    marginBottom: 30,
+  },
+  confirm: {
+    flex: 1,
+    fontSize: 16,
+    color: '#000',
   },
   signupbutton: {
     width: '30%',
