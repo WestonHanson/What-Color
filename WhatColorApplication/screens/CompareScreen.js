@@ -227,6 +227,7 @@ const styles = StyleSheet.create ({
         height: 200,
         resizeMode: 'cover', // Ensure the image fills the space proportionally
     },
+    
     CompareButton: {
         width: '30%',
         height: 50,
@@ -238,6 +239,7 @@ const styles = StyleSheet.create ({
         marginHorizontal:140,
         top: -90,
     },
+    
     CompareButtonText: {
         color: '#fff',
         fontSize: 16,
@@ -248,10 +250,14 @@ const styles = StyleSheet.create ({
         backgroundColor: '#f1f1f1',
         justifyContent: 'center',
         alignItems: 'center',
-        borderRadius: 5,
+        borderRadius: 15,
         borderWidth: 1,
         borderColor: '#ccc',
+        position: 'relative',
+        top: -40,
+        alignSelf: 'center', 
     },
+
     resultsText: {
         fontSize: 16,
         color: '#000',
