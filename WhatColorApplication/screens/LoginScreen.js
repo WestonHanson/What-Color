@@ -9,8 +9,6 @@ import axios from 'axios';
 //npm install @react-navigation/stack
 import logo from '../assets/wclogo.png'; 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { mockLogin } from './mockAuth'; // Import the mock authentication function
-
 
 export default function LoginScreen() {
   const navigation = useNavigation(); // Initialize navigation
@@ -24,101 +22,150 @@ export default function LoginScreen() {
 
   const API_URL = 'https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/login'; //AWS API URL
 
-const getAPIFunction = async () => {
-  try {
-    // Use the mock login function instead of the actual API call
-    const response = await mockLogin(email, password);
-    if (response.success) {
-      // Handle successful login
-      navigation.navigate('Home');
-    } else {
-      // Handle login error
-      setErrorMessage('Something went wrong.');
-      setErrorMessageVisible(true);
-    }
-  } catch (error) {
-    setErrorMessage('Something went wrong.');
-    setErrorMessageVisible(true);
-  }
-};
 
 
-return (
-  <KeyboardAvoidingView behavior="padding" style={styles.container}>
-    <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-      <ScrollView 
-        contentContainerStyle={styles.scrollView} 
-        keyboardShouldPersistTaps="handled" // Ensures taps work
-      >
-        <Image source={logo} style={styles.logo} />
-        <Text style={styles.heading}>Welcome to WhatColor!</Text>
+  // const getAPIFunction = async () => {
+  //   try {
+  //     const body = {
+  //       email: email,
+  //       password: password,
+  //     }
 
-        {/* Email Input */}
-        <View style={styles.inputContainer}>
-          <TextInput
-            style={styles.input}
-            placeholder="Email Address"
-            placeholderTextColor="#808080"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            returnKeyType="next"
-            editable={true}
-            onFocus={() => console.log("Email field focused")} // Debugging
-          />
-        </View>
+  //     const response = await axios.post(API_URL, body);
+  //     if (response.success) {
+  //       // Handle successful login
+  //       navigation.navigate('Home');
+  //     } else {
+  //       // Handle login error
+  //       setErrorMessage('Something went wrong.');
+  //       setErrorMessageVisible(true);
+  //     }
+  //   } catch (error) {
+  //     setErrorMessage('Something went wrong.');
+  //     setErrorMessageVisible(true);
+  //   }
+  // };
+  const getAPIFunction = async () => {
 
-        {/* Password Input */}
-        <View style={styles.inputContainer}>
-          <TextInput
-            style={styles.input}
-            placeholder="Password"
-            placeholderTextColor="#808080"
-            secureTextEntry={!passwordVisible}
-            value={password}
-            onChangeText={setPassword}
-          />
-          <TouchableOpacity onPress={() => setPasswordVisible(!passwordVisible)}>
-            <Icon name={passwordVisible ? 'eye-off' : 'eye'} size={24} color="#808080" />
-          </TouchableOpacity>
-        </View>
+    console.log("Test function");
+    
+    const userInformation = {
+      email: email,
+      password: password
+    };
 
-        {/* Login Button */}
-        <TouchableOpacity style={styles.button} onPress={getAPIFunction}>
-          <Text style={styles.buttonText}>LOG IN</Text>
-        </TouchableOpacity>
+    console.log(userInformation);
 
-        {/* Sign Up Link */}
-        <View style={styles.signupContainer}>
-          <Text style={styles.signupText}>Don't have an account?</Text>
-          <TouchableOpacity onPress={() => navigation.navigate('Sign Up')}>
-            <Text style={styles.signupLink}>Sign Up Now</Text>
-          </TouchableOpacity>
-        </View>
+    const response = await axios.post(API_URL, userInformation)
+      .then(response => {
+        console.log('Response:', response.data);
+        if (response.data.statusCode == "200"){
+          console.log("Test 0");
+          console.log(response.data);
+          setUserExists(true);
+          navigation.navigate('Home');
+        } else if (response.data.statusCode == "401"){
+          console.log("Test 1");
+          setUserExists(false);
+          setErrorMessage("User does not exist");
+          setErrorMessageVisible(true);
+          return;
+        } else if (response.data.statusCode == "500"){
+          console.log("Test 3");
+          setUserExists(false);
+          setErrorMessage("Error in database");
+          setErrorMessageVisible(true);
+          return;
+        } else {
+          console.log("Test 2");
+          setUserExists(false);
+          setErrorMessage("Something went wrong");
+          setErrorMessageVisible(true);
+          return;
+        }
+      })
+      .catch(error => {
+          console.error('Error:', error);
+      })
+  };
 
-        <StatusBar style="auto" />
 
-        {/* Error Message Modal */}
-        <Modal
-          animationType="fade"
-          transparent={true}
-          visible={errorMessageVisible}
-          onRequestClose={() => setErrorMessageVisible(false)}
+  return (
+    <KeyboardAvoidingView behavior="padding" style={styles.container}>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+        <ScrollView 
+          contentContainerStyle={styles.scrollView} 
+          keyboardShouldPersistTaps="handled" // Ensures taps work
         >
-          <View style={styles.errorMessageOverlay}>
-            <View style={styles.errorMessageContent}>
-              <TouchableOpacity style={styles.closeButton} onPress={() => setErrorMessageVisible(false)}>
-                <Icon name="close" size={24} color="#000" />
-              </TouchableOpacity>
-              <Text style={styles.errorMessageText}>{errorMessage}</Text>
-            </View>
+          <Image source={logo} style={styles.logo} />
+          <Text style={styles.heading}>Welcome to WhatColor!</Text>
+
+          {/* Email Input */}
+          <View style={styles.inputContainer}>
+            <TextInput
+              style={styles.input}
+              placeholder="Email Address"
+              placeholderTextColor="#808080"
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              returnKeyType="next"
+              editable={true}
+              onFocus={() => console.log("Email field focused")} // Debugging
+            />
           </View>
-        </Modal>
-      </ScrollView>
-    </TouchableWithoutFeedback>
-  </KeyboardAvoidingView>
-);
+
+          {/* Password Input */}
+          <View style={styles.inputContainer}>
+            <TextInput
+              style={styles.input}
+              placeholder="Password"
+              placeholderTextColor="#808080"
+              secureTextEntry={!passwordVisible}
+              value={password}
+              onChangeText={setPassword}
+            />
+            <TouchableOpacity onPress={() => setPasswordVisible(!passwordVisible)}>
+              <Icon name={passwordVisible ? 'eye-off' : 'eye'} size={24} color="#808080" />
+            </TouchableOpacity>
+          </View>
+
+          {/* Login Button */}
+          <TouchableOpacity style={styles.button} onPress={getAPIFunction}>
+            <Text style={styles.buttonText}>LOG IN</Text>
+          </TouchableOpacity>
+
+          {/* Sign Up Link */}
+          <View style={styles.signupContainer}>
+            <Text style={styles.signupText}>Don't have an account?</Text>
+            <TouchableOpacity onPress={() => navigation.navigate('Sign Up')}>
+              <Text style={styles.signupLink}>Sign Up Now</Text>
+            </TouchableOpacity>
+          </View>
+
+          <StatusBar style="auto" />
+
+          {/* Error Message Modal */}
+          <Modal
+            animationType="fade"
+            transparent={true}
+            visible={errorMessageVisible}
+            onRequestClose={() => setErrorMessageVisible(false)}
+          >
+            <View style={styles.errorMessageOverlay}>
+              <View style={styles.errorMessageContent}>
+                <TouchableOpacity style={styles.closeButton} onPress={() => setErrorMessageVisible(false)}>
+                  <Icon name="close" size={24} color="#000" />
+                </TouchableOpacity>
+                <Text style={styles.errorMessageText}>{errorMessage}</Text>
+              </View>
+            </View>
+          </Modal>
+        </ScrollView>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
+  );
 }
 
 const styles = StyleSheet.create({
