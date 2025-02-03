@@ -18,7 +18,9 @@ const FolderScreen = () => {
       <View style={styles.logoContainer}>
         <Image source={logo} style={styles.logo} />
         <View style={styles.logoLine}></View>
+        
       </View>
+
 
       {/* Folder List */}
       <FlatList

@@ -70,6 +70,7 @@ export default function ColorDetectionPage() {
             <View style={styles.header}>
                 <View style={styles.logoContainer}>
                     <Image source={logo} style={styles.logo} />
+                    <View style={styles.logoLine}></View>
                 </View>
             </View>
 
@@ -167,25 +168,22 @@ const styles = StyleSheet.create ({
         backgroundColor: '#fff',
         justifyContent: 'space-between',
     },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 15,
-        borderBottomWidth: 1,
-        borderBottomColor: '#ccc',
-        paddingBottom: 10,
-    },
     logoContainer: {
         flex: 1,
         alignItems: 'center',
         paddingTop: 5,
     },
     logo: {
-        width: 160,
-        height: 80,
+        width: 90,
+        height: 90,
         resizeMode: 'contain',
     },
+    logoLine: {
+        marginTop: 5,
+        borderBottomWidth: 1,
+        borderBottomColor: '#000',
+        width: '80%',
+      },
     hamburger: {
         fontSize: 24,
         fontWeight: 'bold',
@@ -254,8 +252,11 @@ const styles = StyleSheet.create ({
         borderWidth: 1,
         borderColor: '#ccc',
         position: 'relative',
-        top: -40,
+        top: -10,
+        width: 300,
+        height: 150,
         alignSelf: 'center', 
+        marginTop:20,
     },
 
     resultsText: {
@@ -263,5 +264,6 @@ const styles = StyleSheet.create ({
         color: '#000',
         textAlign: 'center',
         paddingHorizontal: 10,
+        marginTop:-120,
     },
 });
