@@ -17,7 +17,7 @@ export default function ColorDetectionPage() {
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }); // Coordinate variable that will be sent to API
     const [colorData, setColorData] = useState(null)
 
-    const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/color-detection'; //AWS API URL
+    const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/color-detection/detect-colors'; //AWS API URL
 
     // Function that gets the coordinates from where user clicks on uploaded image
     const getClickCoordinate = (event) => {
