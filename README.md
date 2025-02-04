@@ -19,6 +19,8 @@ Invoke-RestMethod -Method Post -Uri "https://8u8c9zrfa1.execute-api.us-west-1.am
 
 
 Local Django API
+
+
 To utilize the Color Detector Django API, from within the color_detector directory, run:
 ```
 pip install -r requirements.txt
