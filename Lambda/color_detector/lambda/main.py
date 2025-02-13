@@ -78,6 +78,7 @@ def get_payload(event: Dict[str, Any]) -> Dict[str, Any]:
       - If the content-type is multipart/form-data, parse it.
       - Otherwise, assume a JSON payload.
          - If it includes 's3_key', load the image from S3.
+           The S3 key will be reformatted to include the 'pictures' folder under the user email directory.
          - Otherwise, assume the image is provided as 'image_data'.
     Returns a dictionary with (at least) keys 'coordinates' and 'image_data' (a base64 string).
     """
@@ -95,14 +96,18 @@ def get_payload(event: Dict[str, Any]) -> Dict[str, Any]:
     
     # If an s3_key is provided then fetch the image from S3
     if "s3_key" in body:
-        s3_key = body["s3_key"]
+        if "user_email" not in body:
+            raise Exception("Missing 'user_email' field in payload for S3 image retrieval.")
+        user_email = body["user_email"]
+        image_key = body["s3_key"]
+        # Construct the full S3 key with the 'pictures' folder included.
+        full_s3_key = f"{user_email}/pictures/{image_key}"
         try:
-            image_content = load_image_from_s3(s3_key)
+            image_content = load_image_from_s3(full_s3_key)
         except Exception as e:
             raise Exception(f"Error loading image from S3: {str(e)}")
         # Repackage the image as a base64-encoded string for the existing functions.
         body["image_data"] = base64.b64encode(image_content).decode("utf-8")
-    # If not S3 then we expect image_data to be present.
     if "image_data" not in body:
         raise Exception("Neither 's3_key' nor 'image_data' field was provided.")
     if "coordinates" not in body:
