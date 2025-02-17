@@ -1,6 +1,6 @@
 import React, { useState} from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Modal } from 'react-native';
+import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Modal, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 import axios from 'axios';
 // Download using this:
@@ -73,63 +73,68 @@ export default function LoginScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      {/* LOGO */}
-      <Image source={logo} style={styles.logo} />
+    // Added views allow screen to go up when use clicks into text box 
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}> 
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <ScrollView contentContainerStyle={styles.container}>
+          {/* LOGO */}
+          <Image source={logo} style={styles.logo} />
 
-      {/* Login Heading */}
-      <Text style={styles.heading}>Welcome to WhatColor!</Text>
+          {/* Login Heading */}
+          <Text style={styles.heading}>Welcome to WhatColor!</Text>
 
-      {/* Email Input */}
-      <TextInput 
-        style={styles.email}
-        placeholder="Email Address"
-        placeholderTextColor="#000"
-        value={email}
-        onChangeText={text => setEmail(text)}
-      />
+          {/* Email Input */}
+          <TextInput 
+            style={styles.email}
+            placeholder="Email Address"
+            placeholderTextColor="#000"
+            value={email}
+            onChangeText={text => setEmail(text)}
+          />
 
-      {/* Password Input */}
-      <TextInput 
-        style={styles.password}
-        placeholder="Password"
-        placeholderTextColor="#000"
-        secureTextEntry // CHECK FOR THIS!!!!!
-        value={password}
-        onChangeText={text => setPassword(text)}
-      />
+          {/* Password Input */}
+          <TextInput 
+            style={styles.password}
+            placeholder="Password"
+            placeholderTextColor="#000"
+            secureTextEntry // CHECK FOR THIS!!!!!
+            value={password}
+            onChangeText={text => setPassword(text)}
+          />
 
-      {/* Login Button */}
-      <TouchableOpacity style={styles.button} onPress={getAPIFunction}>
-        <Text style={styles.buttonText}>LOG IN</Text>
-      </TouchableOpacity>
+          {/* Login Button */}
+          <TouchableOpacity style={styles.button} onPress={getAPIFunction}>
+            <Text style={styles.buttonText}>LOG IN</Text>
+          </TouchableOpacity>
 
-      {/* Sign Up Link */}
-      <View style={styles.signupContainer}>
-        <Text style={styles.signupText}>Don't have an account?</Text>
-        <TouchableOpacity onPress={() => navigation.navigate('Sign Up')}>
-          <Text style={styles.signupLink}>Sign Up Now</Text>
-        </TouchableOpacity>
-      </View>
-
-      <StatusBar style="auto" />
-
-      <Modal // Error message pop up
-        animationType = 'fade'
-        transparent = {true}
-        visible = {!userExists}
-        onRequestClose={() => {setUserExists(true);}}
-        >
-          <View style={styles.errorMessageOverlay}>
-            <View style={styles.errorMessageContent}>
-              <TouchableOpacity style={styles.button} onPress={() => setUserExists(true)}>
-                <Text style={styles.errorMessageText}>{errorMessage}</Text>
-              </TouchableOpacity>
-            </View>
+          {/* Sign Up Link */}
+          <View style={styles.signupContainer}>
+            <Text style={styles.signupText}>Don't have an account?</Text>
+            <TouchableOpacity onPress={() => navigation.navigate('Sign Up')}>
+              <Text style={styles.signupLink}>Sign Up Now</Text>
+            </TouchableOpacity>
           </View>
-      </Modal>
 
-    </View>
+          <StatusBar style="auto" />
+
+          <Modal // Error message pop up
+            animationType = 'fade'
+            transparent = {true}
+            visible = {!userExists}
+            onRequestClose={() => {setUserExists(true);}}
+            >
+              <View style={styles.errorMessageOverlay}>
+                <View style={styles.errorMessageContent}>
+                  <TouchableOpacity style={styles.button} onPress={() => setUserExists(true)}>
+                    <Text style={styles.errorMessageText}>{errorMessage}</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+          </Modal>
+
+        </ScrollView>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
   );
 }
 
