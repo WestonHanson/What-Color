@@ -94,6 +94,13 @@ export default function ColorDetectionPage() {
                                     }}
                                 >
                                     <Image source={{ uri: imageUriTop }} style={styles.imageOne} />
+                                    {/* category Input */}
+                                    <TextInput 
+                                    style={styles.category}
+                                    placeholder="pants"
+                                    placeholderTextColor="#0000"
+                                    value={category}
+                                    />
                                 </TouchableOpacity>
                                 <TouchableOpacity 
                                     style={styles.resetButtonContainer}
@@ -191,7 +198,7 @@ const styles = StyleSheet.create ({
         left: 15,
     },
     uploadContainer: {
-        marginTop: 50,
+        marginTop: -50,
         marginBottom: 150,
     },
     imageOneContainer: {
@@ -200,6 +207,17 @@ const styles = StyleSheet.create ({
         minHeight: 200, // Reserve space for the image or ImageButton
         justifyContent: 'center', // Center the ImageButton vertically when the image is not present
     },
+    category: {
+        height: 50,
+        width: '90%', 
+        borderWidth: 1,
+        borderColor: '#000', 
+        borderRadius: 8, 
+        paddingHorizontal: 10, 
+        fontSize: 16,
+        color: '#000',
+        marginBottom: 20,
+      },
     imageTwoContainer: {
         alignItems: 'center', // Center the contents of this container
         marginTop: 10, // Add spacing between image two and other content

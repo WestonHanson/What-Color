@@ -27,20 +27,6 @@ export default function DrawerContent({ navigation }) {
         <Text style={styles.menuText}>Folder</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity
-        style={styles.menuItem}
-        onPress={() => navigation.navigate('Settings')} // Navigate to Settings
-      >
-        <Text style={styles.menuText}>Settings</Text>
-      </TouchableOpacity>
-
-          {/* Color detection */}
-          <TouchableOpacity
-        style={styles.menuItem}
-        onPress={() => navigation.navigate('Color Detection')} // Navigate to Compare
-      >
-        <Text style={styles.menuText}>Color Detection</Text>
-      </TouchableOpacity>
 
       {/* Sign Out Button */}
       <TouchableOpacity
@@ -49,6 +35,14 @@ export default function DrawerContent({ navigation }) {
       >
         <Text style={styles.signOutText}>Sign Out</Text>
       </TouchableOpacity>
+      
+      <View style={styles.DeleteContainer}>
+        <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+          <Text style={styles.DeleteLink}>Delete Account</Text>
+        </TouchableOpacity>
+      </View>
+
+
 
 
 
@@ -61,6 +55,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 20,
     backgroundColor: '#fff',
+    marginTop:30,
   },
   menuItem: {
     marginVertical: 10,
@@ -71,7 +66,7 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   signOutButton: {
-    marginTop: 20,
+    marginTop: 480,
     padding: 10,
     backgroundColor: '#000',
     borderRadius: 5,
@@ -81,5 +76,17 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 14,
     fontWeight: 'bold',
+  },
+  DeleteContainer: {
+    marginTop: 20,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  DeleteLink: {
+    fontSize: 14,
+    color: '#FF0000',
+    fontWeight: 'bold',
+    marginLeft: 5,
   },
 });

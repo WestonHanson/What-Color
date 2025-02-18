@@ -159,18 +159,18 @@ export default function ColorDetectionPage() {
             </View>
 
         
-    {/* For Demo purposes only(Can delete Later.) */}
+    
         {/* Name Input */}
         <TextInput 
             style={styles.ExColorName}
-            placeholder="Name: Sky Blue"
+            placeholder="Name: "
             placeholderTextColor="#000"
         />
 
         {/* HEX Input */}
         <TextInput 
             style={styles.ExColorHex}
-            placeholder="HEX: #1DDEFF"
+            placeholder="HEX: "
             placeholderTextColor="#000"
         />
 
