@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal,result,ScrollView } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native'; // Import useNavigation
@@ -15,52 +15,218 @@ export default function ColorDetectionPage() {
     const [imageUriTop, setImageUriTop] = useState(null); // State to store the selected image URI
     const [imageUriBottom, setImageUriBottom] = useState(null); // State to store the selected image URI
 
+    // Using hashmap to store images and coordinates Test
+    const [imageES6Map, setImageES6Map] = useState(new Map());
+    const [mapContainsImage, setMapContainsImage] = useState(false);
+
     const route = useRoute(); // Uses route to get the URI sent in the parameter
     const { imageURI } = route.params || {}; // Sets image URI from parameters
     const [message, setMessage] = useState(''); // Error or success message from API
-    const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }) // Coordinate variable that will be sent to API
+    // const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }) // Coordinate variable that will be sent to API
+    const [coordinates, setCoordinates] = useState([]);
+    const [comparisonData, setComparisonData] = useState('');
+
+    const API_URL = "https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/compare-colors";
+
+    useEffect(() => {
+        setCoordinates([]);
+        setImageUriTop(null);
+        setImageUriBottom(null);
+        setImageES6Map(new Map());
+        setComparisonData('');
+    }, []);
 
     // Function that gets the coordinates from where user clicks on uploaded image
-    const getClickCoordinate = (event) => {
+    const getClickCoordinate = (event, imageURL) => {
+        // const { locationX, locationY } = event.nativeEvent;
+        // setCoordinates({ x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) });
+        // console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
         const { locationX, locationY } = event.nativeEvent;
-        setCoordinates({ x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) });
+        const newCoordinate = { x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) };
         console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
+        setCoordinates(prevCoordinates => [...prevCoordinates, newCoordinate]);
+        handleAddCoordinates(imageURL, newCoordinate);
+    };
+
+    const getFlattenedCoordinates = () => {
+        let flattenedCoordinates = [];
+    
+        // Flatten the map into an array of coordinates
+        imageES6Map.forEach((coordinates) => {
+            flattenedCoordinates = [...flattenedCoordinates, ...coordinates];
+        });
+    
+        console.log("Flattened Coordinates:", flattenedCoordinates);
+        return flattenedCoordinates;
     };
 
      // Function to process the selected image - sends image to API with coordinates and fetches the result
      const processImageColors = async () => {
-        if (!imageURI) {
+       
+        if (!imageUriTop && !imageUriBottom) {
             setMessage('Please select an image first.');
             return;
         }
 
-        const formData = new FormData(); // Creates form data to send to AIP
-        formData.append('image', {
-            uri: imageURI,
-            type: 'image/jpeg',  // Adjust the type based on the image format
-            name: 'image.jpg',
+        if (!coordinates || coordinates.length < 2) {
+            setMessage('Select colors to compare.');
+            return;
+        }
+
+        const coordiatesFromMap = getFlattenedCoordinates();
+
+        // let coordiatesFromMap = [];
+        imageES6Map.forEach((coordinates, imageURL) => {
+            console.log(`Image URL: ${imageURL}`);
+            console.log('Coordinates:', coordinates);
+            // coordiatesFromMap = [...coordiatesFromMap, coordinates];
         });
-        formData.append('coordinates', JSON.stringify(coordinates))
 
-        try { // Calls API and sends form data
-            const response = await fetch("http://192.168.x.x:8000/api/detect_color/", {
-                method: "POST",
-                body: formData,
-            });
+        // const formData = new FormData();
 
-            // Log the response to check its contents
-            console.log("Response: ");
-            console.log(response.data);
+        // // Convert image URI to a file format that fetch can accept
+        // const file = {
+        // uri: imageURI,
+        // name: 'image.jpg',
+        // type: 'image/jpeg',
+        // };
 
-            if (response.status === 200) {
-                const { message, image_path } = response.data;
-                setMessage(message);  // Show the success message from Flask
-            }
+        // formData.append('s3_key', 'shirts.jpg');
+        // formData.append('image', file);
+        // formData.append('user_email', 'kimanip@spu.edu');
+        // formData.append('coordinates', JSON.stringify([
+        //     coordinates,
+        // ])); // Coordinates
+
+        // try {
+        //     const response = await fetch(API_URL, {
+        //         method: 'POST',
+        //         headers: {
+        //         'Content-Type': 'multipart/form-data',
+        //         },
+        //         body: formData,
+        //     });
+
+        //     const data = await response.json();
+        //     console.log(data)
+        // } catch (error) {
+        //     console.error('Error detecting colors:', error);
+        // }
+    
+        console.log('Old coordinates: ', coordinates);
+        console.log('Sending coordinates: ', coordiatesFromMap);
+
+        try {
+            const userInformation = {
+                "s3_key": "shirts.jpg",
+                "user_email": "kimanip@spu.edu",
+                coordinates: coordiatesFromMap,
+            };
+
+            console.log('User information:', userInformation);
+
+            console.log('Final Payload:', JSON.stringify(userInformation, null, 2));
+
+
+            const config = {
+                method: 'post',
+                url: API_URL,
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                data: userInformation,
+            };
+
+            console.log('Config:', config);
+
+            const response = await axios(config);
+            console.log('Response:', response.data);
+            const responseData = response.data[0]; // Assuming you want to use the first color data object
+            console.log("Comparison: ", responseData.comparison);
+            setComparisonData(responseData)
         } catch (error) {
-            setMessage('Error processing the image.');
-            console.error(error);
+            console.error('Error:', error.message);
+            setMessage("Failed to fetch color data");
         }
     };
+
+    const handleAddImage = async (imageURL) => {
+            setImageES6Map((previousMap) => {
+                const newMap = new Map(previousMap);
+
+                const newCoorindates = [];
+
+                newMap.set(imageURL, newCoorindates);
+
+                setImageES6Map(newMap);
+            })
+    };
+
+    const handleAddCoordinates = (imageURL, newCoordinates) => {
+        setImageES6Map((previousMap) => {
+            // Copy the previous map to avoid mutation
+            const newMap = new Map(previousMap);
+    
+            // Get the current coordinates for the specific imageURL
+            const currentCoordinates = newMap.get(imageURL);
+    
+            if (currentCoordinates && currentCoordinates.length > 0) {
+                // If coordinates already exist and array is not empty
+                const updatedCoordinates = currentCoordinates.map((coordinate) => {
+                    // If the coordinate is null, update it with the new coordinate
+                    return {
+                        x: coordinate.x === null ? newCoordinates.x : coordinate.x,
+                        y: coordinate.y === null ? newCoordinates.y : coordinate.y,
+                    };
+                });
+    
+                // Update the map with the updated coordinates
+                newMap.set(imageURL, updatedCoordinates);
+            } else {
+                // If the array is empty (first time), directly add the new coordinate
+                newMap.set(imageURL, [newCoordinates]);
+            }
+    
+            // Set the updated map
+            setImageES6Map(newMap);
+        });
+    };
+
+    const handleGetItem = (imageURL) => {
+        console.log(Array.from(imageES6Map.entries()));
+        setImageES6Map((previousMap) => {
+            // Check if the imageURL exists in the map
+            const coordinates = previousMap.get(imageURL);
+    
+            if (coordinates) {
+                // If coordinates exist for this imageURL, log them or do something with them
+                console.log("Coordinates for the image: ", coordinates);
+            } else {
+                // If no coordinates are found for this imageURL, handle the case (e.g., show a message)
+                console.log("No coordinates found for this image URL");
+            }
+        });
+    };
+
+    const getAll = () => {
+        console.log('Map: ', Array.from(imageES6Map.entries()));
+    };
+
+    useEffect(() => {
+        console.log('Map: ', Array.from(imageES6Map.entries()));
+    }, [imageES6Map]);
+
+    useEffect(() => {
+        setCoordinates([]);
+    }, [imageUriTop]);
+
+    useEffect(() => {
+        setCoordinates([]);
+    }, [imageUriBottom]);
+
+    useEffect(() => {
+        setMapContainsImage(!mapContainsImage);
+    }, [imageES6Map]);
 
     return (
         <ScrollView style={styles.scrollContainer}>
@@ -89,11 +255,28 @@ export default function ColorDetectionPage() {
                             <>
                                 <TouchableOpacity // Uploaded image as a button so user can click it 
                                     onPress={(event) => {
-                                        getClickCoordinate(event);
-                                        processImageColors();
+                                        getClickCoordinate(event, imageUriTop);
                                     }}
                                 >
-                                    <Image source={{ uri: imageUriTop }} style={styles.imageOne} />
+                                    {/* <Image source={{ uri: imageUriTop }} style={styles.imageOne} /> */}
+                                    <Image
+                                        source={{ uri: imageUriTop }}
+                                        style={styles.imageOne}
+                                        onLoad={() => handleAddImage(imageUriTop)} // Add image to map when image is loaded
+                                    />
+                                    {imageES6Map && imageES6Map.has(imageUriTop) && (
+                                        <View>
+                                            {imageES6Map.get(imageUriTop)?.map((coordinate, index) => (
+                                                <View
+                                                    key={index}
+                                                    style={[
+                                                        styles.highlightCircle,
+                                                        { left: coordinate.x - 15, top: coordinate.y - 15 },
+                                                    ]}
+                                                />
+                                            ))}
+                                        </View>
+                                    )};
                                 </TouchableOpacity>
                                 <TouchableOpacity 
                                     style={styles.resetButtonContainer}
@@ -105,6 +288,7 @@ export default function ColorDetectionPage() {
                         ) : (
                             <ImageButton detectColors={false} setImageUri={setImageUriTop} />
                         )}
+
                     </View>
 
 
@@ -114,11 +298,28 @@ export default function ColorDetectionPage() {
                                 <>
                                     <TouchableOpacity // Uploaded image as a button so user can click it 
                                         onPress={(event) => {
-                                            getClickCoordinate(event);
-                                            processImageColors();
+                                            getClickCoordinate(event, imageUriBottom);
                                         }}
                                         >
-                                        <Image source={{ uri: imageUriBottom }} style={styles.imageTwo} />
+                                        {/* <Image source={{ uri: imageUriBottom }} style={styles.imageTwo} /> */}
+                                        <Image
+                                            source={{ uri: imageUriBottom }}
+                                            style={styles.imageOne}
+                                            onLoad={() => handleAddImage(imageUriBottom)} // Add image to map when image is loaded
+                                        />
+                                        {imageES6Map && imageES6Map.has(imageUriBottom) && (
+                                            <View>
+                                                {imageES6Map.get(imageUriBottom)?.map((coordinate, index) => (
+                                                    <View
+                                                        key={index}
+                                                        style={[
+                                                            styles.highlightCircle,
+                                                            { left: coordinate.x - 15, top: coordinate.y - 15 },
+                                                        ]}
+                                                    />
+                                                ))}
+                                            </View>
+                                        )};
                                     </TouchableOpacity>
                                     <TouchableOpacity 
                                         style={styles.resetButtonContainer}
@@ -134,19 +335,24 @@ export default function ColorDetectionPage() {
                     </View>
                 </View>
 
-                {/* <View style={styles.resetBoxContainer}>
-                    <View style={styles.resetButtonBox}>
-                        <TouchableOpacity style={styles.resetButton} onPress={() => setImageUriTop(null)}>
-                            <Text style={styles.CompareButtonText}>Reset Image One</Text>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity style={styles.resetButton} onPress={() => setImageUriBottom(null)}>
-                            <Text style={styles.CompareButtonText}>Reset Image Two</Text>
-                        </TouchableOpacity>
+                {/* Modal for Error Message */}
+                <Modal
+                    animationType="fade"
+                    transparent={true}
+                    visible={!!message}
+                    onRequestClose={() => setMessage('')}
+                >
+                    <View style={styles.modalOverlay}>
+                        <View style={styles.modalView}>
+                            <TouchableOpacity style={styles.button} onPress={() => setMessage('')}>
+                                <Text>{message}</Text>
+                            </TouchableOpacity>
+                        </View>
                     </View>
-                </View> */}
+                </Modal>
 
-                <TouchableOpacity style={styles.CompareButton} onPress={() => console.log("Compare button pressed")}>
+                {/* Compare Button */}
+                <TouchableOpacity style={styles.CompareButton} onPress={() => processImageColors()}>
                     <Text style={styles.CompareButtonText}>COMPARE</Text>
                 </TouchableOpacity>
 
@@ -154,6 +360,16 @@ export default function ColorDetectionPage() {
 
                 <View style={styles.resultBox}>
                     <Text style={styles.resultsText}>RESULT</Text>
+                    {comparisonData && (
+                        <View style={styles.comparisonContainer}>
+                            <Text>Analogous: {comparisonData.Analogous ? 'Yes' : 'No'}</Text>
+                            <Text>Black: {comparisonData.Black ? 'Yes' : 'No'}</Text>
+                            <Text>Complementary: {comparisonData.Complementary ? 'Yes' : 'No'}</Text>
+                            <Text>Monochromatic: {comparisonData.Monochromatic ? 'Yes' : 'No'}</Text>
+                            <Text>Triadic: {comparisonData.Triadic ? 'Yes' : 'No'}</Text>
+                            <Text>White: {comparisonData.White ? 'Yes' : 'No'}</Text>
+                        </View>
+                    )}
                 </View>
                                                 
             </View>
@@ -225,7 +441,53 @@ const styles = StyleSheet.create ({
         height: 200,
         resizeMode: 'cover', // Ensure the image fills the space proportionally
     },
-    
+    highlightCircle: {
+        position: 'absolute',
+        width: 30,
+        height: 30,
+        borderRadius: 15, // Makes it circular
+        backgroundColor: 'rgba(0, 0, 0, 0.5)', // Semi-transparent green
+        borderWidth: 2,
+        borderColor: 'green',
+    },
+    greenDot: {
+        position: 'absolute',
+        width: 20,
+        height: 20,
+        borderRadius: 10, // Make it a circle
+        backgroundColor: 'green',
+        zIndex: 10, // Ensure it's above the image
+    },
+    modalOverlay: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(0,0,0,0.3)', // Semi-transparent dark background
+    },
+    modalView: {
+        width: '80%', // Adjust width
+        backgroundColor: 'white',
+        borderRadius: 15,
+        paddingVertical: 20,
+        paddingHorizontal: 30,
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: {
+            width: 0,
+            height: 2, 
+        },
+        shadowOpacity: 0.25,
+        shadowRadius: 4,
+        elevation: 5,
+    },
+    button: {
+        width: '100%', 
+        padding: 12,
+        borderRadius: 10,
+        alignItems: 'center',
+        backgroundColor: '#f1f1f1', // Light gray background for buttons
+        marginVertical: 5,
+    },
     CompareButton: {
         width: '30%',
         height: 50,
@@ -237,14 +499,12 @@ const styles = StyleSheet.create ({
         marginHorizontal:140,
         top: -90,
     },
-    
     CompareButtonText: {
         color: '#fff',
         fontSize: 16,
         fontWeight: 'bold',
     },
     resultBox: {
-        height: 40,
         backgroundColor: '#f1f1f1',
         justifyContent: 'center',
         alignItems: 'center',
@@ -254,16 +514,20 @@ const styles = StyleSheet.create ({
         position: 'relative',
         top: -10,
         width: 300,
-        height: 150,
+        minHeight: 150,
         alignSelf: 'center', 
         marginTop:20,
+        padding: 10,
     },
-
+    comparisonContainer: {
+        justifyContent: 'center',
+        alignItems: 'stretch', // Allow content to expand
+        flexWrap: 'wrap', // Ensure text wraps properly
+    },
     resultsText: {
         fontSize: 16,
         color: '#000',
         textAlign: 'center',
-        paddingHorizontal: 10,
-        marginTop:-120,
+        marginBottom: 10,
     },
 });

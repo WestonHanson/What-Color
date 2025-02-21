@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal} from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native'; // Import useNavigation
 import * as ImagePicker from 'expo-image-picker';
+import * as FileSystem from 'expo-file-system';
 
 import logo from '../assets/wclogo.png';
 import axios from 'axios';  
@@ -16,15 +17,27 @@ export default function ColorDetectionPage() {
     const [errorMessage, setErrorMessage] = useState(''); // Initialize error message variable
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }); // Coordinate variable that will be sent to API
     const [colorData, setColorData] = useState(null)
+    const [imageDimensions, setImageDimensions] = useState({ width: 300, height: 300 })
 
     const API_URL = 'https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/detect-colors'; //AWS API URL
+
+    useEffect(() => {
+        setColorData(null);
+        setCoordinates({ x: 0, y: 0 });
+    }, []);
 
     // Function that gets the coordinates from where user clicks on uploaded image
     const getClickCoordinate = (event) => {
         const { locationX, locationY } = event.nativeEvent;
-        setCoordinates({ x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) });
-        console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
-        processImageColors();
+        const newCoordinates = { x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) };
+        setCoordinates(newCoordinates);
+    
+        console.log(`Clicked at: (${newCoordinates.x}, ${newCoordinates.y})`);
+    
+        // Ensure the API is called only AFTER state updates
+        setTimeout(() => {
+            processImageColors();
+        }, 100);
     };
 
     // Function to process the selected image - sends image to API with coordinates and fetches the result
@@ -34,55 +47,39 @@ export default function ColorDetectionPage() {
             setErrorMessage("Image URI is missing");
             return;
         }
-    
+
+        const formData = new FormData();
+
+        // Convert image URI to a file format that fetch can accept
+        const file = {
+        uri: imageURI,
+        name: 'image.jpg',
+        type: 'image/jpeg',
+        };
+
+        formData.append('image', file);
+        formData.append('user_email', 'kimanip@spu.edu');
+        formData.append('coordinates', JSON.stringify([
+        { x: coordinates.x, y: coordinates.y },
+        ])); // Coordinates
+
         try {
-            // Fetch the image as a blob
-            const response = await fetch(imageURI);
-            const blob = await response.blob();
-    
-            // Convert the blob to a base64 string
-            const reader = new FileReader();
-            reader.readAsDataURL(blob);
-            reader.onloadend = async () => {
-                const base64data = reader.result.split(',')[1]; // Get the base64 string without the prefix
-    
-                const userInformation = {
-                    s3_key: "shirts.jpg", // Replace with the actual S3 key if available
-                    user_email: "kimanip@spu.edu", // Replace with the actual user email if available
-                    coordinates: [
-                        {
-                            x: coordinates.x,
-                            y: coordinates.y,
-                        }
-                    ],
-                    image: base64data // Send the base64 string as the image
-                };
-        
-                let config = {
-                    method: 'post',
-                    maxBodyLength: Infinity,
-                    url: API_URL,
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    data: JSON.stringify(userInformation)
-                };
-        
-                try {
-                    const response = await axios.request(config);
-                    console.log('Response:', response.data);
-                    const responseData = response.data[0]; // Assuming you want to use the first color data object
-                    setColorData(responseData);
-                    console.log(colorData)
-                } catch (error) {
-                    console.error('Error:', error.message);
-                    setErrorMessage("Failed to fetch color data");
-                }
-            };
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                'Content-Type': 'multipart/form-data',
+                },
+                body: formData,
+            });
+
+            const data = await response.json();
+            console.log(data)
+            setColorData(data[0])
+            console.log(colorData)
         } catch (error) {
-            console.error('Error:', error.message);
-            setErrorMessage("Failed to fetch image data");
+            console.error('Error detecting colors:', error);
         }
+    
     };
 
     // Test Function for uploading to API
@@ -155,6 +152,21 @@ export default function ColorDetectionPage() {
         }
     }, [colorData]);
 
+    useEffect(() => {
+        setColorData(null);
+        setCoordinates({ x: 0, y: 0 });
+    
+        Image.getSize(imageURI, (width, height) => {
+            let new_width = 300;
+            let new_height = Math.round(height * (new_width / width));
+            console.log(new_width);
+            console.log(new_height);
+            setImageDimensions({ width: new_width, height: new_height });
+        }, (error) => {
+            console.error('Error getting image dimensions:', error);
+        });
+    }, [imageURI]); // Dependency array ensures it updates if the URI changes
+
     return (
         <View style={styles.container}>
     
@@ -171,12 +183,35 @@ export default function ColorDetectionPage() {
                     <TouchableOpacity
                         onPress={(event) => {
                             getClickCoordinate(event);
-                            // processImageColors();
                         }}
                     >
-                        <Image source={{ uri: imageURI }} style={styles.image} />
+                        <Image 
+                            source={{ uri: imageURI }} 
+                            style={{ 
+                                width: imageDimensions.width, // Set a fixed width for the image
+                                height: imageDimensions.height, // Set a fixed height for the image
+                                resizeMode: 'contain', // Maintain the aspect ratio
+                            }} 
+                        />
+
                     </TouchableOpacity>
                     
+                    {/* Display a circle at the clicked coordinates */}
+                    {colorData ? (
+                        <View
+                            style={[
+                                styles.highlightCircle,
+                                {
+                                    left: coordinates.x - 15, // Adjust for the size of the circle (15px radius)
+                                    top: coordinates.y - 15,  // Adjust for the size of the circle (15px radius)
+                                }
+                            ]}
+                        />
+                        ) : (
+                            null
+                        )
+                    };
+
                 </View>
     
                
@@ -254,10 +289,16 @@ const styles = StyleSheet.create({
     imageContainer: {
         alignItems: 'center',
         justifyContent: 'center',
+        position: 'relative',
     },
-    image: {
-        width: 300,
-        height: 200,
+    highlightCircle: {
+        position: 'absolute',
+        width: 30,
+        height: 30,
+        borderRadius: 15, // Makes it circular
+        backgroundColor: 'rgba(0, 255, 0, 0.5)', // Semi-transparent green
+        borderWidth: 2,
+        borderColor: 'green',
     },
     colorInfoContainer: { 
         backgroundColor: '#fff',
