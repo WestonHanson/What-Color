@@ -12,34 +12,34 @@ import addimage from '../assets/addimage.png';
 
 export default function ColorDetectionPage() {
 
-    // Page after uploading an image from home page
+    
     const navigation = useNavigation();
-    const [imageUriTop, setImageUriTop] = useState(null); // State to store the selected image URI
-    const [imageUriBottom, setImageUriBottom] = useState(null); // State to store the selected image URI
+    const [imageUriTop, setImageUriTop] = useState(null); 
+    const [imageUriBottom, setImageUriBottom] = useState(null); 
 
-    const route = useRoute(); // Uses route to get the URI sent in the parameter
-    const { imageURI } = route.params || {}; // Sets image URI from parameters
-    const [message, setMessage] = useState(''); // Error or success message from API
-    const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }) // Coordinate variable that will be sent to API
+    const route = useRoute(); 
+    const { imageURI } = route.params || {}; 
+    const [message, setMessage] = useState('');
+    const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }) 
 
-    // Function that gets the coordinates from where user clicks on uploaded image
+   
     const getClickCoordinate = (event) => {
         const { locationX, locationY } = event.nativeEvent;
         setCoordinates({ x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) });
         console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
     };
 
-     // Function to process the selected image - sends image to API with coordinates and fetches the result
+    
      const processImageColors = async () => {
         if (!imageURI) {
             setMessage('Please select an image first.');
             return;
         }
 
-        const formData = new FormData(); // Creates form data to send to AIP
+        const formData = new FormData(); 
         formData.append('image', {
             uri: imageURI,
-            type: 'image/jpeg',  // Adjust the type based on the image format
+            type: 'image/jpeg',  // We're gonna have to adjust the type based on the image format.
             name: 'image.jpg',
         });
         formData.append('coordinates', JSON.stringify(coordinates))
@@ -56,7 +56,7 @@ export default function ColorDetectionPage() {
 
             if (response.status === 200) {
                 const { message, image_path } = response.data;
-                setMessage(message);  // Show the success message from Flask
+                setMessage(message);  // set a message
             }
         } catch (error) {
             setMessage('Error processing the image.');
@@ -91,7 +91,7 @@ export default function ColorDetectionPage() {
                     <View style={styles.imageOneContainer}>
                         {imageUriTop ? (
                             <>
-                                <TouchableOpacity // Uploaded image as a button so user can click it 
+                                <TouchableOpacity
                                     onPress={(event) => {
                                         getClickCoordinate(event);
                                         processImageColors();
@@ -123,7 +123,7 @@ export default function ColorDetectionPage() {
                         <View>
                             {imageUriBottom ? (
                                 <>
-                                    <TouchableOpacity // Uploaded image as a button so user can click it 
+                                    <TouchableOpacity
                                         onPress={(event) => {
                                             getClickCoordinate(event);
                                             processImageColors();
@@ -150,7 +150,7 @@ export default function ColorDetectionPage() {
                         <View>
                             {imageUriBottom ? (
                                 <>
-                                    <TouchableOpacity // Uploaded image as a button so user can click it 
+                                    <TouchableOpacity 
                                         onPress={(event) => {
                                             getClickCoordinate(event);
                                             processImageColors();
@@ -251,10 +251,10 @@ const styles = StyleSheet.create ({
         marginBottom: 150,
     },
     imageOneContainer: {
-        alignItems: 'center', // Center the contents of this container
-        marginBottom: 20, // Add spacing between image one and other content
-        minHeight: 200, // Reserve space for the image or ImageButton
-        justifyContent: 'center', // Center the ImageButton vertically when the image is not present
+        alignItems: 'center',
+        marginBottom: 20,
+        minHeight: 200, 
+        justifyContent: 'center', 
     },
     category: {
         height: 50,
@@ -268,22 +268,22 @@ const styles = StyleSheet.create ({
         marginBottom: 20,
       },
     imageTwoContainer: {
-        alignItems: 'center', // Center the contents of this container
-        marginTop: 50, // Add spacing between image two and other content
-        minHeight: 10, // Reserve space for the image or ImageButton
-        justifyContent: 'center', // Center the ImageButton vertically when the image is not present
+        alignItems: 'center', 
+        marginTop: 50, 
+        minHeight: 10, // This reserves space for the image or the ImageButton
+        justifyContent: 'center', 
     },
     imageThreeContainer: {
-        alignItems: 'center', // Center the contents of this container
-         // Add spacing between image two and other content
-        minHeight: 0, // Reserve space for the image or ImageButton
-        justifyContent: 'center', // Center the ImageButton vertically when the image is not present
+        alignItems: 'center', 
+
+        minHeight: 0, 
+        justifyContent: 'center', 
     },
     resetButtonContainer: {
-        marginTop: 10, // Add space between the image and reset button
+        marginTop: 10,
     },
     resetText: {
-        color: '#FF0000', // Customize as needed
+        color: '#FF0000', 
         fontSize: 16,
         fontWeight: 'bold',
         textAlign: 'center',
@@ -291,17 +291,17 @@ const styles = StyleSheet.create ({
     imageOne: {
         width: 300,
         height: 200,
-        resizeMode: 'cover', // Ensure the image fills the space proportionally
+        resizeMode: 'cover', // This is to make sure the image fill the space however we want.
     },
     imageTwo: {
         width: 300,
         height: 200,
-        resizeMode: 'cover', // Ensure the image fills the space proportionally
+        resizeMode: 'cover', 
     },
     imageThree: {
         width: 300,
         height: 200,
-        resizeMode: 'cover',  // Ensure the image fills the space proportionally
+        resizeMode: 'cover',  
     },
     
     resultBox: {
