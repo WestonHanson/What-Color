@@ -25,10 +25,12 @@ export default function HomePageScreen() {
             <View style={styles.header}>
 
                 {/* Logo */}
-                <View style={styles.logoContainer}>
-                    <Image source={logo} style={styles.logo} />
-                    <View style={styles.logoLine}></View>
-                </View>
+                <TouchableOpacity onPress={() => navigation.navigate('Home')}>
+            <View style={styles.logoContainer}>
+                <Image source={logo} style={styles.logo} />
+                <View style={styles.logoLine}></View>
+            </View>
+                </TouchableOpacity>
             </View>
 
             {/* Upload Button */}
@@ -118,6 +120,7 @@ const styles = StyleSheet.create({
         height: 44,
     },
     uploadtesxt: {
-        fontWeight: 'bold'
+        fontWeight: 'bold',
+        flex:'center',
     },
 });

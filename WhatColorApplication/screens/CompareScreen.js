@@ -264,7 +264,7 @@ export default function ColorDetectionPage() {
                                         style={styles.imageOne}
                                         onLoad={() => handleAddImage(imageUriTop)} // Add image to map when image is loaded
                                     />
-                                    {imageES6Map && imageES6Map.has(imageUriTop) && (
+                                    {/* {imageES6Map && imageES6Map.has(imageUriTop) && (
                                         <View>
                                             {imageES6Map.get(imageUriTop)?.map((coordinate, index) => (
                                                 <View
@@ -276,7 +276,7 @@ export default function ColorDetectionPage() {
                                                 />
                                             ))}
                                         </View>
-                                    )};
+                                    )}; */}
                                 </TouchableOpacity>
                                 <TouchableOpacity 
                                     style={styles.resetButtonContainer}
@@ -307,7 +307,7 @@ export default function ColorDetectionPage() {
                                             style={styles.imageOne}
                                             onLoad={() => handleAddImage(imageUriBottom)} // Add image to map when image is loaded
                                         />
-                                        {imageES6Map && imageES6Map.has(imageUriBottom) && (
+                                        {/* {imageES6Map && imageES6Map.has(imageUriBottom) && (
                                             <View>
                                                 {imageES6Map.get(imageUriBottom)?.map((coordinate, index) => (
                                                     <View
@@ -319,7 +319,7 @@ export default function ColorDetectionPage() {
                                                     />
                                                 ))}
                                             </View>
-                                        )};
+                                        )}; */}
                                     </TouchableOpacity>
                                     <TouchableOpacity 
                                         style={styles.resetButtonContainer}

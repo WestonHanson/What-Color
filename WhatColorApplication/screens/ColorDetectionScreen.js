@@ -11,7 +11,7 @@ import axios from 'axios';
 export default function ColorDetectionPage() {
 
     // Page after uploading an image from home page
-
+    const navigation = useNavigation();
     const route = useRoute(); // Uses route to get the URI sent in the parameter
     const { imageURI } = route.params || {}; // Sets image URI from parameters
     const [errorMessage, setErrorMessage] = useState(''); // Initialize error message variable
@@ -172,10 +172,12 @@ export default function ColorDetectionPage() {
     
             {/* Header */}
             <View style={styles.header}>
-                <View style={styles.logoContainer}>
-                    <Image source={logo} style={styles.logo} />
-                    <View style={styles.logoLine}></View>
-                </View>
+            <TouchableOpacity onPress={() => navigation.navigate('Home')}>
+            <View style={styles.logoContainer}>
+                <Image source={logo} style={styles.logo} />
+                <View style={styles.logoLine}></View>
+            </View>
+                </TouchableOpacity>
             </View>
     
             <View style={styles.contentContainer}>
