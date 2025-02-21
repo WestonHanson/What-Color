@@ -6,12 +6,14 @@ import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';  
 import ImageButton from '../image-upload-button';
 import logo from '../assets/wclogo.png'; 
+import match from '../assets/match.jpg'; // Path to match icon
+import addimage from '../assets/addimage.png';
 
 
 export default function ColorDetectionPage() {
 
     // Page after uploading an image from home page
-
+    const navigation = useNavigation();
     const [imageUriTop, setImageUriTop] = useState(null); // State to store the selected image URI
     const [imageUriBottom, setImageUriBottom] = useState(null); // State to store the selected image URI
 
@@ -68,10 +70,12 @@ export default function ColorDetectionPage() {
         <View style={styles.container}>
             {/* Header */}
             <View style={styles.header}>
-                <View style={styles.logoContainer}>
-                    <Image source={logo} style={styles.logo} />
-                    <View style={styles.logoLine}></View>
-                </View>
+            <TouchableOpacity onPress={() => navigation.navigate('Home')}>
+            <View style={styles.logoContainer}>
+                <Image source={logo} style={styles.logo} />
+                <View style={styles.logoLine}></View>
+            </View>
+                </TouchableOpacity>
             </View>
 
             {/* Main Content */}
@@ -99,7 +103,7 @@ export default function ColorDetectionPage() {
                                     style={styles.category}
                                     placeholder="pants"
                                     placeholderTextColor="#0000"
-                                    value={category}
+                                    
                                     />
                                 </TouchableOpacity>
                                 <TouchableOpacity 
@@ -141,6 +145,50 @@ export default function ColorDetectionPage() {
                     </View>
                 </View>
 
+
+                <View style={styles.imageThreeContainer}>
+                        <View>
+                            {imageUriBottom ? (
+                                <>
+                                    <TouchableOpacity // Uploaded image as a button so user can click it 
+                                        onPress={(event) => {
+                                            getClickCoordinate(event);
+                                            processImageColors();
+                                        }}
+                                        >
+                                        <Image source={{ uri: imageUriBottom }} style={styles.imageThree} />
+                                    </TouchableOpacity>
+                                    <TouchableOpacity 
+                                        style={styles.resetButtonContainer}
+                                        onPress={() => setImageUriBottom(null)}
+                                    >
+                                        <Text style={styles.resetText}>Reset Image Three</Text>
+                                    </TouchableOpacity>
+                                </>
+                            ) : (
+                                <ImageButton detectColors={false} setImageUri={setImageUriBottom} />
+                            )}
+                        </View>
+                    </View>
+
+                    
+
+                
+
+                <View style={styles.footer}>
+                <TouchableOpacity onPress={() => navigation.navigate('Compare')}>
+                    <Image source={match} style={styles.matchIcon} />
+                    <Text style={styles.comparetext}>Compare</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity onPress={() => navigation.navigate('Compare')}>
+                    <Image source={addimage} style={styles.addimage} />
+                    <Text style={styles.addtext}>Add Image</Text>
+                </TouchableOpacity>
+            </View>
+        
+                
+
                 {/* <View style={styles.resetBoxContainer}>
                     <View style={styles.resetButtonBox}>
                         <TouchableOpacity style={styles.resetButton} onPress={() => setImageUriTop(null)}>
@@ -153,18 +201,19 @@ export default function ColorDetectionPage() {
                     </View>
                 </View> */}
 
-                <TouchableOpacity style={styles.CompareButton} onPress={() => console.log("Compare button pressed")}>
-                    <Text style={styles.CompareButtonText}>COMPARE</Text>
-                </TouchableOpacity>
+
 
                 {/* Results Box */}
 
                 <View style={styles.resultBox}>
                     <Text style={styles.resultsText}>RESULT</Text>
                 </View>
-                                                
+                
+                            
             </View>
+             
         </View>
+
         </ScrollView>
     );
 };
@@ -220,8 +269,14 @@ const styles = StyleSheet.create ({
       },
     imageTwoContainer: {
         alignItems: 'center', // Center the contents of this container
-        marginTop: 10, // Add spacing between image two and other content
-        minHeight: 200, // Reserve space for the image or ImageButton
+        marginTop: 50, // Add spacing between image two and other content
+        minHeight: 10, // Reserve space for the image or ImageButton
+        justifyContent: 'center', // Center the ImageButton vertically when the image is not present
+    },
+    imageThreeContainer: {
+        alignItems: 'center', // Center the contents of this container
+         // Add spacing between image two and other content
+        minHeight: 0, // Reserve space for the image or ImageButton
         justifyContent: 'center', // Center the ImageButton vertically when the image is not present
     },
     resetButtonContainer: {
@@ -243,24 +298,12 @@ const styles = StyleSheet.create ({
         height: 200,
         resizeMode: 'cover', // Ensure the image fills the space proportionally
     },
-    
-    CompareButton: {
-        width: '30%',
-        height: 50,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#000',
-        borderRadius: 5,
-        marginBottom: -70,
-        marginHorizontal:140,
-        top: -90,
+    imageThree: {
+        width: 300,
+        height: 200,
+        resizeMode: 'cover',  // Ensure the image fills the space proportionally
     },
     
-    CompareButtonText: {
-        color: '#fff',
-        fontSize: 16,
-        fontWeight: 'bold',
-    },
     resultBox: {
         height: 40,
         backgroundColor: '#f1f1f1',
@@ -274,7 +317,7 @@ const styles = StyleSheet.create ({
         width: 300,
         height: 150,
         alignSelf: 'center', 
-        marginTop:20,
+        marginTop:80,
     },
 
     resultsText: {
@@ -284,4 +327,28 @@ const styles = StyleSheet.create ({
         paddingHorizontal: 10,
         marginTop:-120,
     },
+    footer: {
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+        paddingHorizontal: 30,
+        paddingVertical: 10,
+    },
+    matchIcon: {
+        width: 44,
+        height: 44,
+        marginRight:210,
+    },
+    addimage: {
+        width: 44,
+        height: 44,
+    },
+    addtext: {
+        fontWeight: 'bold',
+        marginHorizontal:-15,
+    },
+    comparetext: {
+        fontWeight: 'bold',
+        marginHorizontal:-8,
+    },
+
 });

@@ -42,10 +42,6 @@ export default function DrawerContent({ navigation }) {
         </TouchableOpacity>
       </View>
 
-
-
-
-
     </View>
   );
 }

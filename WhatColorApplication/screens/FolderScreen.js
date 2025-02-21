@@ -81,10 +81,13 @@ const FolderScreen = () => {
     return (
         <View style={styles.container}>
             {/* Logo Section */}
+            <TouchableOpacity onPress={() => navigation.navigate('Home')}>
             <View style={styles.logoContainer}>
                 <Image source={logo} style={styles.logo} />
                 <View style={styles.logoLine}></View>
             </View>
+                </TouchableOpacity>
+            
 
             {/* Folder List */}
             <FlatList
