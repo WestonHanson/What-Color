@@ -36,7 +36,7 @@ export default function App() {
         <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }} />
         {/* Replace HomepageScreen with DrawerNavigator */}
         <Stack.Screen
-          name="Home"
+          name="Main"
           component={DrawerNavigator}
           options={{ headerShown: false }} // Optional: Hide the stack header
         />

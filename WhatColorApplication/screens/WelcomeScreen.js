@@ -21,7 +21,7 @@ export default function LoginScreen() {
       <Text style={styles.subheading}>Discover Your Colors!</Text>
 
           {/* Get Started Button */}
-    <TouchableOpacity style={styles.GetStartedbutton} onPress={() => navigation.navigate('Home')}>
+    <TouchableOpacity style={styles.GetStartedbutton} onPress={() => navigation.navigate('Main')}>
   <Text style={styles.GetStartedbuttonText}>GET STARTED</Text>
 </TouchableOpacity>
 

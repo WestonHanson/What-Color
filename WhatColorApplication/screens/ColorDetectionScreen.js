@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal} from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native'; // Import useNavigation
 import * as ImagePicker from 'expo-image-picker';
+import * as FileSystem from 'expo-file-system';
 
 import logo from '../assets/wclogo.png';
 import axios from 'axios';  
@@ -16,48 +17,69 @@ export default function ColorDetectionPage() {
     const [errorMessage, setErrorMessage] = useState(''); // Initialize error message variable
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }); // Coordinate variable that will be sent to API
     const [colorData, setColorData] = useState(null)
+    const [imageDimensions, setImageDimensions] = useState({ width: 300, height: 300 })
 
-    const API_URL = 'https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/color-detection'; //AWS API URL
+    const API_URL = 'https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/detect-colors'; //AWS API URL
+
+    useEffect(() => {
+        setColorData(null);
+        setCoordinates({ x: 0, y: 0 });
+    }, []);
 
     // Function that gets the coordinates from where user clicks on uploaded image
     const getClickCoordinate = (event) => {
         const { locationX, locationY } = event.nativeEvent;
-        setCoordinates({ x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) });
-        console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
+        const newCoordinates = { x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) };
+        setCoordinates(newCoordinates);
+    
+        console.log(`Clicked at: (${newCoordinates.x}, ${newCoordinates.y})`);
+    
+        // Ensure the API is called only AFTER state updates
+        setTimeout(() => {
+            processImageColors();
+        }, 100);
     };
 
     // Function to process the selected image - sends image to API with coordinates and fetches the result
     const processImageColors = async () => {
-        
-        const userInformation = {
-            url: imageURI,
-            coordinates:{
-                x: coordinates.x,
-                y: coordinates.y,
-            },
+
+        if (!imageURI) {
+            setErrorMessage("Image URI is missing");
+            return;
+        }
+
+        const formData = new FormData();
+
+        // Convert image URI to a file format that fetch can accept
+        const file = {
+        uri: imageURI,
+        name: 'image.jpg',
+        type: 'image/jpeg',
         };
 
-        console.log(userInformation);
+        formData.append('image', file);
+        formData.append('user_email', 'kimanip@spu.edu');
+        formData.append('coordinates', JSON.stringify([
+        { x: coordinates.x, y: coordinates.y },
+        ])); // Coordinates
 
-        const response = await axios.post(API_URL, userInformation)
-        .then(response => {
-            console.log('Response:', response.data);
-            if (response.data.statusCode == "200"){
-                setColorData(response.data.color);
-            } else if (response.data.statusCode == "401"){
-                setErrorMessage("User does not exist");
-                return;
-            } else if (response.data.statusCode == "500"){
-                setErrorMessage("Error in database");
-                return;
-            } else {
-                setErrorMessage("Something went wrong");
-                return;
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        })
+        try {
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                'Content-Type': 'multipart/form-data',
+                },
+                body: formData,
+            });
+
+            const data = await response.json();
+            console.log(data)
+            setColorData(data[0])
+            console.log(colorData)
+        } catch (error) {
+            console.error('Error detecting colors:', error);
+        }
+    
     };
 
     // Test Function for uploading to API
@@ -120,6 +142,31 @@ export default function ColorDetectionPage() {
     //     })
     // }
 
+    const resetColorData = () => {
+        setColorData(null);
+    }
+
+    useEffect(() => {
+        if (colorData) {
+            console.log('Updated colorData:', colorData);
+        }
+    }, [colorData]);
+
+    useEffect(() => {
+        setColorData(null);
+        setCoordinates({ x: 0, y: 0 });
+    
+        Image.getSize(imageURI, (width, height) => {
+            let new_width = 300;
+            let new_height = Math.round(height * (new_width / width));
+            console.log(new_width);
+            console.log(new_height);
+            setImageDimensions({ width: new_width, height: new_height });
+        }, (error) => {
+            console.error('Error getting image dimensions:', error);
+        });
+    }, [imageURI]); // Dependency array ensures it updates if the URI changes
+
     return (
         <View style={styles.container}>
     
@@ -127,6 +174,7 @@ export default function ColorDetectionPage() {
             <View style={styles.header}>
                 <View style={styles.logoContainer}>
                     <Image source={logo} style={styles.logo} />
+                    <View style={styles.logoLine}></View>
                 </View>
             </View>
     
@@ -135,12 +183,35 @@ export default function ColorDetectionPage() {
                     <TouchableOpacity
                         onPress={(event) => {
                             getClickCoordinate(event);
-                            processImageColors();
                         }}
                     >
-                        <Image source={{ uri: imageURI }} style={styles.image} />
+                        <Image 
+                            source={{ uri: imageURI }} 
+                            style={{ 
+                                width: imageDimensions.width, // Set a fixed width for the image
+                                height: imageDimensions.height, // Set a fixed height for the image
+                                resizeMode: 'contain', // Maintain the aspect ratio
+                            }} 
+                        />
+
                     </TouchableOpacity>
                     
+                    {/* Display a circle at the clicked coordinates */}
+                    {colorData ? (
+                        <View
+                            style={[
+                                styles.highlightCircle,
+                                {
+                                    left: coordinates.x - 15, // Adjust for the size of the circle (15px radius)
+                                    top: coordinates.y - 15,  // Adjust for the size of the circle (15px radius)
+                                }
+                            ]}
+                        />
+                        ) : (
+                            null
+                        )
+                    };
+
                 </View>
     
                
@@ -148,138 +219,142 @@ export default function ColorDetectionPage() {
     
                 {/*Display color data if available */}
                 {colorData ? (
-                    <View style={styles.colorInfoContainer}>
-                        <Text style={styles.colorName}>Name: {colorData.name}</Text>
-                        <Text style={styles.hexCode}>HEX: {colorData.hex}</Text>
-                    </View>
+                    <TouchableOpacity
+                        onPress={() => {
+                            resetColorData();
+                        }}
+                    >
+                        <Text>Reset color or click screen again</Text>
+                    </TouchableOpacity>
                 ) : (
-                    !errorMessage && <Text style={styles.infoText}>Click on the image to detect color</Text>
+                    <Text style={styles.infoText}>Click on the image to detect color</Text>
                 )}
             </View>
+       
+            {/* For Demo purposes only(Can delete Later.) */}
+            {/* Name Input */}
+            <TextInput 
+                style={styles.ExColorName}
+                placeholder="Name: Sky Blue"
+                placeholderTextColor="#000"
+                value={colorData ? `Name: ${colorData.color_name}` : 'Name: click above'}
+            />
 
-        
-    {/* For Demo purposes only(Can delete Later.) */}
-        {/* Name Input */}
-        <TextInput 
-            style={styles.ExColorName}
-            placeholder="Name: Sky Blue"
-            placeholderTextColor="#000"
-        />
-
-        {/* HEX Input */}
-        <TextInput 
-            style={styles.ExColorHex}
-            placeholder="HEX: #1DDEFF"
-            placeholderTextColor="#000"
-        />
+            <TextInput 
+                style={styles.ExColorHex}
+                placeholder="Hex: #1DDEFF"
+                placeholderTextColor="#000"
+                value={colorData ? `Hex: ${colorData.hex}` : 'Hex: click above'}
+            />
 
             <TouchableOpacity style={styles.SaveButton} onPress={() => console.log("Save button pressed")}>
-                    <Text style={styles.SaveButtonText}>Save</Text>
-                </TouchableOpacity>
+                <Text style={styles.SaveButtonText}>Save</Text>
+            </TouchableOpacity>
         </View>
     );
 }
 
 const styles = StyleSheet.create({ 
-        container: {
-            flex: 1,
-            backgroundColor: '#fff',
-            justifyContent: 'space-between',
-        },
-        header: {
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            paddingHorizontal: 15,
-            borderBottomWidth: 1,
-            borderBottomColor: '#ccc',
-        },
-        logoContainer: {
-            flex: 1,
-            alignItems: 'center',
-        },
-        logo: {
-            width: 120,
-            height: 80,
-            resizeMode: 'contain',
-        },
-        hamburger: {
-            fontSize: 24,
-            fontWeight: 'bold',
-            color: '#000',
-        },
-        contentContainer: {
-            flex: 1,
-            justifyContent: 'center',
-            alignItems: 'center',
-        },
-        imageContainer: {
-            alignItems: 'center',
-            justifyContent: 'center',
-        },
-        image: {
-            width: 300,
-            height: 200,
-        },
-        colorInfoContainer: { 
-            backgroundColor: '#fff',
-            padding: 20,
-            borderRadius: 10,
-            alignItems: 'center',
-            marginTop: 50,
-        },
-        colorName: {
-            fontSize: 18,
-            fontWeight: 'bold',
-        },
-        hexCode: {
-            fontSize: 16,
-            color: '#333',
-        },
-        SaveButton: {
-            width: '30%',
-            height: 50,
-            justifyContent: 'center',
-            alignItems: 'center',
-            backgroundColor: '#000',
-            borderRadius: 5,
-            marginBottom: -70,
-            marginHorizontal:140,
-            top: -90,
-        },
-        ExColorName: {
-            height: 50,
-            width: '50%', 
-            borderWidth: 1,
-            borderColor: '#000', 
-            borderRadius: 8, 
-            paddingHorizontal: 10, 
-            fontSize: 16,
-            color: '#000',
-            marginBottom: 20,
-            marginHorizontal:20,
-            fontWeight: 'bold',
-          },
-          ExColorHex: {
-            height: 50,
-            width: '50%', 
-            borderWidth: 1,
-            borderColor: '#000', 
-            borderRadius: 8, 
-            paddingHorizontal: 10, 
-            fontSize: 16,
-            color: '#000',
-            marginBottom: 120,
-            marginHorizontal:20,
-            fontWeight: 'bold',
-          },
-        SaveButtonText: {
-            color: '#fff',
-            fontSize: 26,
-            fontWeight: 'bold',
-        },
-    
-        
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+        justifyContent: 'space-between',
+    },
 
-
+    logoContainer: {
+        flex: 1,
+        alignItems: 'center',
+    },
+    logo: {
+        width: 90,
+        height: 90,
+        resizeMode: 'contain',
+    },
+    logoLine: {
+        marginTop: 5,
+        borderBottomWidth: 1,
+        borderBottomColor: '#000',
+        width: '80%',
+        },
+    hamburger: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        color: '#000',
+    },
+    contentContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    imageContainer: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        position: 'relative',
+    },
+    highlightCircle: {
+        position: 'absolute',
+        width: 30,
+        height: 30,
+        borderRadius: 15, // Makes it circular
+        backgroundColor: 'rgba(0, 255, 0, 0.5)', // Semi-transparent green
+        borderWidth: 2,
+        borderColor: 'green',
+    },
+    colorInfoContainer: { 
+        backgroundColor: '#fff',
+        padding: 20,
+        borderRadius: 10,
+        alignItems: 'center',
+        marginTop: 50,
+    },
+    colorName: {
+        fontSize: 18,
+        fontWeight: 'bold',
+    },
+    hexCode: {
+        fontSize: 16,
+        color: '#333',
+    },
+    SaveButton: {
+        width: '30%',
+        height: 50,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#000',
+        borderRadius: 5,
+        marginBottom: -70,
+        marginHorizontal:140,
+        top: -90,
+    },
+    ExColorName: {
+        height: 50,
+        width: '50%', 
+        borderWidth: 1,
+        borderColor: '#000', 
+        borderRadius: 8, 
+        paddingHorizontal: 10, 
+        fontSize: 16,
+        color: '#000',
+        marginBottom: 20,
+        marginHorizontal:20,
+        fontWeight: 'bold',
+        },
+        ExColorHex: {
+        height: 50,
+        width: '50%', 
+        borderWidth: 1,
+        borderColor: '#000', 
+        borderRadius: 8, 
+        paddingHorizontal: 10, 
+        fontSize: 16,
+        color: '#000',
+        marginBottom: 120,
+        marginHorizontal:20,
+        fontWeight: 'bold',
+        },
+    SaveButtonText: {
+        color: '#fff',
+        fontSize: 26,
+        fontWeight: 'bold',
+    },
 });

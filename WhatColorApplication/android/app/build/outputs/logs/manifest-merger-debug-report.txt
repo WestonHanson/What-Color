@@ -1,0 +1,1025 @@
+-- Merging decision tree log ---
+manifest
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:1:1-32:12
+MERGED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:1:1-32:12
+INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml:1:1-7:12
+INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml:1:1-7:12
+INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml:1:1-7:12
+MERGED from [:expo] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:react-native-gesture-handler] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-gesture-handler\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:react-native-safe-area-context] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-safe-area-context\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:react-native-screens] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-screens\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:react-native-vision-camera] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-vision-camera\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:react-native-async-storage_async-storage] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\@react-native-async-storage\async-storage\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:react-native-reanimated] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-reanimated\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:react-native-vector-icons] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-vector-icons\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-43:12
+MERGED from [:expo-asset] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-asset\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:expo-camera] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-camera\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-10:12
+MERGED from [:expo-constants] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-constants\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-33:12
+MERGED from [:expo-font] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-font\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:expo-image-loader] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-loader\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-57:12
+MERGED from [:expo-keep-awake] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-keep-awake\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [:expo-modules-core] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-18:12
+MERGED from [com.facebook.react:react-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\df3d3ac9b5d6c46a41caaac611b52c84\transformed\react-android-0.76.2-debug\AndroidManifest.xml:2:1-24:12
+MERGED from [com.google.android.material:material:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\3fed58fdb67d103e00e925bbd177cb8c\transformed\material-1.6.1\AndroidManifest.xml:17:1-26:12
+MERGED from [androidx.camera:camera-mlkit-vision:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\210eca6206ffda2d7bf6d49167bc91e8\transformed\camera-mlkit-vision-1.5.0-alpha03\AndroidManifest.xml:14:1-22:12
+MERGED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:17:1-34:12
+MERGED from [androidx.camera:camera-video:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\25978b2ea06a3da74be060347374dd81\transformed\camera-video-1.5.0-alpha03\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.camera:camera-lifecycle:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\8b96b4f9928d3bf634abb9db0d3f9166\transformed\camera-lifecycle-1.5.0-alpha03\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:17:1-36:12
+MERGED from [androidx.camera:camera-core:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\0a460408bccbca53076ca14406159030\transformed\camera-core-1.5.0-alpha03\AndroidManifest.xml:17:1-36:12
+MERGED from [androidx.camera:camera-view:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\a511f4a001c3c9eab365403457e0617e\transformed\camera-view-1.5.0-alpha03\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\bede736dfa07bfb04cff47ea2a8f678b\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:17:1-22:12
+MERGED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:2:1-38:12
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\abb36b380e92d912c087a9331ce135c8\transformed\constraintlayout-2.0.1\AndroidManifest.xml:2:1-11:12
+MERGED from [com.google.mlkit:barcode-scanning:17.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\4037cdeaadefff0972f869f110291436\transformed\barcode-scanning-17.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\0073bc4f5a6a6c8c6c115de02a0090ff\transformed\play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.mlkit:barcode-scanning-common:17.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b73d73e200dace16779dd922b8253486\transformed\barcode-scanning-common-17.0.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\11af4f7c6a8e49d62f234a44ff9b5e5a\transformed\vision-common-17.3.0\AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:2:1-26:12
+MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\8eefb200c046a6e0de32e09f87ab4a14\transformed\appcompat-1.6.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-v4:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\9d9705e44998e50a5b1c25adfd562b84\transformed\legacy-support-v4-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [com.github.bumptech.glide:glide:4.16.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\4d8449fd3895318cb6d0828e8b6f4d01\transformed\glide-4.16.0\AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\a37294358676e493f91e29f7ffc7c87c\transformed\viewpager2-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\563eac8a370871c040fb0c92615a13d7\transformed\play-services-base-18.5.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.mlkit:vision-interfaces:16.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\e97d5f3f455048ff5b2337beab43d9ed\transformed\vision-interfaces-16.3.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\fa089be8fb60f8b20286a0ff7637d6b2\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:2:1-5:12
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b2f0f57a9d4eccc975bfae5e83f0cef1\transformed\play-services-basement-18.4.0\AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.fragment:fragment:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\4f792f51fff6e44d947f15b9d27bb503\transformed\fragment-1.6.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.fragment:fragment-ktx:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\26b093deb2dda0726d9ae487ec152b40\transformed\fragment-ktx-1.6.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.foundation:foundation-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\282f2f0f9e002a5c3e6611767080a595\transformed\foundation-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\d370d04d3e790d589c0ffeb5b55f0dec\transformed\foundation-layout-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-core-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\c53e9235a0f9c18722353744e6b81c18\transformed\animation-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\e221ac2d22aaa8597d7369e76c313167\transformed\animation-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\866f9f674289ad8de6536c5b9cebe4ab\transformed\ui-unit-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\5b99de40bde487335ca520c10af5fc10\transformed\ui-graphics-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\0e48df49eb875b56fe5429126ad822a9\transformed\ui-geometry-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\9e843ae640bb28fcf2a79109ea191835\transformed\ui-util-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\a06c97325e88ce67052dffe1f632cfc4\transformed\ui-text-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\c16e132dc731e28a6f8123900b8d7009\transformed\ui-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\85d85976331cc6b1d4e6a255ab018351\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\7ec00a5ec3344c1b9bb0a0c317939c64\transformed\legacy-support-core-ui-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\e27c442a38fac794eaf97229c226fc2a\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\dbd7375eb3bb4c07feccb168af1a7dd5\transformed\loader-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\0b5fcf310bbaa5dd58d0b67729ccdb4a\transformed\emoji2-views-helper-1.3.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.activity:activity-ktx:1.7.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\95c055765973a4d2af3b34f35a894d12\transformed\activity-ktx-1.7.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.activity:activity:1.7.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\70b39d68e8a3f44957401fed54cffff3\transformed\activity-1.7.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\ec3e7a30d4bb8cc3cfc4ba530cfd4eda\transformed\coordinatorlayout-1.2.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1db7aee6197a650c6f857a7352b29d54\transformed\swiperefreshlayout-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.autofill:autofill:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\be0fd4642ed83449c20bb96b9f985daa\transformed\autofill-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [com.facebook.fresco:animated-gif:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\aa6093a5934dbf5f1cab488afb6bcd60\transformed\animated-gif-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:webpsupport:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\e02396d89cccd2f5110d83d21f784316\transformed\webpsupport-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:fresco:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\03b5a772098b9f1d1b2a2dc33ec60f28\transformed\fresco-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:imagepipeline-okhttp3:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\9ce892fd0ed3d7cb5f9b92f46c3c5936\transformed\imagepipeline-okhttp3-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:animated-base:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\7cb5b5f61faa3d7bb3284f9687c743ce\transformed\animated-base-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:animated-drawable:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\2373d6a2fe34ccba26d30d1deb6d6d39\transformed\animated-drawable-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:vito-options:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\939ec470cfc71e1f8725ee7cbb096180\transformed\vito-options-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:drawee:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\af3ed05edbf44e2f39ae826c5830a686\transformed\drawee-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:nativeimagefilters:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\e29f41c1f54c883f89dc78405b2f83e1\transformed\nativeimagefilters-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:memory-type-native:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\44000d4199d53e3e711ffff5777b06d0\transformed\memory-type-native-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:memory-type-java:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\996eb3517d71660672035cbcff2d890c\transformed\memory-type-java-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:imagepipeline-native:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\04f84ab9ba898c97d2ff8cef36c81475\transformed\imagepipeline-native-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:memory-type-ashmem:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1ac5aac58a064f9b3ac2a89a23908f62\transformed\memory-type-ashmem-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:imagepipeline:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\8dcae587816d129dcc7e7db5a38c79f8\transformed\imagepipeline-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:nativeimagetranscoder:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\0eafea280b1eea1311356a4f451fc56f\transformed\nativeimagetranscoder-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:imagepipeline-base:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\894d3619d2a7c25d1c36c4a001436727\transformed\imagepipeline-base-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:middleware:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\58a14c4814242653f568a4c6fec0d7e8\transformed\middleware-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:ui-common:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\8970f7949196520e791cfb6c53303942\transformed\ui-common-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:soloader:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b230d492d42c1f0480811625e5a9dddc\transformed\soloader-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.fresco:fbcore:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\6c0d6959dbeadf2f8dc14d63649bbb5d\transformed\fbcore-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\eb14cb015ba248c4972a4f779e0d751a\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\c3034bb3fffb5c9d198d3f28b085f20b\transformed\core-ktx-1.13.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\a49f11dee54b55a6e7c97c683eed5a1a\transformed\drawerlayout-1.1.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.transition:transition:1.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\da473a75e2d2b64fdd84f66d4fc2c236\transformed\transition-1.2.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\be711b31326e1eb6829497a91260c0e0\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\ba96c02529f6e2d4ddbdecb32d9e6ce8\transformed\vectordrawable-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.media:media:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1f91a94092e28226b260f9865722c6e6\transformed\media-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\dd1c93714d2cd1d338f0cbd558c884c5\transformed\viewpager-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\9e9bd0fbecfe4c5891701d672abde674\transformed\recyclerview-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\4f4c3322a20c2e20ab0fb5119621d339\transformed\slidingpanelayout-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\c4b35e0c7bff0fba922e63f58e63054e\transformed\customview-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\0854775ff6cb6ff0dc4d0c7bd5a5c1bb\transformed\asynclayoutinflater-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\aedf25b7f6de682b439eef323d64aac9\transformed\graphics-path-1.0.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\2b6ace796d49bc192639d04a5e328aed\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\9c21afa94c1f8a7a40c9e6b64f34a61a\transformed\savedstate-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\31fea36d346683740a137b8f774c3e4e\transformed\lifecycle-viewmodel-2.8.3\AndroidManifest.xml:2:1-5:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\d3656296d7f89331e0e165ad158ab2d4\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\047ad37e7c783151d1086822ac39630b\transformed\lifecycle-runtime-ktx-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\457e59759cbba94b7d07d6cb01f3a390\transformed\lifecycle-runtime-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\cbd81a333c6ecb5e6869a3fd2bc22f8a\transformed\lifecycle-viewmodel-ktx-2.8.3\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\51671c482c25a10b85c7377b775b63cd\transformed\lifecycle-viewmodel-savedstate-2.8.3\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\ef312c0d45c6c710a3be90a94221cf9c\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\b13c4be8f6ea952edfe007bdd497acb3\transformed\lifecycle-livedata-core-ktx-2.8.3\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\b611e7034a47d113cc976d4d24f46cc1\transformed\lifecycle-livedata-core-2.8.3\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\792134bddafd99517676b98a09b9352a\transformed\lifecycle-livedata-2.8.3\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\390d900d23dca963890d3286834098d8\transformed\lifecycle-runtime-compose-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\9092d01798245379019ceb09966817c2\transformed\runtime-saveable-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\54c7b0d0b2392255f2ad17359c71adf8\transformed\runtime-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\1723a68a80fa976d8b19ec2bbce516b6\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\fe9e165deadadc2b5dec84222ee64e59\transformed\tracing-1.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.tracing:tracing-ktx:1.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\42b1d697bc324ca83d8fc7416e499b6c\transformed\tracing-ktx-1.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [com.facebook.fresco:vito-renderer:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\3bab1499da79c3566808e1cc0cc1402a\transformed\vito-renderer-3.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\b9bb60c857f58c6e2afa7f518b641345\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.react:hermes-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\1b2f1fc23030fa67079ded77e307661f\transformed\hermes-android-0.76.2-debug\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.exifinterface:exifinterface:1.3.7] C:\Users\westo\.gradle\caches\8.10.2\transforms\9b923400fa83b027d8113ba29c66a2e0\transformed\exifinterface-1.3.7\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\29942d4bfb162451c3a75c934c2b74d5\transformed\cursoradapter-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\2b053dd10fb733718cb90183251ee102\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\d9a11c24174bafe9fc26557eb8dd7a56\transformed\cardview-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:15:1-38:12
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:15:1-41:12
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\77cba3fbf3bc3999f6519bebaaaf9892\transformed\transport-api-2.2.1\AndroidManifest.xml:15:1-22:12
+MERGED from [com.google.firebase:firebase-components:16.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\7cbb92ba88e9472c80dfdd4b026e2fe3\transformed\firebase-components-16.1.0\AndroidManifest.xml:15:1-23:12
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\6cc3247214de7da70ec9b949a241c1c5\transformed\firebase-encoders-json-17.1.0\AndroidManifest.xml:15:1-23:12
+MERGED from [com.github.bumptech.glide:gifdecoder:4.16.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\a4fb14109e0193c89ee7e55c2da44fc2\transformed\gifdecoder-4.16.0\AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.databinding:viewbinding:7.2.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\d7d3e4226ed1803fdada0d64b89f0551\transformed\viewbinding-7.2.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\ccabdde2e19fa94c8db7f114f0a89c16\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\ab41c410e00e9ad88c035a67b1925ea0\transformed\documentfile-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\693d75dfd75d8c3d20748b9c60d06348\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.print:print:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\280a340219cbc69347859a82d770cf5a\transformed\print-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b0207a88d01eb07f5503ea33daa922d5\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [com.facebook.fbjni:fbjni:0.6.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\8d4ecb22f94b0b7ade124ac0f04ba8b4\transformed\fbjni-0.6.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.facebook.soloader:soloader:0.12.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\cf220a6cb5d355a3cde88676233cabf3\transformed\soloader-0.12.1\AndroidManifest.xml:2:1-17:12
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\westo\.gradle\caches\8.10.2\transforms\9571daa26c18aec598e1a275a3845e05\transformed\image-1.0.0-beta1\AndroidManifest.xml:2:1-9:12
+	package
+		INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml
+	android:versionName
+		INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml
+	xmlns:tools
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:1:70-116
+	android:versionCode
+		INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml
+	xmlns:android
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:1:11-69
+uses-permission#android.permission.INTERNET
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:2:3-64
+MERGED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:11:5-67
+MERGED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:11:5-67
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:5-67
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:5-67
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:26:5-67
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:26:5-67
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:2:20-62
+uses-permission#android.permission.READ_EXTERNAL_STORAGE
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:3:3-77
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:10:5-80
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:10:5-80
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:12:5-80
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:12:5-80
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:3:20-75
+uses-permission#android.permission.RECORD_AUDIO
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:4:3-68
+MERGED from [:expo-camera] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-camera\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:5-71
+MERGED from [:expo-camera] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-camera\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:5-71
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:4:20-66
+uses-permission#android.permission.SYSTEM_ALERT_WINDOW
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:5:3-75
+MERGED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:5:3-75
+MERGED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:5:3-75
+MERGED from [com.facebook.react:react-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\df3d3ac9b5d6c46a41caaac611b52c84\transformed\react-android-0.76.2-debug\AndroidManifest.xml:16:5-78
+MERGED from [com.facebook.react:react-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\df3d3ac9b5d6c46a41caaac611b52c84\transformed\react-android-0.76.2-debug\AndroidManifest.xml:16:5-78
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:5:20-73
+uses-permission#android.permission.VIBRATE
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:6:3-63
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:6:20-61
+uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:7:3-78
+MERGED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:29:5-81
+MERGED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:29:5-81
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:9:5-81
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:9:5-81
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:11:5-81
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:11:5-81
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:7:20-76
+queries
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:8:3-14:13
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:12:5-18:15
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:12:5-18:15
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:14:5-25:15
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:14:5-25:15
+MERGED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:22:5-26:15
+MERGED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:22:5-26:15
+MERGED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:9:5-20:15
+MERGED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:9:5-20:15
+intent#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+data:scheme:https
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:9:5-13:14
+action#android.intent.action.VIEW
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:10:7-58
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:10:15-56
+category#android.intent.category.BROWSABLE
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:11:7-67
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:11:17-65
+data
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:12:7-37
+	android:scheme
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:12:13-35
+application
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:3-31:17
+MERGED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:3-31:17
+MERGED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:3-31:17
+INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml:6:5-162
+MERGED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:31:5-41:19
+MERGED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:31:5-41:19
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:20:5-31:19
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:20:5-31:19
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:27:5-55:19
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:27:5-55:19
+MERGED from [:expo-modules-core] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:5-16:19
+MERGED from [:expo-modules-core] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:5-16:19
+MERGED from [com.facebook.react:react-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\df3d3ac9b5d6c46a41caaac611b52c84\transformed\react-android-0.76.2-debug\AndroidManifest.xml:18:5-22:19
+MERGED from [com.facebook.react:react-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\df3d3ac9b5d6c46a41caaac611b52c84\transformed\react-android-0.76.2-debug\AndroidManifest.xml:18:5-22:19
+MERGED from [com.google.android.material:material:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\3fed58fdb67d103e00e925bbd177cb8c\transformed\material-1.6.1\AndroidManifest.xml:24:5-20
+MERGED from [com.google.android.material:material:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\3fed58fdb67d103e00e925bbd177cb8c\transformed\material-1.6.1\AndroidManifest.xml:24:5-20
+MERGED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:28:5-32:19
+MERGED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:28:5-32:19
+MERGED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-core:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\0a460408bccbca53076ca14406159030\transformed\camera-core-1.5.0-alpha03\AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-core:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\0a460408bccbca53076ca14406159030\transformed\camera-core-1.5.0-alpha03\AndroidManifest.xml:23:5-34:19
+MERGED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:22:5-36:19
+MERGED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:22:5-36:19
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\abb36b380e92d912c087a9331ce135c8\transformed\constraintlayout-2.0.1\AndroidManifest.xml:9:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\abb36b380e92d912c087a9331ce135c8\transformed\constraintlayout-2.0.1\AndroidManifest.xml:9:5-20
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\0073bc4f5a6a6c8c6c115de02a0090ff\transformed\play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\0073bc4f5a6a6c8c6c115de02a0090ff\transformed\play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\11af4f7c6a8e49d62f234a44ff9b5e5a\transformed\vision-common-17.3.0\AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\11af4f7c6a8e49d62f234a44ff9b5e5a\transformed\vision-common-17.3.0\AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:8:5-24:19
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:8:5-24:19
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\563eac8a370871c040fb0c92615a13d7\transformed\play-services-base-18.5.0\AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\563eac8a370871c040fb0c92615a13d7\transformed\play-services-base-18.5.0\AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\fa089be8fb60f8b20286a0ff7637d6b2\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\fa089be8fb60f8b20286a0ff7637d6b2\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b2f0f57a9d4eccc975bfae5e83f0cef1\transformed\play-services-basement-18.4.0\AndroidManifest.xml:5:5-7:19
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b2f0f57a9d4eccc975bfae5e83f0cef1\transformed\play-services-basement-18.4.0\AndroidManifest.xml:5:5-7:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\ef312c0d45c6c710a3be90a94221cf9c\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\ef312c0d45c6c710a3be90a94221cf9c\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\1723a68a80fa976d8b19ec2bbce516b6\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\1723a68a80fa976d8b19ec2bbce516b6\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:25:5-39:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:25:5-39:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\ccabdde2e19fa94c8db7f114f0a89c16\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\ccabdde2e19fa94c8db7f114f0a89c16\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [com.facebook.soloader:soloader:0.12.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\cf220a6cb5d355a3cde88676233cabf3\transformed\soloader-0.12.1\AndroidManifest.xml:11:5-15:19
+MERGED from [com.facebook.soloader:soloader:0.12.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\cf220a6cb5d355a3cde88676233cabf3\transformed\soloader-0.12.1\AndroidManifest.xml:11:5-15:19
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\westo\.gradle\caches\8.10.2\transforms\9571daa26c18aec598e1a275a3845e05\transformed\image-1.0.0-beta1\AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\westo\.gradle\caches\8.10.2\transforms\9571daa26c18aec598e1a275a3845e05\transformed\image-1.0.0-beta1\AndroidManifest.xml:7:5-20
+	android:extractNativeLibs
+		INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:221-247
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:221-247
+	android:label
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:48-80
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:48-80
+	tools:ignore
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml:6:75-114
+	android:roundIcon
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:116-161
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:116-161
+	tools:targetApi
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml:6:54-74
+	android:icon
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:81-115
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:81-115
+	android:allowBackup
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:162-188
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:162-188
+	android:theme
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:189-220
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:189-220
+	tools:replace
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml:6:115-159
+	android:usesCleartextTraffic
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml:6:18-53
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:16-47
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:15:16-47
+meta-data#expo.modules.updates.ENABLED
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:16:5-83
+	android:value
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:16:60-81
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:16:16-59
+meta-data#expo.modules.updates.EXPO_UPDATES_CHECK_ON_LAUNCH
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:17:5-105
+	android:value
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:17:81-103
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:17:16-80
+meta-data#expo.modules.updates.EXPO_UPDATES_LAUNCH_WAIT_MS
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:18:5-99
+	android:value
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:18:80-97
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:18:16-79
+activity#com.anonymous.WhatColorApplication.MainActivity
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:19:5-30:16
+	android:screenOrientation
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:19:280-316
+	android:launchMode
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:19:135-166
+	android:windowSoftInputMode
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:19:167-209
+	android:exported
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:19:256-279
+	android:configChanges
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:19:44-134
+	android:theme
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:19:210-255
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:19:15-43
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:20:7-23:23
+action#android.intent.action.MAIN
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:21:9-60
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:21:17-58
+category#android.intent.category.LAUNCHER
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:22:9-68
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:22:19-66
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:scheme:com.anonymous.WhatColorApplication
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:24:7-29:23
+category#android.intent.category.DEFAULT
+ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:26:9-67
+	android:name
+		ADDED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\AndroidManifest.xml:26:19-65
+uses-sdk
+INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml
+INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml
+MERGED from [:expo] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-gesture-handler] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-gesture-handler\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-gesture-handler] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-gesture-handler\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-safe-area-context] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-safe-area-context\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-safe-area-context] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-safe-area-context\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-screens] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-screens\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-screens] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-screens\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-vision-camera] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-vision-camera\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-vision-camera] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-vision-camera\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-async-storage_async-storage] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\@react-native-async-storage\async-storage\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-async-storage_async-storage] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\@react-native-async-storage\async-storage\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-reanimated] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-reanimated\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-reanimated] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-reanimated\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-vector-icons] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-vector-icons\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-vector-icons] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-vector-icons\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-asset] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-asset\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-asset] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-asset\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-camera] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-camera\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-camera] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-camera\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-constants] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-constants\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-constants] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-constants\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:6:5-44
+MERGED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:6:5-44
+MERGED from [:expo-font] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-font\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-font] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-font\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-image-loader] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-loader\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-image-loader] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-loader\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:6:5-44
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:6:5-44
+MERGED from [:expo-keep-awake] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-keep-awake\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-keep-awake] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-keep-awake\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:expo-modules-core] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:6:5-44
+MERGED from [:expo-modules-core] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:6:5-44
+MERGED from [com.facebook.react:react-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\df3d3ac9b5d6c46a41caaac611b52c84\transformed\react-android-0.76.2-debug\AndroidManifest.xml:10:5-44
+MERGED from [com.facebook.react:react-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\df3d3ac9b5d6c46a41caaac611b52c84\transformed\react-android-0.76.2-debug\AndroidManifest.xml:10:5-44
+MERGED from [com.google.android.material:material:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\3fed58fdb67d103e00e925bbd177cb8c\transformed\material-1.6.1\AndroidManifest.xml:20:5-22:41
+MERGED from [com.google.android.material:material:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\3fed58fdb67d103e00e925bbd177cb8c\transformed\material-1.6.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.camera:camera-mlkit-vision:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\210eca6206ffda2d7bf6d49167bc91e8\transformed\camera-mlkit-vision-1.5.0-alpha03\AndroidManifest.xml:18:5-20:70
+MERGED from [androidx.camera:camera-mlkit-vision:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\210eca6206ffda2d7bf6d49167bc91e8\transformed\camera-mlkit-vision-1.5.0-alpha03\AndroidManifest.xml:18:5-20:70
+MERGED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:20:5-44
+MERGED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:20:5-44
+MERGED from [androidx.camera:camera-video:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\25978b2ea06a3da74be060347374dd81\transformed\camera-video-1.5.0-alpha03\AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-video:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\25978b2ea06a3da74be060347374dd81\transformed\camera-video-1.5.0-alpha03\AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-lifecycle:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\8b96b4f9928d3bf634abb9db0d3f9166\transformed\camera-lifecycle-1.5.0-alpha03\AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-lifecycle:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\8b96b4f9928d3bf634abb9db0d3f9166\transformed\camera-lifecycle-1.5.0-alpha03\AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-core:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\0a460408bccbca53076ca14406159030\transformed\camera-core-1.5.0-alpha03\AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-core:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\0a460408bccbca53076ca14406159030\transformed\camera-core-1.5.0-alpha03\AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-view:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\a511f4a001c3c9eab365403457e0617e\transformed\camera-view-1.5.0-alpha03\AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-view:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\a511f4a001c3c9eab365403457e0617e\transformed\camera-view-1.5.0-alpha03\AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\bede736dfa07bfb04cff47ea2a8f678b\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\bede736dfa07bfb04cff47ea2a8f678b\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:5:5-7:41
+MERGED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\abb36b380e92d912c087a9331ce135c8\transformed\constraintlayout-2.0.1\AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\abb36b380e92d912c087a9331ce135c8\transformed\constraintlayout-2.0.1\AndroidManifest.xml:5:5-7:41
+MERGED from [com.google.mlkit:barcode-scanning:17.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\4037cdeaadefff0972f869f110291436\transformed\barcode-scanning-17.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:barcode-scanning:17.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\4037cdeaadefff0972f869f110291436\transformed\barcode-scanning-17.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\0073bc4f5a6a6c8c6c115de02a0090ff\transformed\play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:6:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\0073bc4f5a6a6c8c6c115de02a0090ff\transformed\play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:barcode-scanning-common:17.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b73d73e200dace16779dd922b8253486\transformed\barcode-scanning-common-17.0.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:barcode-scanning-common:17.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b73d73e200dace16779dd922b8253486\transformed\barcode-scanning-common-17.0.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\11af4f7c6a8e49d62f234a44ff9b5e5a\transformed\vision-common-17.3.0\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\11af4f7c6a8e49d62f234a44ff9b5e5a\transformed\vision-common-17.3.0\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:6:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\8eefb200c046a6e0de32e09f87ab4a14\transformed\appcompat-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\8eefb200c046a6e0de32e09f87ab4a14\transformed\appcompat-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-v4:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\9d9705e44998e50a5b1c25adfd562b84\transformed\legacy-support-v4-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-v4:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\9d9705e44998e50a5b1c25adfd562b84\transformed\legacy-support-v4-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [com.github.bumptech.glide:glide:4.16.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\4d8449fd3895318cb6d0828e8b6f4d01\transformed\glide-4.16.0\AndroidManifest.xml:5:5-7:41
+MERGED from [com.github.bumptech.glide:glide:4.16.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\4d8449fd3895318cb6d0828e8b6f4d01\transformed\glide-4.16.0\AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\a37294358676e493f91e29f7ffc7c87c\transformed\viewpager2-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\a37294358676e493f91e29f7ffc7c87c\transformed\viewpager2-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\563eac8a370871c040fb0c92615a13d7\transformed\play-services-base-18.5.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\563eac8a370871c040fb0c92615a13d7\transformed\play-services-base-18.5.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.mlkit:vision-interfaces:16.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\e97d5f3f455048ff5b2337beab43d9ed\transformed\vision-interfaces-16.3.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:vision-interfaces:16.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\e97d5f3f455048ff5b2337beab43d9ed\transformed\vision-interfaces-16.3.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\fa089be8fb60f8b20286a0ff7637d6b2\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\fa089be8fb60f8b20286a0ff7637d6b2\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b2f0f57a9d4eccc975bfae5e83f0cef1\transformed\play-services-basement-18.4.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b2f0f57a9d4eccc975bfae5e83f0cef1\transformed\play-services-basement-18.4.0\AndroidManifest.xml:3:5-44
+MERGED from [androidx.fragment:fragment:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\4f792f51fff6e44d947f15b9d27bb503\transformed\fragment-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.fragment:fragment:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\4f792f51fff6e44d947f15b9d27bb503\transformed\fragment-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.fragment:fragment-ktx:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\26b093deb2dda0726d9ae487ec152b40\transformed\fragment-ktx-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.fragment:fragment-ktx:1.6.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\26b093deb2dda0726d9ae487ec152b40\transformed\fragment-ktx-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\282f2f0f9e002a5c3e6611767080a595\transformed\foundation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\282f2f0f9e002a5c3e6611767080a595\transformed\foundation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\d370d04d3e790d589c0ffeb5b55f0dec\transformed\foundation-layout-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\d370d04d3e790d589c0ffeb5b55f0dec\transformed\foundation-layout-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\c53e9235a0f9c18722353744e6b81c18\transformed\animation-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\c53e9235a0f9c18722353744e6b81c18\transformed\animation-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\e221ac2d22aaa8597d7369e76c313167\transformed\animation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\e221ac2d22aaa8597d7369e76c313167\transformed\animation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\866f9f674289ad8de6536c5b9cebe4ab\transformed\ui-unit-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\866f9f674289ad8de6536c5b9cebe4ab\transformed\ui-unit-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\5b99de40bde487335ca520c10af5fc10\transformed\ui-graphics-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\5b99de40bde487335ca520c10af5fc10\transformed\ui-graphics-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\0e48df49eb875b56fe5429126ad822a9\transformed\ui-geometry-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\0e48df49eb875b56fe5429126ad822a9\transformed\ui-geometry-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\9e843ae640bb28fcf2a79109ea191835\transformed\ui-util-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\9e843ae640bb28fcf2a79109ea191835\transformed\ui-util-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\a06c97325e88ce67052dffe1f632cfc4\transformed\ui-text-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\a06c97325e88ce67052dffe1f632cfc4\transformed\ui-text-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\c16e132dc731e28a6f8123900b8d7009\transformed\ui-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\c16e132dc731e28a6f8123900b8d7009\transformed\ui-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\85d85976331cc6b1d4e6a255ab018351\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\85d85976331cc6b1d4e6a255ab018351\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\7ec00a5ec3344c1b9bb0a0c317939c64\transformed\legacy-support-core-ui-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\7ec00a5ec3344c1b9bb0a0c317939c64\transformed\legacy-support-core-ui-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\e27c442a38fac794eaf97229c226fc2a\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\e27c442a38fac794eaf97229c226fc2a\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\dbd7375eb3bb4c07feccb168af1a7dd5\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\dbd7375eb3bb4c07feccb168af1a7dd5\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\0b5fcf310bbaa5dd58d0b67729ccdb4a\transformed\emoji2-views-helper-1.3.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\0b5fcf310bbaa5dd58d0b67729ccdb4a\transformed\emoji2-views-helper-1.3.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.activity:activity-ktx:1.7.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\95c055765973a4d2af3b34f35a894d12\transformed\activity-ktx-1.7.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-ktx:1.7.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\95c055765973a4d2af3b34f35a894d12\transformed\activity-ktx-1.7.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.7.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\70b39d68e8a3f44957401fed54cffff3\transformed\activity-1.7.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.7.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\70b39d68e8a3f44957401fed54cffff3\transformed\activity-1.7.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\ec3e7a30d4bb8cc3cfc4ba530cfd4eda\transformed\coordinatorlayout-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\ec3e7a30d4bb8cc3cfc4ba530cfd4eda\transformed\coordinatorlayout-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1db7aee6197a650c6f857a7352b29d54\transformed\swiperefreshlayout-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1db7aee6197a650c6f857a7352b29d54\transformed\swiperefreshlayout-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\be0fd4642ed83449c20bb96b9f985daa\transformed\autofill-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\be0fd4642ed83449c20bb96b9f985daa\transformed\autofill-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [com.facebook.fresco:animated-gif:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\aa6093a5934dbf5f1cab488afb6bcd60\transformed\animated-gif-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:animated-gif:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\aa6093a5934dbf5f1cab488afb6bcd60\transformed\animated-gif-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:webpsupport:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\e02396d89cccd2f5110d83d21f784316\transformed\webpsupport-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:webpsupport:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\e02396d89cccd2f5110d83d21f784316\transformed\webpsupport-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:fresco:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\03b5a772098b9f1d1b2a2dc33ec60f28\transformed\fresco-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:fresco:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\03b5a772098b9f1d1b2a2dc33ec60f28\transformed\fresco-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:imagepipeline-okhttp3:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\9ce892fd0ed3d7cb5f9b92f46c3c5936\transformed\imagepipeline-okhttp3-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:imagepipeline-okhttp3:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\9ce892fd0ed3d7cb5f9b92f46c3c5936\transformed\imagepipeline-okhttp3-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:animated-base:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\7cb5b5f61faa3d7bb3284f9687c743ce\transformed\animated-base-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:animated-base:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\7cb5b5f61faa3d7bb3284f9687c743ce\transformed\animated-base-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:animated-drawable:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\2373d6a2fe34ccba26d30d1deb6d6d39\transformed\animated-drawable-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:animated-drawable:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\2373d6a2fe34ccba26d30d1deb6d6d39\transformed\animated-drawable-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:vito-options:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\939ec470cfc71e1f8725ee7cbb096180\transformed\vito-options-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:vito-options:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\939ec470cfc71e1f8725ee7cbb096180\transformed\vito-options-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:drawee:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\af3ed05edbf44e2f39ae826c5830a686\transformed\drawee-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:drawee:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\af3ed05edbf44e2f39ae826c5830a686\transformed\drawee-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:nativeimagefilters:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\e29f41c1f54c883f89dc78405b2f83e1\transformed\nativeimagefilters-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:nativeimagefilters:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\e29f41c1f54c883f89dc78405b2f83e1\transformed\nativeimagefilters-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:memory-type-native:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\44000d4199d53e3e711ffff5777b06d0\transformed\memory-type-native-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:memory-type-native:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\44000d4199d53e3e711ffff5777b06d0\transformed\memory-type-native-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:memory-type-java:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\996eb3517d71660672035cbcff2d890c\transformed\memory-type-java-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:memory-type-java:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\996eb3517d71660672035cbcff2d890c\transformed\memory-type-java-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:imagepipeline-native:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\04f84ab9ba898c97d2ff8cef36c81475\transformed\imagepipeline-native-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:imagepipeline-native:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\04f84ab9ba898c97d2ff8cef36c81475\transformed\imagepipeline-native-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:memory-type-ashmem:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1ac5aac58a064f9b3ac2a89a23908f62\transformed\memory-type-ashmem-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:memory-type-ashmem:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1ac5aac58a064f9b3ac2a89a23908f62\transformed\memory-type-ashmem-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:imagepipeline:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\8dcae587816d129dcc7e7db5a38c79f8\transformed\imagepipeline-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:imagepipeline:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\8dcae587816d129dcc7e7db5a38c79f8\transformed\imagepipeline-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:nativeimagetranscoder:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\0eafea280b1eea1311356a4f451fc56f\transformed\nativeimagetranscoder-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:nativeimagetranscoder:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\0eafea280b1eea1311356a4f451fc56f\transformed\nativeimagetranscoder-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:imagepipeline-base:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\894d3619d2a7c25d1c36c4a001436727\transformed\imagepipeline-base-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:imagepipeline-base:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\894d3619d2a7c25d1c36c4a001436727\transformed\imagepipeline-base-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:middleware:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\58a14c4814242653f568a4c6fec0d7e8\transformed\middleware-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:middleware:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\58a14c4814242653f568a4c6fec0d7e8\transformed\middleware-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:ui-common:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\8970f7949196520e791cfb6c53303942\transformed\ui-common-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:ui-common:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\8970f7949196520e791cfb6c53303942\transformed\ui-common-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:soloader:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b230d492d42c1f0480811625e5a9dddc\transformed\soloader-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:soloader:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b230d492d42c1f0480811625e5a9dddc\transformed\soloader-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:fbcore:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\6c0d6959dbeadf2f8dc14d63649bbb5d\transformed\fbcore-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:fbcore:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\6c0d6959dbeadf2f8dc14d63649bbb5d\transformed\fbcore-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\eb14cb015ba248c4972a4f779e0d751a\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\eb14cb015ba248c4972a4f779e0d751a\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.core:core-ktx:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\c3034bb3fffb5c9d198d3f28b085f20b\transformed\core-ktx-1.13.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\c3034bb3fffb5c9d198d3f28b085f20b\transformed\core-ktx-1.13.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\a49f11dee54b55a6e7c97c683eed5a1a\transformed\drawerlayout-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\a49f11dee54b55a6e7c97c683eed5a1a\transformed\drawerlayout-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.transition:transition:1.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\da473a75e2d2b64fdd84f66d4fc2c236\transformed\transition-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.transition:transition:1.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\da473a75e2d2b64fdd84f66d4fc2c236\transformed\transition-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\be711b31326e1eb6829497a91260c0e0\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\be711b31326e1eb6829497a91260c0e0\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\ba96c02529f6e2d4ddbdecb32d9e6ce8\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\ba96c02529f6e2d4ddbdecb32d9e6ce8\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.media:media:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1f91a94092e28226b260f9865722c6e6\transformed\media-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media:media:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1f91a94092e28226b260f9865722c6e6\transformed\media-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\dd1c93714d2cd1d338f0cbd558c884c5\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\dd1c93714d2cd1d338f0cbd558c884c5\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\9e9bd0fbecfe4c5891701d672abde674\transformed\recyclerview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\9e9bd0fbecfe4c5891701d672abde674\transformed\recyclerview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\4f4c3322a20c2e20ab0fb5119621d339\transformed\slidingpanelayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\4f4c3322a20c2e20ab0fb5119621d339\transformed\slidingpanelayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\c4b35e0c7bff0fba922e63f58e63054e\transformed\customview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\c4b35e0c7bff0fba922e63f58e63054e\transformed\customview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\0854775ff6cb6ff0dc4d0c7bd5a5c1bb\transformed\asynclayoutinflater-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\0854775ff6cb6ff0dc4d0c7bd5a5c1bb\transformed\asynclayoutinflater-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\aedf25b7f6de682b439eef323d64aac9\transformed\graphics-path-1.0.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\aedf25b7f6de682b439eef323d64aac9\transformed\graphics-path-1.0.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\2b6ace796d49bc192639d04a5e328aed\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\2b6ace796d49bc192639d04a5e328aed\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\9c21afa94c1f8a7a40c9e6b64f34a61a\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\9c21afa94c1f8a7a40c9e6b64f34a61a\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\31fea36d346683740a137b8f774c3e4e\transformed\lifecycle-viewmodel-2.8.3\AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\31fea36d346683740a137b8f774c3e4e\transformed\lifecycle-viewmodel-2.8.3\AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\d3656296d7f89331e0e165ad158ab2d4\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\d3656296d7f89331e0e165ad158ab2d4\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\047ad37e7c783151d1086822ac39630b\transformed\lifecycle-runtime-ktx-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\047ad37e7c783151d1086822ac39630b\transformed\lifecycle-runtime-ktx-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\457e59759cbba94b7d07d6cb01f3a390\transformed\lifecycle-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\457e59759cbba94b7d07d6cb01f3a390\transformed\lifecycle-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\cbd81a333c6ecb5e6869a3fd2bc22f8a\transformed\lifecycle-viewmodel-ktx-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\cbd81a333c6ecb5e6869a3fd2bc22f8a\transformed\lifecycle-viewmodel-ktx-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\51671c482c25a10b85c7377b775b63cd\transformed\lifecycle-viewmodel-savedstate-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\51671c482c25a10b85c7377b775b63cd\transformed\lifecycle-viewmodel-savedstate-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\ef312c0d45c6c710a3be90a94221cf9c\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\ef312c0d45c6c710a3be90a94221cf9c\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\b13c4be8f6ea952edfe007bdd497acb3\transformed\lifecycle-livedata-core-ktx-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\b13c4be8f6ea952edfe007bdd497acb3\transformed\lifecycle-livedata-core-ktx-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\b611e7034a47d113cc976d4d24f46cc1\transformed\lifecycle-livedata-core-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\b611e7034a47d113cc976d4d24f46cc1\transformed\lifecycle-livedata-core-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\792134bddafd99517676b98a09b9352a\transformed\lifecycle-livedata-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\792134bddafd99517676b98a09b9352a\transformed\lifecycle-livedata-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\390d900d23dca963890d3286834098d8\transformed\lifecycle-runtime-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\390d900d23dca963890d3286834098d8\transformed\lifecycle-runtime-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\9092d01798245379019ceb09966817c2\transformed\runtime-saveable-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\9092d01798245379019ceb09966817c2\transformed\runtime-saveable-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\54c7b0d0b2392255f2ad17359c71adf8\transformed\runtime-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.7.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\54c7b0d0b2392255f2ad17359c71adf8\transformed\runtime-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\1723a68a80fa976d8b19ec2bbce516b6\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\1723a68a80fa976d8b19ec2bbce516b6\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\fe9e165deadadc2b5dec84222ee64e59\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\fe9e165deadadc2b5dec84222ee64e59\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing-ktx:1.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\42b1d697bc324ca83d8fc7416e499b6c\transformed\tracing-ktx-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing-ktx:1.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\42b1d697bc324ca83d8fc7416e499b6c\transformed\tracing-ktx-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [com.facebook.fresco:vito-renderer:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\3bab1499da79c3566808e1cc0cc1402a\transformed\vito-renderer-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fresco:vito-renderer:3.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\3bab1499da79c3566808e1cc0cc1402a\transformed\vito-renderer-3.2.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\b9bb60c857f58c6e2afa7f518b641345\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\b9bb60c857f58c6e2afa7f518b641345\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.react:hermes-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\1b2f1fc23030fa67079ded77e307661f\transformed\hermes-android-0.76.2-debug\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.react:hermes-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\1b2f1fc23030fa67079ded77e307661f\transformed\hermes-android-0.76.2-debug\AndroidManifest.xml:5:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.3.7] C:\Users\westo\.gradle\caches\8.10.2\transforms\9b923400fa83b027d8113ba29c66a2e0\transformed\exifinterface-1.3.7\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.7] C:\Users\westo\.gradle\caches\8.10.2\transforms\9b923400fa83b027d8113ba29c66a2e0\transformed\exifinterface-1.3.7\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\29942d4bfb162451c3a75c934c2b74d5\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\29942d4bfb162451c3a75c934c2b74d5\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\2b053dd10fb733718cb90183251ee102\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\2b053dd10fb733718cb90183251ee102\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\d9a11c24174bafe9fc26557eb8dd7a56\transformed\cardview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\d9a11c24174bafe9fc26557eb8dd7a56\transformed\cardview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\77cba3fbf3bc3999f6519bebaaaf9892\transformed\transport-api-2.2.1\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\77cba3fbf3bc3999f6519bebaaaf9892\transformed\transport-api-2.2.1\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.firebase:firebase-components:16.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\7cbb92ba88e9472c80dfdd4b026e2fe3\transformed\firebase-components-16.1.0\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-components:16.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\7cbb92ba88e9472c80dfdd4b026e2fe3\transformed\firebase-components-16.1.0\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\6cc3247214de7da70ec9b949a241c1c5\transformed\firebase-encoders-json-17.1.0\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\6cc3247214de7da70ec9b949a241c1c5\transformed\firebase-encoders-json-17.1.0\AndroidManifest.xml:19:5-21:41
+MERGED from [com.github.bumptech.glide:gifdecoder:4.16.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\a4fb14109e0193c89ee7e55c2da44fc2\transformed\gifdecoder-4.16.0\AndroidManifest.xml:5:5-7:41
+MERGED from [com.github.bumptech.glide:gifdecoder:4.16.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\a4fb14109e0193c89ee7e55c2da44fc2\transformed\gifdecoder-4.16.0\AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.databinding:viewbinding:7.2.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\d7d3e4226ed1803fdada0d64b89f0551\transformed\viewbinding-7.2.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.databinding:viewbinding:7.2.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\d7d3e4226ed1803fdada0d64b89f0551\transformed\viewbinding-7.2.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\ccabdde2e19fa94c8db7f114f0a89c16\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\ccabdde2e19fa94c8db7f114f0a89c16\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\ab41c410e00e9ad88c035a67b1925ea0\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\ab41c410e00e9ad88c035a67b1925ea0\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\693d75dfd75d8c3d20748b9c60d06348\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\693d75dfd75d8c3d20748b9c60d06348\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\280a340219cbc69347859a82d770cf5a\transformed\print-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\280a340219cbc69347859a82d770cf5a\transformed\print-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b0207a88d01eb07f5503ea33daa922d5\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b0207a88d01eb07f5503ea33daa922d5\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [com.facebook.fbjni:fbjni:0.6.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\8d4ecb22f94b0b7ade124ac0f04ba8b4\transformed\fbjni-0.6.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.fbjni:fbjni:0.6.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\8d4ecb22f94b0b7ade124ac0f04ba8b4\transformed\fbjni-0.6.0\AndroidManifest.xml:5:5-44
+MERGED from [com.facebook.soloader:soloader:0.12.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\cf220a6cb5d355a3cde88676233cabf3\transformed\soloader-0.12.1\AndroidManifest.xml:7:5-9:41
+MERGED from [com.facebook.soloader:soloader:0.12.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\cf220a6cb5d355a3cde88676233cabf3\transformed\soloader-0.12.1\AndroidManifest.xml:7:5-9:41
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\westo\.gradle\caches\8.10.2\transforms\9571daa26c18aec598e1a275a3845e05\transformed\image-1.0.0-beta1\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\westo\.gradle\caches\8.10.2\transforms\9571daa26c18aec598e1a275a3845e05\transformed\image-1.0.0-beta1\AndroidManifest.xml:5:5-44
+	tools:overrideLibrary
+		ADDED from [androidx.camera:camera-mlkit-vision:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\210eca6206ffda2d7bf6d49167bc91e8\transformed\camera-mlkit-vision-1.5.0-alpha03\AndroidManifest.xml:20:9-67
+	android:targetSdkVersion
+		INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\AndroidManifest.xml
+uses-permission#com.android.vending.CHECK_LICENSE
+ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:5-73
+	android:name
+		ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:22-70
+uses-permission#android.permission.WAKE_LOCK
+ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:17:5-68
+	android:name
+		ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:17:22-65
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:23:5-79
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:25:5-79
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:25:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:22:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:22:5-79
+	android:name
+		ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:23:22-76
+uses-permission#android.permission.ACCESS_WIFI_STATE
+ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:26:5-76
+	android:name
+		ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:26:22-73
+provider#com.RNFetchBlob.Utils.FileProvider
+ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:32:9-40:20
+	android:grantUriPermissions
+		ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:36:13-47
+	android:authorities
+		ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:34:13-60
+	android:exported
+		ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:35:13-37
+	android:name
+		ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:33:13-62
+meta-data#android.support.FILE_PROVIDER_PATHS
+ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:37:13-39:58
+	android:resource
+		ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:39:17-55
+	android:name
+		ADDED from [:rn-fetch-blob] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:38:17-67
+uses-permission#android.permission.CAMERA
+ADDED from [:expo-camera] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-camera\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:7:5-65
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:5-65
+MERGED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:5-65
+	android:name
+		ADDED from [:expo-camera] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-camera\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:7:22-62
+intent#action:name:android.intent.action.OPEN_DOCUMENT_TREE
+ADDED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:15:9-17:18
+action#android.intent.action.OPEN_DOCUMENT_TREE
+ADDED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:16:13-79
+	android:name
+		ADDED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:16:21-76
+provider#expo.modules.filesystem.FileSystemFileProvider
+ADDED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:21:9-30:20
+	android:grantUriPermissions
+		ADDED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:25:13-47
+	android:authorities
+		ADDED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:23:13-74
+	android:exported
+		ADDED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:24:13-37
+	tools:replace
+		ADDED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:26:13-48
+	android:name
+		ADDED from [:expo-file-system] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:22:13-74
+intent#action:name:android.media.action.IMAGE_CAPTURE
+ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:15:9-19:18
+action#android.media.action.IMAGE_CAPTURE
+ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:18:13-73
+	android:name
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:18:21-70
+intent#action:name:android.media.action.ACTION_VIDEO_CAPTURE
+ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:20:9-24:18
+action#android.media.action.ACTION_VIDEO_CAPTURE
+ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:23:13-80
+	android:name
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:23:21-77
+service#com.google.android.gms.metadata.ModuleDependencies
+ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:28:9-40:19
+	android:enabled
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:30:13-36
+	android:exported
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:31:13-37
+	tools:ignore
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:32:13-40
+	android:name
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:29:13-78
+intent-filter#action:name:com.google.android.gms.metadata.MODULE_DEPENDENCIES
+ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:33:13-35:29
+action#com.google.android.gms.metadata.MODULE_DEPENDENCIES
+ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:34:17-94
+	android:name
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:34:25-91
+meta-data#photopicker_activity:0:required
+ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:37:13-39:36
+	android:value
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:39:17-33
+	android:name
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:38:17-63
+activity#com.canhub.cropper.CropImageActivity
+ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:42:9-44:59
+MERGED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:33:9-35:39
+MERGED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:33:9-35:39
+	android:exported
+		ADDED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:35:13-36
+	android:theme
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:44:13-56
+	android:name
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:43:13-64
+provider#expo.modules.imagepicker.fileprovider.ImagePickerFileProvider
+ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:46:9-54:20
+	android:grantUriPermissions
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:50:13-47
+	android:authorities
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:48:13-75
+	android:exported
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:49:13-37
+	android:name
+		ADDED from [:expo-image-picker] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:47:13-89
+meta-data#org.unimodules.core.AppLoader#react-native-headless
+ADDED from [:expo-modules-core] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:9:9-11:89
+	android:value
+		ADDED from [:expo-modules-core] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:11:13-86
+	android:name
+		ADDED from [:expo-modules-core] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:10:13-79
+meta-data#com.facebook.soloader.enabled
+ADDED from [:expo-modules-core] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:12:9-15:45
+MERGED from [com.facebook.soloader:soloader:0.12.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\cf220a6cb5d355a3cde88676233cabf3\transformed\soloader-0.12.1\AndroidManifest.xml:12:9-14:37
+MERGED from [com.facebook.soloader:soloader:0.12.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\cf220a6cb5d355a3cde88676233cabf3\transformed\soloader-0.12.1\AndroidManifest.xml:12:9-14:37
+	tools:replace
+		ADDED from [:expo-modules-core] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:15:13-42
+	android:value
+		ADDED from [:expo-modules-core] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:14:13-33
+		REJECTED from [com.facebook.soloader:soloader:0.12.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\cf220a6cb5d355a3cde88676233cabf3\transformed\soloader-0.12.1\AndroidManifest.xml:14:13-34
+	android:name
+		ADDED from [:expo-modules-core] C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:13:13-57
+activity#com.facebook.react.devsupport.DevSettingsActivity
+ADDED from [com.facebook.react:react-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\df3d3ac9b5d6c46a41caaac611b52c84\transformed\react-android-0.76.2-debug\AndroidManifest.xml:19:9-21:40
+	android:exported
+		ADDED from [com.facebook.react:react-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\df3d3ac9b5d6c46a41caaac611b52c84\transformed\react-android-0.76.2-debug\AndroidManifest.xml:21:13-37
+	android:name
+		ADDED from [com.facebook.react:react-android:0.76.2] C:\Users\westo\.gradle\caches\8.10.2\transforms\df3d3ac9b5d6c46a41caaac611b52c84\transformed\react-android-0.76.2-debug\AndroidManifest.xml:20:13-77
+intent#action:name:androidx.camera.extensions.action.VENDOR_ACTION
+ADDED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:23:9-25:18
+action#androidx.camera.extensions.action.VENDOR_ACTION
+ADDED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:24:13-86
+	android:name
+		ADDED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:24:21-83
+uses-library#androidx.camera.extensions.impl
+ADDED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:29:9-31:40
+	android:required
+		ADDED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:31:13-37
+	android:name
+		ADDED from [androidx.camera:camera-extensions:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\AndroidManifest.xml:30:13-59
+service#androidx.camera.core.impl.MetadataHolderService
+ADDED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:24:9-33:19
+MERGED from [androidx.camera:camera-core:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\0a460408bccbca53076ca14406159030\transformed\camera-core-1.5.0-alpha03\AndroidManifest.xml:29:9-33:78
+MERGED from [androidx.camera:camera-core:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\0a460408bccbca53076ca14406159030\transformed\camera-core-1.5.0-alpha03\AndroidManifest.xml:29:9-33:78
+	tools:node
+		ADDED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:29:13-31
+	android:enabled
+		ADDED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:26:13-36
+	android:exported
+		ADDED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:28:13-75
+	android:name
+		ADDED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:25:13-75
+meta-data#androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER
+ADDED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:30:13-32:89
+	android:value
+		ADDED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:32:17-86
+	android:name
+		ADDED from [androidx.camera:camera-camera2:1.5.0-alpha03] C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\AndroidManifest.xml:31:17-103
+intent#action:name:android.intent.action.GET_CONTENT+category:name:android.intent.category.OPENABLE+data:mimeType:*/*
+ADDED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:10:9-16:18
+action#android.intent.action.GET_CONTENT
+ADDED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:11:13-72
+	android:name
+		ADDED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:11:21-69
+category#android.intent.category.OPENABLE
+ADDED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:13:13-73
+	android:name
+		ADDED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:13:23-70
+provider#com.canhub.cropper.CropFileProvider
+ADDED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:23:9-31:20
+	android:grantUriPermissions
+		ADDED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:27:13-47
+	android:authorities
+		ADDED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:25:13-72
+	android:exported
+		ADDED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:26:13-37
+	android:name
+		ADDED from [com.github.CanHub:Android-Image-Cropper:4.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\AndroidManifest.xml:24:13-63
+service#com.google.mlkit.common.internal.MlKitComponentDiscoveryService
+ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\0073bc4f5a6a6c8c6c115de02a0090ff\transformed\play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\11af4f7c6a8e49d62f234a44ff9b5e5a\transformed\vision-common-17.3.0\AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\11af4f7c6a8e49d62f234a44ff9b5e5a\transformed\vision-common-17.3.0\AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:15:9-23:19
+MERGED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:15:9-23:19
+	android:exported
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\0073bc4f5a6a6c8c6c115de02a0090ff\transformed\play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:11:13-37
+	tools:targetApi
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:19:13-32
+	android:directBootAware
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:17:13-43
+	android:name
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\0073bc4f5a6a6c8c6c115de02a0090ff\transformed\play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:10:13-91
+meta-data#com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar
+ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\0073bc4f5a6a6c8c6c115de02a0090ff\transformed\play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:12:13-14:85
+	android:value
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\0073bc4f5a6a6c8c6c115de02a0090ff\transformed\play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:14:17-82
+	android:name
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\0073bc4f5a6a6c8c6c115de02a0090ff\transformed\play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:13:17-120
+meta-data#com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar
+ADDED from [com.google.mlkit:vision-common:17.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\11af4f7c6a8e49d62f234a44ff9b5e5a\transformed\vision-common-17.3.0\AndroidManifest.xml:12:13-14:85
+	android:value
+		ADDED from [com.google.mlkit:vision-common:17.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\11af4f7c6a8e49d62f234a44ff9b5e5a\transformed\vision-common-17.3.0\AndroidManifest.xml:14:17-82
+	android:name
+		ADDED from [com.google.mlkit:vision-common:17.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\11af4f7c6a8e49d62f234a44ff9b5e5a\transformed\vision-common-17.3.0\AndroidManifest.xml:13:17-124
+provider#com.google.mlkit.common.internal.MlKitInitProvider
+ADDED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:9:9-13:38
+	android:authorities
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:11:13-69
+	android:exported
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:12:13-37
+	android:initOrder
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:13:13-35
+	android:name
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:10:13-78
+meta-data#com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar
+ADDED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:20:13-22:85
+	android:value
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:22:17-82
+	android:name
+		ADDED from [com.google.mlkit:common:18.11.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\1a62f5a5c1fb30f8afa78d0f76106d94\transformed\common-18.11.0\AndroidManifest.xml:21:17-120
+activity#com.google.android.gms.common.api.GoogleApiActivity
+ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\563eac8a370871c040fb0c92615a13d7\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+	android:exported
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\563eac8a370871c040fb0c92615a13d7\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+	android:theme
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\563eac8a370871c040fb0c92615a13d7\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+	android:name
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\563eac8a370871c040fb0c92615a13d7\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+meta-data#com.google.android.gms.version
+ADDED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b2f0f57a9d4eccc975bfae5e83f0cef1\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+	android:value
+		ADDED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b2f0f57a9d4eccc975bfae5e83f0cef1\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+	android:name
+		ADDED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\b2f0f57a9d4eccc975bfae5e83f0cef1\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\ef312c0d45c6c710a3be90a94221cf9c\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\ef312c0d45c6c710a3be90a94221cf9c\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\1723a68a80fa976d8b19ec2bbce516b6\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\1723a68a80fa976d8b19ec2bbce516b6\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+permission#com.anonymous.WhatColorApplication.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+uses-permission#com.anonymous.WhatColorApplication.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.13.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\ef312c0d45c6c710a3be90a94221cf9c\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\ef312c0d45c6c710a3be90a94221cf9c\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\ef312c0d45c6c710a3be90a94221cf9c\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:30:17-78
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+service#com.google.android.datatransport.runtime.backends.TransportBackendDiscovery
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:29:9-35:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:36:9-38:40
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:36:9-38:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:31:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:30:13-103
+meta-data#backend:com.google.android.datatransport.cct.CctBackendFactory
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:32:13-34:39
+	android:value
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:34:17-36
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\westo\.gradle\caches\8.10.2\transforms\df8427cedeb4e6755ae905c0c6b3d9e7\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:33:17-94
+service#com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:26:9-30:19
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:28:13-37
+	android:permission
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:29:13-69
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:27:13-117
+receiver#com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver
+ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:32:9-34:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:34:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\westo\.gradle\caches\8.10.2\transforms\6f619f39891e5fcd70ff16eaaa8ec641\transformed\transport-runtime-2.2.6\AndroidManifest.xml:33:13-132

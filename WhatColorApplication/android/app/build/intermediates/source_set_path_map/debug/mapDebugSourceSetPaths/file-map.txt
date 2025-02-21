@@ -1,0 +1,91 @@
+com.anonymous.WhatColorApplication.app-pngs-0 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\build\generated\res\pngs\debug
+com.anonymous.WhatColorApplication.app-resValues-1 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\build\generated\res\resValues\debug
+com.anonymous.WhatColorApplication.app-packageDebugResources-2 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.anonymous.WhatColorApplication.app-packageDebugResources-3 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.anonymous.WhatColorApplication.app-debug-4 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.anonymous.WhatColorApplication.app-debug-5 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\debug\res
+com.anonymous.WhatColorApplication.app-main-6 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\android\app\src\main\res
+com.anonymous.WhatColorApplication.app-debug-7 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\@react-native-async-storage\async-storage\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-8 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-asset\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-9 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-camera\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-10 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-constants\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-11 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-file-system\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-12 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-font\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-13 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-loader\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-14 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-image-picker\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-15 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-keep-awake\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-16 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo-modules-core\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-17 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\expo\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-18 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-gesture-handler\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-19 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-reanimated\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-20 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-safe-area-context\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-21 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-screens\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-22 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-vector-icons\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-23 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native-vision-camera\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-debug-24 C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\rn-fetch-blob\android\build\intermediates\packaged_res\debug\packageDebugResources
+com.anonymous.WhatColorApplication.app-lifecycle-runtime-ktx-release-25 C:\Users\westo\.gradle\caches\8.10.2\transforms\047ad37e7c783151d1086822ac39630b\transformed\lifecycle-runtime-ktx-release\res
+com.anonymous.WhatColorApplication.app-camera-core-1.5.0-alpha03-26 C:\Users\westo\.gradle\caches\8.10.2\transforms\0a460408bccbca53076ca14406159030\transformed\camera-core-1.5.0-alpha03\res
+com.anonymous.WhatColorApplication.app-emoji2-views-helper-1.3.0-27 C:\Users\westo\.gradle\caches\8.10.2\transforms\0b5fcf310bbaa5dd58d0b67729ccdb4a\transformed\emoji2-views-helper-1.3.0\res
+com.anonymous.WhatColorApplication.app-ui-geometry-release-28 C:\Users\westo\.gradle\caches\8.10.2\transforms\0e48df49eb875b56fe5429126ad822a9\transformed\ui-geometry-release\res
+com.anonymous.WhatColorApplication.app-core-1.13.1-29 C:\Users\westo\.gradle\caches\8.10.2\transforms\14c7c9e9e9170f580988976ace743baa\transformed\core-1.13.1\res
+com.anonymous.WhatColorApplication.app-startup-runtime-1.1.1-30 C:\Users\westo\.gradle\caches\8.10.2\transforms\1723a68a80fa976d8b19ec2bbce516b6\transformed\startup-runtime-1.1.1\res
+com.anonymous.WhatColorApplication.app-swiperefreshlayout-1.1.0-31 C:\Users\westo\.gradle\caches\8.10.2\transforms\1db7aee6197a650c6f857a7352b29d54\transformed\swiperefreshlayout-1.1.0\res
+com.anonymous.WhatColorApplication.app-media-1.0.0-32 C:\Users\westo\.gradle\caches\8.10.2\transforms\1f91a94092e28226b260f9865722c6e6\transformed\media-1.0.0\res
+com.anonymous.WhatColorApplication.app-camera-mlkit-vision-1.5.0-alpha03-33 C:\Users\westo\.gradle\caches\8.10.2\transforms\210eca6206ffda2d7bf6d49167bc91e8\transformed\camera-mlkit-vision-1.5.0-alpha03\res
+com.anonymous.WhatColorApplication.app-camera-video-1.5.0-alpha03-34 C:\Users\westo\.gradle\caches\8.10.2\transforms\25978b2ea06a3da74be060347374dd81\transformed\camera-video-1.5.0-alpha03\res
+com.anonymous.WhatColorApplication.app-fragment-ktx-1.6.1-35 C:\Users\westo\.gradle\caches\8.10.2\transforms\26b093deb2dda0726d9ae487ec152b40\transformed\fragment-ktx-1.6.1\res
+com.anonymous.WhatColorApplication.app-foundation-release-36 C:\Users\westo\.gradle\caches\8.10.2\transforms\282f2f0f9e002a5c3e6611767080a595\transformed\foundation-release\res
+com.anonymous.WhatColorApplication.app-savedstate-ktx-1.2.1-37 C:\Users\westo\.gradle\caches\8.10.2\transforms\2b6ace796d49bc192639d04a5e328aed\transformed\savedstate-ktx-1.2.1\res
+com.anonymous.WhatColorApplication.app-camera-camera2-1.5.0-alpha03-38 C:\Users\westo\.gradle\caches\8.10.2\transforms\376d98d16a36aa9d07398ace65953e6a\transformed\camera-camera2-1.5.0-alpha03\res
+com.anonymous.WhatColorApplication.app-lifecycle-runtime-compose-release-39 C:\Users\westo\.gradle\caches\8.10.2\transforms\390d900d23dca963890d3286834098d8\transformed\lifecycle-runtime-compose-release\res
+com.anonymous.WhatColorApplication.app-material-1.6.1-40 C:\Users\westo\.gradle\caches\8.10.2\transforms\3fed58fdb67d103e00e925bbd177cb8c\transformed\material-1.6.1\res
+com.anonymous.WhatColorApplication.app-tracing-ktx-1.2.0-41 C:\Users\westo\.gradle\caches\8.10.2\transforms\42b1d697bc324ca83d8fc7416e499b6c\transformed\tracing-ktx-1.2.0\res
+com.anonymous.WhatColorApplication.app-lifecycle-runtime-release-42 C:\Users\westo\.gradle\caches\8.10.2\transforms\457e59759cbba94b7d07d6cb01f3a390\transformed\lifecycle-runtime-release\res
+com.anonymous.WhatColorApplication.app-glide-4.16.0-43 C:\Users\westo\.gradle\caches\8.10.2\transforms\4d8449fd3895318cb6d0828e8b6f4d01\transformed\glide-4.16.0\res
+com.anonymous.WhatColorApplication.app-fragment-1.6.1-44 C:\Users\westo\.gradle\caches\8.10.2\transforms\4f792f51fff6e44d947f15b9d27bb503\transformed\fragment-1.6.1\res
+com.anonymous.WhatColorApplication.app-lifecycle-viewmodel-savedstate-2.8.3-45 C:\Users\westo\.gradle\caches\8.10.2\transforms\51671c482c25a10b85c7377b775b63cd\transformed\lifecycle-viewmodel-savedstate-2.8.3\res
+com.anonymous.WhatColorApplication.app-runtime-release-46 C:\Users\westo\.gradle\caches\8.10.2\transforms\54c7b0d0b2392255f2ad17359c71adf8\transformed\runtime-release\res
+com.anonymous.WhatColorApplication.app-play-services-base-18.5.0-47 C:\Users\westo\.gradle\caches\8.10.2\transforms\563eac8a370871c040fb0c92615a13d7\transformed\play-services-base-18.5.0\res
+com.anonymous.WhatColorApplication.app-ui-graphics-release-48 C:\Users\westo\.gradle\caches\8.10.2\transforms\5b99de40bde487335ca520c10af5fc10\transformed\ui-graphics-release\res
+com.anonymous.WhatColorApplication.app-profileinstaller-1.3.1-49 C:\Users\westo\.gradle\caches\8.10.2\transforms\5f5fc9eaeb921273b978234b87b73fd9\transformed\profileinstaller-1.3.1\res
+com.anonymous.WhatColorApplication.app-Android-Image-Cropper-4.3.1-50 C:\Users\westo\.gradle\caches\8.10.2\transforms\6513abb443ca2b2c448deec9ffbb93eb\transformed\Android-Image-Cropper-4.3.1\res
+com.anonymous.WhatColorApplication.app-activity-1.7.2-51 C:\Users\westo\.gradle\caches\8.10.2\transforms\70b39d68e8a3f44957401fed54cffff3\transformed\activity-1.7.2\res
+com.anonymous.WhatColorApplication.app-lifecycle-livedata-2.8.3-52 C:\Users\westo\.gradle\caches\8.10.2\transforms\792134bddafd99517676b98a09b9352a\transformed\lifecycle-livedata-2.8.3\res
+com.anonymous.WhatColorApplication.app-ui-unit-release-53 C:\Users\westo\.gradle\caches\8.10.2\transforms\866f9f674289ad8de6536c5b9cebe4ab\transformed\ui-unit-release\res
+com.anonymous.WhatColorApplication.app-camera-lifecycle-1.5.0-alpha03-54 C:\Users\westo\.gradle\caches\8.10.2\transforms\8b96b4f9928d3bf634abb9db0d3f9166\transformed\camera-lifecycle-1.5.0-alpha03\res
+com.anonymous.WhatColorApplication.app-appcompat-1.6.1-55 C:\Users\westo\.gradle\caches\8.10.2\transforms\8eefb200c046a6e0de32e09f87ab4a14\transformed\appcompat-1.6.1\res
+com.anonymous.WhatColorApplication.app-runtime-saveable-release-56 C:\Users\westo\.gradle\caches\8.10.2\transforms\9092d01798245379019ceb09966817c2\transformed\runtime-saveable-release\res
+com.anonymous.WhatColorApplication.app-activity-ktx-1.7.2-57 C:\Users\westo\.gradle\caches\8.10.2\transforms\95c055765973a4d2af3b34f35a894d12\transformed\activity-ktx-1.7.2\res
+com.anonymous.WhatColorApplication.app-savedstate-1.2.1-58 C:\Users\westo\.gradle\caches\8.10.2\transforms\9c21afa94c1f8a7a40c9e6b64f34a61a\transformed\savedstate-1.2.1\res
+com.anonymous.WhatColorApplication.app-ui-util-release-59 C:\Users\westo\.gradle\caches\8.10.2\transforms\9e843ae640bb28fcf2a79109ea191835\transformed\ui-util-release\res
+com.anonymous.WhatColorApplication.app-recyclerview-1.1.0-60 C:\Users\westo\.gradle\caches\8.10.2\transforms\9e9bd0fbecfe4c5891701d672abde674\transformed\recyclerview-1.1.0\res
+com.anonymous.WhatColorApplication.app-ui-text-release-61 C:\Users\westo\.gradle\caches\8.10.2\transforms\a06c97325e88ce67052dffe1f632cfc4\transformed\ui-text-release\res
+com.anonymous.WhatColorApplication.app-viewpager2-1.0.0-62 C:\Users\westo\.gradle\caches\8.10.2\transforms\a37294358676e493f91e29f7ffc7c87c\transformed\viewpager2-1.0.0\res
+com.anonymous.WhatColorApplication.app-drawerlayout-1.1.1-63 C:\Users\westo\.gradle\caches\8.10.2\transforms\a49f11dee54b55a6e7c97c683eed5a1a\transformed\drawerlayout-1.1.1\res
+com.anonymous.WhatColorApplication.app-camera-view-1.5.0-alpha03-64 C:\Users\westo\.gradle\caches\8.10.2\transforms\a511f4a001c3c9eab365403457e0617e\transformed\camera-view-1.5.0-alpha03\res
+com.anonymous.WhatColorApplication.app-constraintlayout-2.0.1-65 C:\Users\westo\.gradle\caches\8.10.2\transforms\abb36b380e92d912c087a9331ce135c8\transformed\constraintlayout-2.0.1\res
+com.anonymous.WhatColorApplication.app-graphics-path-1.0.1-66 C:\Users\westo\.gradle\caches\8.10.2\transforms\aedf25b7f6de682b439eef323d64aac9\transformed\graphics-path-1.0.1\res
+com.anonymous.WhatColorApplication.app-drawee-3.2.0-67 C:\Users\westo\.gradle\caches\8.10.2\transforms\af3ed05edbf44e2f39ae826c5830a686\transformed\drawee-3.2.0\res
+com.anonymous.WhatColorApplication.app-core-runtime-2.2.0-68 C:\Users\westo\.gradle\caches\8.10.2\transforms\b0207a88d01eb07f5503ea33daa922d5\transformed\core-runtime-2.2.0\res
+com.anonymous.WhatColorApplication.app-lifecycle-livedata-core-ktx-2.8.3-69 C:\Users\westo\.gradle\caches\8.10.2\transforms\b13c4be8f6ea952edfe007bdd497acb3\transformed\lifecycle-livedata-core-ktx-2.8.3\res
+com.anonymous.WhatColorApplication.app-play-services-basement-18.4.0-70 C:\Users\westo\.gradle\caches\8.10.2\transforms\b2f0f57a9d4eccc975bfae5e83f0cef1\transformed\play-services-basement-18.4.0\res
+com.anonymous.WhatColorApplication.app-lifecycle-livedata-core-2.8.3-71 C:\Users\westo\.gradle\caches\8.10.2\transforms\b611e7034a47d113cc976d4d24f46cc1\transformed\lifecycle-livedata-core-2.8.3\res
+com.anonymous.WhatColorApplication.app-annotation-experimental-1.4.1-72 C:\Users\westo\.gradle\caches\8.10.2\transforms\b9bb60c857f58c6e2afa7f518b641345\transformed\annotation-experimental-1.4.1\res
+com.anonymous.WhatColorApplication.app-camera-extensions-1.5.0-alpha03-73 C:\Users\westo\.gradle\caches\8.10.2\transforms\bc436d402c6bf38ddaffac8949134933\transformed\camera-extensions-1.5.0-alpha03\res
+com.anonymous.WhatColorApplication.app-emoji2-1.3.0-74 C:\Users\westo\.gradle\caches\8.10.2\transforms\bd18f35b4abde955a50f484ae53555f1\transformed\emoji2-1.3.0\res
+com.anonymous.WhatColorApplication.app-autofill-1.1.0-75 C:\Users\westo\.gradle\caches\8.10.2\transforms\be0fd4642ed83449c20bb96b9f985daa\transformed\autofill-1.1.0\res
+com.anonymous.WhatColorApplication.app-appcompat-resources-1.6.1-76 C:\Users\westo\.gradle\caches\8.10.2\transforms\bede736dfa07bfb04cff47ea2a8f678b\transformed\appcompat-resources-1.6.1\res
+com.anonymous.WhatColorApplication.app-ui-release-77 C:\Users\westo\.gradle\caches\8.10.2\transforms\c16e132dc731e28a6f8123900b8d7009\transformed\ui-release\res
+com.anonymous.WhatColorApplication.app-core-ktx-1.13.1-78 C:\Users\westo\.gradle\caches\8.10.2\transforms\c3034bb3fffb5c9d198d3f28b085f20b\transformed\core-ktx-1.13.1\res
+com.anonymous.WhatColorApplication.app-animation-core-release-79 C:\Users\westo\.gradle\caches\8.10.2\transforms\c53e9235a0f9c18722353744e6b81c18\transformed\animation-core-release\res
+com.anonymous.WhatColorApplication.app-lifecycle-viewmodel-ktx-2.8.3-80 C:\Users\westo\.gradle\caches\8.10.2\transforms\cbd81a333c6ecb5e6869a3fd2bc22f8a\transformed\lifecycle-viewmodel-ktx-2.8.3\res
+com.anonymous.WhatColorApplication.app-lifecycle-viewmodel-release-81 C:\Users\westo\.gradle\caches\8.10.2\transforms\d3656296d7f89331e0e165ad158ab2d4\transformed\lifecycle-viewmodel-release\res
+com.anonymous.WhatColorApplication.app-foundation-layout-release-82 C:\Users\westo\.gradle\caches\8.10.2\transforms\d370d04d3e790d589c0ffeb5b55f0dec\transformed\foundation-layout-release\res
+com.anonymous.WhatColorApplication.app-cardview-1.0.0-83 C:\Users\westo\.gradle\caches\8.10.2\transforms\d9a11c24174bafe9fc26557eb8dd7a56\transformed\cardview-1.0.0\res
+com.anonymous.WhatColorApplication.app-transition-1.2.0-84 C:\Users\westo\.gradle\caches\8.10.2\transforms\da473a75e2d2b64fdd84f66d4fc2c236\transformed\transition-1.2.0\res
+com.anonymous.WhatColorApplication.app-react-android-0.76.2-debug-85 C:\Users\westo\.gradle\caches\8.10.2\transforms\df3d3ac9b5d6c46a41caaac611b52c84\transformed\react-android-0.76.2-debug\res
+com.anonymous.WhatColorApplication.app-animation-release-86 C:\Users\westo\.gradle\caches\8.10.2\transforms\e221ac2d22aaa8597d7369e76c313167\transformed\animation-release\res
+com.anonymous.WhatColorApplication.app-customview-poolingcontainer-1.0.0-87 C:\Users\westo\.gradle\caches\8.10.2\transforms\eb14cb015ba248c4972a4f779e0d751a\transformed\customview-poolingcontainer-1.0.0\res
+com.anonymous.WhatColorApplication.app-coordinatorlayout-1.2.0-88 C:\Users\westo\.gradle\caches\8.10.2\transforms\ec3e7a30d4bb8cc3cfc4ba530cfd4eda\transformed\coordinatorlayout-1.2.0\res
+com.anonymous.WhatColorApplication.app-lifecycle-process-2.8.3-89 C:\Users\westo\.gradle\caches\8.10.2\transforms\ef312c0d45c6c710a3be90a94221cf9c\transformed\lifecycle-process-2.8.3\res
+com.anonymous.WhatColorApplication.app-tracing-1.2.0-90 C:\Users\westo\.gradle\caches\8.10.2\transforms\fe9e165deadadc2b5dec84222ee64e59\transformed\tracing-1.2.0\res
