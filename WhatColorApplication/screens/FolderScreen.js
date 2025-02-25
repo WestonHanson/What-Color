@@ -12,6 +12,7 @@ import {
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as SecureStore from 'expo-secure-store'; // For secure password and email
 import logo from "../assets/wclogo.png";
 import folderIcon from "../assets/foldericon.png"; 
 
@@ -23,13 +24,64 @@ const FolderScreen = () => {
     const [newFolderName, setNewFolderName] = useState("");
     const [folderToDelete, setFolderToDelete] = useState(null);
 
+    const Add_Folder_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/add-folder";
+    const Delete_Folder_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/delete-folder";
+    const Show_Images_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-all-images";
+
     useEffect(() => {
         loadFolders();
     }, []);
 
     const loadFolders = async () => {
         try {
-            const storedFolders = await AsyncStorage.getItem("folders");
+            // const storedFolders = await AsyncStorage.getItem("folders");
+            // console.log(storedFolders);
+            let data = null;
+            try {
+                const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+
+                console.log('Useremail: ', userEmail);
+                formData = {
+                    "email": userEmail,
+                };
+
+                const response = await fetch(Show_Images_API_URL, {
+                    method: 'POST',
+                    headers: {
+                    'Content-Type': 'multipart/form-data',
+                    },
+                    body: JSON.stringify(formData),
+                });
+
+                data = await response.json();
+                console.log('Data: ', data);
+            } catch (error) {
+                console.log('Error: ', error)
+            }
+            
+            // Function to transform a single file path into a list of folders
+            const transformPath = (path) => {
+                // Split the path by '/' and remove the email part by slicing from index 1
+                const pathParts = path.split('/').slice(1); // Remove the email part and split the rest
+              
+                // Remove any empty string from the array (if the path ends with a '/')
+                const filteredParts = pathParts.filter(part => part !== "");
+              
+                // Map each part to an object with the name property, capitalize the first letter of each part
+                return filteredParts.map(part => ({
+                  name: part.charAt(0).toUpperCase() + part.slice(1) // Capitalize the first letter of each folder name
+                }));
+            };
+            
+            // // Apply transformation to the files array
+            // const transformedData = transformPath(data.files[0]);
+            
+            // console.log(transformedData);
+
+            // const storedFolders = transformedData
+
+            const storedFolders = data;
+            
             if (storedFolders) {
                 setFolders(JSON.parse(storedFolders));
             } else {
@@ -51,6 +103,29 @@ const FolderScreen = () => {
             const updatedFolders = [...folders, { name: newFolderName }];
             setFolders(updatedFolders);
             await AsyncStorage.setItem("folders", JSON.stringify(updatedFolders));
+
+            try {
+                const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+                console.log('Useremail: ', userEmail);
+                formData = {
+                    "email": userEmail,
+                    "folder": newFolderName,
+                };
+
+                const response = await fetch(Add_Folder_API_URL, {
+                    method: 'POST',
+                    headers: {
+                    'Content-Type': 'multipart/form-data',
+                    },
+                    body: JSON.stringify(formData),
+                });
+
+                const data = await response.json();
+                console.log('Data: ', data);
+            } catch (error) {
+                console.log('Error: ', error)
+            }
+
             setNewFolderName("");
             setModalVisible(false);
         } catch (error) {
@@ -71,6 +146,29 @@ const FolderScreen = () => {
             setFolders(updatedFolders);
             await AsyncStorage.setItem("folders", JSON.stringify(updatedFolders));
             console.log(`Folder "${folderToDelete}" deleted.`);
+
+            try {
+                const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+                console.log('Useremail: ', userEmail);
+                formData = {
+                    "email": userEmail,
+                    "folder_path": folderToDelete,
+                };
+
+                const response = await fetch(Delete_Folder_API_URL, {
+                    method: 'POST',
+                    headers: {
+                    'Content-Type': 'multipart/form-data',
+                    },
+                    body: JSON.stringify(formData),
+                });
+
+                const data = await response.json();
+                console.log('Data: ', data);
+            } catch (error) {
+                console.log('Error: ', error)
+            }
+
         } catch (error) {
             console.error("Error deleting folder:", error);
         }

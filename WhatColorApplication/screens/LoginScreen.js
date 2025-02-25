@@ -3,12 +3,13 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Modal, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 import axios from 'axios';
+import * as SecureStore from 'expo-secure-store'; // For secure password and email
 // Download using this:
 //npm install @react-navigation/native 
 //npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons react-native-async-storage/async-storage
 //npm install @react-navigation/stack
 import logo from '../assets/wclogo.png'; 
-
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 export default function LoginScreen() {
   const navigation = useNavigation(); // Initialize navigation
@@ -17,6 +18,7 @@ export default function LoginScreen() {
   const [password, setPassword] = useState(''); // Initialize password variable
   const [userExists, setUserExists] = useState(true); // Initialize userExists variable
   const [errorMessage, setErrorMessage] = useState(''); // Initialize error message variable
+  const [passwordVisible, setPasswordVisible] = useState(false); // Initialize password visibility variable
 
   const API_URL = 'https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/login'; //AWS API URL
 
@@ -27,7 +29,7 @@ export default function LoginScreen() {
     
     const userInformation = {
       email: email,
-      password: email,
+      password: password,
     };
 
     if (email == '' || password == '') {
@@ -45,6 +47,7 @@ export default function LoginScreen() {
           console.log("Test 0");
           console.log(response.data);
           setUserExists(true);
+          setSecureUserNamePassword(email, password);
           navigation.navigate('Main');
         } else if (response.data.statusCode == "401"){
           console.log("Test 1");
@@ -72,6 +75,12 @@ export default function LoginScreen() {
       })
   };
 
+  // Setting Secure password and email
+  const setSecureUserNamePassword = async (email, password) => {
+    await SecureStore.setItemAsync('mySecretKey1', email);
+    await SecureStore.setItemAsync('mySecretKey2', password);
+  }
+
   return (
     // Added views allow screen to go up when use clicks into text box 
     <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}> 
@@ -93,14 +102,19 @@ export default function LoginScreen() {
           />
 
           {/* Password Input */}
-          <TextInput 
-            style={styles.password}
-            placeholder="Password"
-            placeholderTextColor="#000"
-            secureTextEntry // CHECK FOR THIS!!!!!
-            value={password}
-            onChangeText={text => setPassword(text)}
-          />
+          <View style={styles.inputContainer}>
+            <TextInput 
+              style={styles.password}
+              placeholder="Password"
+              placeholderTextColor="#000"
+              secureTextEntry={!passwordVisible}
+              value={password}
+              onChangeText={text => setPassword(text)}
+            />
+            <TouchableOpacity onPress={() => setPasswordVisible(!passwordVisible)}>
+              <Icon name={passwordVisible ? 'eye-off' : 'eye'} size={24} color="#808080" />
+            </TouchableOpacity>
+          </View>
 
           {/* Login Button */}
           <TouchableOpacity style={styles.button} onPress={getAPIFunction}>
@@ -168,16 +182,32 @@ const styles = StyleSheet.create({
     color: '#000',
     marginBottom: 20,
   },
+  // password: {
+  //   height: 50,
+  //   width: '90%', 
+  //   borderWidth: 1,
+  //   borderColor: '#000', 
+  //   borderRadius: 8, 
+  //   paddingHorizontal: 10, 
+  //   fontSize: 16,
+  //   color: '#000',
+  //   marginBottom: 90,
+  // },
   password: {
-    height: 50,
-    width: '90%', 
-    borderWidth: 1,
-    borderColor: '#000', 
-    borderRadius: 8, 
-    paddingHorizontal: 10, 
+    flex: 1,
     fontSize: 16,
     color: '#000',
-    marginBottom: 90,
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 50,
+    width: '90%',
+    borderWidth: 1,
+    borderColor: '#000',
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    marginBottom: 20,
   },
   buttonText: {
     color: '#fff', 

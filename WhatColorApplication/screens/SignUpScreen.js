@@ -7,7 +7,8 @@ import axios from 'axios';
 //npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons react-native-async-storage/async-storage
 //npm install @react-navigation/stack
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import logo from '../assets/wclogo.png'; 
+import logo from '../assets/wclogo.png';
+import * as SecureStore from 'expo-secure-store'; // For secure password and email
 
 export default function SignUpScreen() {
   const navigation = useNavigation();

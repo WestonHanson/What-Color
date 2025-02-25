@@ -4,6 +4,7 @@ import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Moda
 import { useNavigation, useRoute } from '@react-navigation/native'; // Import useNavigation
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system';
+import * as SecureStore from 'expo-secure-store'; // For secure password and email
 
 import logo from '../assets/wclogo.png';
 import axios from 'axios';  
@@ -19,7 +20,9 @@ export default function ColorDetectionPage() {
     const [colorData, setColorData] = useState(null)
     const [imageDimensions, setImageDimensions] = useState({ width: 300, height: 300 })
 
-    const API_URL = 'https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/detect-colors'; //AWS API URL
+    const Detect_color_API = 'https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/detect-colors'; //AWS API URL for detecting colors
+
+    const Save_image_API= "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload"; //AWS API URL for saving an image
 
     useEffect(() => {
         setColorData(null);
@@ -50,21 +53,23 @@ export default function ColorDetectionPage() {
 
         const formData = new FormData();
 
+        const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+
         // Convert image URI to a file format that fetch can accept
         const file = {
-        uri: imageURI,
-        name: 'image.jpg',
-        type: 'image/jpeg',
+            uri: imageURI,
+            name: 'image.jpg',
+            type: 'image/jpeg',
         };
 
         formData.append('image', file);
-        formData.append('user_email', 'kimanip@spu.edu');
+        formData.append('user_email', userEmail);
         formData.append('coordinates', JSON.stringify([
         { x: coordinates.x, y: coordinates.y },
         ])); // Coordinates
 
         try {
-            const response = await fetch(API_URL, {
+            const response = await fetch(Detect_color_API, {
                 method: 'POST',
                 headers: {
                 'Content-Type': 'multipart/form-data',
@@ -141,6 +146,54 @@ export default function ColorDetectionPage() {
     //         console.error('Error:', error);
     //     })
     // }
+
+    const convertImageToBase64 = async (uri) => {
+        try {
+            const base64Data = await FileSystem.readAsStringAsync(uri, {
+            encoding: FileSystem.EncodingType.Base64,
+            });
+            return base64Data;
+        } catch (error) {
+            console.error('Error converting image to base64:', error);
+        }
+    };
+
+    const saveImage = async () => {
+        try {
+            // Get the base64 data
+            const base64Data = await convertImageToBase64(imageURI);
+            console.log('image: ', base64Data);
+            // Generate a unique filename
+            const timestamp = new Date().getTime();
+            const filename = `photo_${timestamp}.jpg`;
+            // User email (you might want to get this from your auth system)
+            const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+            // Prepare the payload
+            const payload = {
+              email: userEmail,
+              filename: filename,
+              body: base64Data,
+              isBase64Encoded: true
+            };
+            // Make the API request
+            const response = await fetch(Save_image_API, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify(payload)
+            });
+            const responseData = await response.json();
+            if (response.ok) {
+              console.log(`Upload successful! File saved as ${responseData.filename}`);
+            } else {
+                console.log(`Upload failed: ${responseData.message || responseData.error}`);
+            }
+          } catch (error) {
+            console.error('Upload error:', error);
+            console.log(`Error: ${error.message}`);
+          }
+    };
 
     const resetColorData = () => {
         setColorData(null);
@@ -249,7 +302,7 @@ export default function ColorDetectionPage() {
                 value={colorData ? `Hex: ${colorData.hex}` : 'Hex: click above'}
             />
 
-            <TouchableOpacity style={styles.SaveButton} onPress={() => console.log("Save button pressed")}>
+            <TouchableOpacity style={styles.SaveButton} onPress={() => saveImage()}>
                 <Text style={styles.SaveButtonText}>Save</Text>
             </TouchableOpacity>
         </View>

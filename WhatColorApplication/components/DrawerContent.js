@@ -1,8 +1,52 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useState }  from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, Modal } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import * as SecureStore from 'expo-secure-store'; // For secure password and email
 
 export default function DrawerContent({ navigation }) {
+  const [modalDelete, setModalDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false); // To prevent double clicks on Delete
+
+  const Delete_User_API_URL = "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/delete-user-account";
+
+  const deleteAccount = async () => {
+    try {
+      const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+      
+      if(userEmail == 'demo@gmail.com') {
+        alert("Cannot delete demo account.");
+        return;
+      }
+      
+      console.log('Useremail: ', userEmail);
+      const formData = {
+          'email': userEmail,
+      };
+
+      const response = await fetch(Delete_User_API_URL, {
+          method: 'POST',
+          headers: {
+          'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData),
+          // 'email': userEmail,
+      });
+
+      const data = await response.json();
+      console.log('Data: ', data);
+      if (data.dynamodb_deleted) {
+        navigation.navigate('Login');
+      } else {
+        alert("Error deletting account.")
+        return;
+      }
+    } catch (error) {
+        console.log('Error: ', error)
+        return;
+    }
+    
+  };
+
   return (
     <View style={styles.drawerContainer}>
       {/* Menu Items */}
@@ -37,10 +81,42 @@ export default function DrawerContent({ navigation }) {
       </TouchableOpacity>
       
       <View style={styles.DeleteContainer}>
-        <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+        <TouchableOpacity onPress={() => setModalDelete(true)}>
           <Text style={styles.DeleteLink}>Delete Account</Text>
         </TouchableOpacity>
       </View>
+
+      {/* Modal for Confirmation */}
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalDelete}
+        onRequestClose={() => setModalDelete(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainer}>
+            <Text style={styles.modalText}>Are you sure you want to delete your account?</Text>
+            <View style={styles.modalButtons}>
+              <TouchableOpacity
+                style={styles.cancelButton}
+                onPress={() => setModalDelete(false)} // Close modal without action
+              >
+                <Text style={styles.modalButtonText}>Cancel</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.deleteButton}
+                onPress={deleteAccount} // Proceed with deletion
+                disabled={deleting}
+              >
+                <Text style={styles.modalButtonText}>
+                  {deleting ? 'Deleting...' : 'Yes, Delete'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
 
     </View>
   );
@@ -84,5 +160,47 @@ const styles = StyleSheet.create({
     color: '#FF0000',
     fontWeight: 'bold',
     marginLeft: 5,
+  },
+  // Modal Styles
+  modalOverlay: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.5)', // Semi-transparent background
+  },
+  modalContainer: {
+    width: 300,
+    padding: 20,
+    backgroundColor: 'white',
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  modalText: {
+    fontSize: 16,
+    marginBottom: 20,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  cancelButton: {
+    backgroundColor: '#808080',
+    padding: 10,
+    borderRadius: 5,
+    width: '45%',
+    alignItems: 'center',
+  },
+  deleteButton: {
+    backgroundColor: '#C41E3A',
+    padding: 10,
+    borderRadius: 5,
+    width: '45%',
+    alignItems: 'center',
+  },
+  modalButtonText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: 'bold',
   },
 });

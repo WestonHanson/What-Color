@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, FlatList, Image, ActivityIndicator, StyleSheet } from "react-native";
 import folderIcon from '../assets/foldericon.png'; // Path to folder icon
+import * as SecureStore from 'expo-secure-store'; // For secure password and email
 
 const FolderContentsScreen = ({ route }) => {
   const { folderName } = route.params;
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [imageData, setImageData] = useState(null);
+
+  const Get_image_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-image"
 
   useEffect(() => {
     if (folderName === "Pictures") {
@@ -14,33 +18,83 @@ const FolderContentsScreen = ({ route }) => {
     }
   }, [folderName]);
 
+  // This is for getting one image called 'filename'
   const fetchImages = async () => {
     try {
-        const response = await fetch("https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-image");
-        const data = await response.json();
-
-        console.log("API Response:", data);
-
-        if (Array.isArray(data)) {
-            setImages(data); 
-        } else if (data.images && Array.isArray(data.images)) {
-            setImages(data.images); 
-        } else {
-            setError("Invalid response format");
-        }
+      const form_data = {
+        'email': "demo@gmail.com",
+        'filename': 'photo_1740429253035.jpg',
+      };
+      const response = await fetch(Get_image_API_URL, {
+        method: 'POST',
+        'headers': {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(form_data)
+      });
+      const data = await response.json();
+      console.log("API Response:", data);
+      setImageData(data); 
+      if (data && data.imageData) {
+        setImageData(data);
+      } else {
+        setError("No image data found.");
+      }
     } catch (err) {
-        setError("Failed to load images");
+      setError("Failed to load image");
+      console.log('Error: ', err);
     } finally {
-        setLoading(false);
+      setLoading(false); // Set loading to false after the request finishes
     }
-};
+    
+    // try {
+    //     const response = await fetch(Get_image_API_URL);
+    //     const data = await response.json();
 
+    //     console.log("API Response:", data);
+
+    //     if (Array.isArray(data)) {
+    //         setImages(data); 
+    //     } else if (data.images && Array.isArray(data.images)) {
+    //         setImages(data.images);
+    //     } else {
+    //         setError("Invalid response format");
+    //     }
+    // } catch (err) {
+    //     setError("Failed to load images");
+    // } finally {
+    //     setLoading(false);
+    // }
+};
 
   return (
     <View style={styles.container}>
      <Text style={styles.title}><Image source={folderIcon} style={styles.folderIcon} /> {folderName}</Text>
 
-      {loading ? (
+     {loading ? (
+        <ActivityIndicator size="large" color="#0000ff" />
+      ) : error ? (
+        <Text style={styles.errorText}>{error}</Text>
+      ) : (
+        <>
+          {imageData ? (
+            <Image
+              source={{ uri: `data:${imageData.contentType};base64,${imageData.imageData}` }}
+              style={styles.image}
+            />
+          ) : (
+            <FlatList
+              data={images}
+              keyExtractor={(item, index) => index.toString()}
+              renderItem={({ item }) => (
+                <Image source={{ uri: item }} style={styles.image} />
+              )}
+            />
+          )}
+        </>
+      )}
+
+      {/* {loading ? (
         <ActivityIndicator size="large" color="#0000ff" />
       ) : error ? (
         <Text style={styles.errorText}>{error}</Text>
@@ -52,7 +106,7 @@ const FolderContentsScreen = ({ route }) => {
             <Image source={{ uri: item }} style={styles.image} />
           )}
         />
-      )}
+      )} */}
     </View>
   );
 };
