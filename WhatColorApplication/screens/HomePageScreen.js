@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 // import * as ImagePicker from 'expo-image-picker';
+import * as SecureStore from 'expo-secure-store'; // For secure password and email
 import ImageButton from '../image-upload-button';
 import logo from '../assets/wclogo.png';
 import folderIcon from '../assets/foldericon.png'; // Path to folder icon
@@ -10,14 +11,30 @@ import match from '../assets/match.jpg'; // Path to match icon
 import axios from 'axios';
 
 export default function HomePageScreen() {
-  const navigation = useNavigation(); // Initialize navigation
-  const [selectedImage, setSelectedImage] = useState(null);
-  const handleImageSelected = (uri) => {
+    const navigation = useNavigation(); // Initialize navigation
+    const [selectedImage, setSelectedImage] = useState(null);
+    const [globalEmail, setGlobalEmail] = useState('') // User password state
+    const [globalPassword, setGlobalPassword] = useState('') // User email state
+
+    // On load the app with fetch the secure email and password
+    useEffect(() => {
+    const fetchEmailPassword = async () => {
+        try {
+            const email = await SecureStore.getItemAsync('mySecretKey1');
+            const password = await SecureStore.getItemAsync('mySecretKey2');
+            setGlobalEmail(email);
+            setGlobalPassword(password);
+        }catch (error) {
+            console.error('Error retrieving secret:', error);
+            }
+    };
+    fetchEmailPassword();
+    }, []);
+
+    const handleImageSelected = (uri) => {
     setSelectedImage(uri);
     // Handle the selected image URI as needed
-  };
-  
-
+    };
 
     return (
         <View style={styles.container}>
@@ -25,19 +42,18 @@ export default function HomePageScreen() {
             <View style={styles.header}>
 
                 {/* Logo */}
-                <View style={styles.logoContainer}>
-                    <Image source={logo} style={styles.logo} />
-                    <View style={styles.logoLine}></View>
-                </View>
+                <TouchableOpacity onPress={() => navigation.navigate('Home')}>
+            <View style={styles.logoContainer}>
+                <Image source={logo} style={styles.logo} />
+                <View style={styles.logoLine}></View>
+            </View>
+                </TouchableOpacity>
             </View>
 
             {/* Upload Button */}
             <View style={styles.uploadContainer}>
-            <ImageButton detectColors={true} onImageSelected={handleImageSelected} />
-            
-            
-            <Text style={styles.uploadtesxt}>Upload Image</Text>
-            
+                <ImageButton detectColors={true} onImageSelected={handleImageSelected} />
+                <Text style={styles.uploadtesxt}>Upload Image</Text>
             </View>
 
             {/* Footer */}
@@ -118,6 +134,7 @@ const styles = StyleSheet.create({
         height: 44,
     },
     uploadtesxt: {
-        fontWeight: 'bold'
+        fontWeight: 'bold',
+        flex:'center',
     },
 });

@@ -4,6 +4,7 @@ import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Moda
 import { useNavigation, useRoute } from '@react-navigation/native'; // Import useNavigation
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system';
+import * as SecureStore from 'expo-secure-store'; // For secure password and email
 
 import logo from '../assets/wclogo.png';
 import axios from 'axios';  
@@ -11,7 +12,7 @@ import axios from 'axios';
 export default function ColorDetectionPage() {
 
     // Page after uploading an image from home page
-
+    const navigation = useNavigation();
     const route = useRoute(); // Uses route to get the URI sent in the parameter
     const { imageURI } = route.params || {}; // Sets image URI from parameters
     const [errorMessage, setErrorMessage] = useState(''); // Initialize error message variable
@@ -19,7 +20,9 @@ export default function ColorDetectionPage() {
     const [colorData, setColorData] = useState(null)
     const [imageDimensions, setImageDimensions] = useState({ width: 300, height: 300 })
 
-    const API_URL = 'https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/detect-colors'; //AWS API URL
+    const Detect_color_API = 'https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/detect-colors'; //AWS API URL for detecting colors
+
+    const Save_image_API= "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload"; //AWS API URL for saving an image
 
     useEffect(() => {
         setColorData(null);
@@ -48,23 +51,28 @@ export default function ColorDetectionPage() {
             return;
         }
 
+        console.log('Image: ', imageURI);
+
         const formData = new FormData();
+
+        const userEmail = await SecureStore.getItemAsync('mySecretKey1');
 
         // Convert image URI to a file format that fetch can accept
         const file = {
-        uri: imageURI,
-        name: 'image.jpg',
-        type: 'image/jpeg',
+            uri: imageURI,
+            name: 'image.jpg',
+            type: 'image/jpeg',
         };
 
         formData.append('image', file);
-        formData.append('user_email', 'kimanip@spu.edu');
+        formData.append('user_email', userEmail);
         formData.append('coordinates', JSON.stringify([
-        { x: coordinates.x, y: coordinates.y },
+            { x: coordinates.x, y: coordinates.y },
         ])); // Coordinates
 
         try {
-            const response = await fetch(API_URL, {
+            console.log('body: ', formData);
+            const response = await fetch(Detect_color_API, {
                 method: 'POST',
                 headers: {
                 'Content-Type': 'multipart/form-data',
@@ -73,78 +81,66 @@ export default function ColorDetectionPage() {
             });
 
             const data = await response.json();
-            console.log(data)
-            setColorData(data[0])
-            console.log(colorData)
+            console.log('Data: ', data);
+            setColorData(data[0]);
+            console.log('ColorData:', colorData);
         } catch (error) {
             console.error('Error detecting colors:', error);
         }
     
     };
 
-    // Test Function for uploading to API
-    // const uploadFuncttion = async () => {
-    //     const uploadinfo = {
-    //         url: imageURI,
-    //     };
+    const convertImageToBase64 = async (uri) => {
+        try {
+            const base64Data = await FileSystem.readAsStringAsync(uri, {
+            encoding: FileSystem.EncodingType.Base64,
+            });
+            return base64Data;
+        } catch (error) {
+            console.error('Error converting image to base64:', error);
+        }
+    };
 
-    //     console.log(uploadinfo);
-
-    //     newAPIURL= "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload";
-
-    //     const response = await axios.post(newAPIURL, uploadinfo)
-    //     .then(response => {
-    //         console.log('Response:', response.data);
-    //         if (response.data.statusCode == "200"){
-    //         } else if (response.data.statusCode == "401"){
-    //             setErrorMessage("User does not exist");
-    //             return;
-    //         } else if (response.data.statusCode == "500"){
-    //             setErrorMessage("Error in database");
-    //             return;
-    //         } else {
-    //             setErrorMessage("Something went wrong");
-    //             return;
-    //         }
-    //     })
-    //     .catch(error => {
-    //         console.error('Error:', error);
-    //     })
-    // }
-
-    // Test Function for getting userinfo from API
-    // const getuserInfoFuncttion = async () => {
-    //     const userInfo = {
-    //         email: 'test',
-    //     };
-
-    //     console.log(userInfo);
-
-    //     infroAPI= "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/user-account-info";
-
-    //     const response = await axios.post(infroAPI, userInfo)
-    //     .then(response => {
-    //         console.log('Response:', response.data);
-    //         if (response.data.statusCode == "200"){
-    //         } else if (response.data.statusCode == "404"){
-    //             setErrorMessage("User does not exist");
-    //             return;
-    //         } else if (response.data.statusCode == "500"){
-    //             setErrorMessage("Error in database");
-    //             return;
-    //         } else {
-    //             setErrorMessage("Something went wrong");
-    //             return;
-    //         }
-    //     })
-    //     .catch(error => {
-    //         console.error('Error:', error);
-    //     })
-    // }
+    const saveImage = async () => {
+        try {
+            // Get the base64 data
+            const base64Data = await convertImageToBase64(imageURI);
+            console.log('image: ', base64Data);
+            // Generate a unique filename
+            const timestamp = new Date().getTime();
+            const filename = `photo_${timestamp}.jpg`;
+            // User email (you might want to get this from your auth system)
+            const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+            // Prepare the payload
+            const payload = {
+              email: userEmail,
+              filename: filename,
+              body: base64Data,
+              isBase64Encoded: true
+            };
+            // Make the API request
+            const response = await fetch(Save_image_API, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify(payload)
+            });
+            const responseData = await response.json();
+            if (response.ok) {
+              console.log(`Upload successful! File saved as ${responseData.filename}`);
+            } else {
+                console.log(`Upload failed: ${responseData.message || responseData.error}`);
+            }
+          } catch (error) {
+            console.error('Upload error:', error);
+            console.log(`Error: ${error.message}`);
+          }
+    };
 
     const resetColorData = () => {
         setColorData(null);
-    }
+    };
 
     useEffect(() => {
         if (colorData) {
@@ -172,10 +168,12 @@ export default function ColorDetectionPage() {
     
             {/* Header */}
             <View style={styles.header}>
-                <View style={styles.logoContainer}>
-                    <Image source={logo} style={styles.logo} />
-                    <View style={styles.logoLine}></View>
-                </View>
+                <TouchableOpacity onPress={() => navigation.navigate('Home')}>
+                    <View style={styles.logoContainer}>
+                        <Image source={logo} style={styles.logo} />
+                        <View style={styles.logoLine}></View>
+                    </View>
+                </TouchableOpacity>
             </View>
     
             <View style={styles.contentContainer}>
@@ -210,8 +208,7 @@ export default function ColorDetectionPage() {
                         ) : (
                             null
                         )
-                    };
-
+                    }
                 </View>
     
                
@@ -219,13 +216,15 @@ export default function ColorDetectionPage() {
     
                 {/*Display color data if available */}
                 {colorData ? (
-                    <TouchableOpacity
-                        onPress={() => {
-                            resetColorData();
-                        }}
-                    >
-                        <Text>Reset color or click screen again</Text>
-                    </TouchableOpacity>
+                    <>
+                        <TouchableOpacity
+                            onPress={() => {
+                                resetColorData();
+                            }}
+                        >
+                            <Text>Reset color or click screen again</Text>
+                        </TouchableOpacity>
+                    </>
                 ) : (
                     <Text style={styles.infoText}>Click on the image to detect color</Text>
                 )}
@@ -247,7 +246,7 @@ export default function ColorDetectionPage() {
                 value={colorData ? `Hex: ${colorData.hex}` : 'Hex: click above'}
             />
 
-            <TouchableOpacity style={styles.SaveButton} onPress={() => console.log("Save button pressed")}>
+            <TouchableOpacity style={styles.SaveButton} onPress={() => saveImage()}>
                 <Text style={styles.SaveButtonText}>Save</Text>
             </TouchableOpacity>
         </View>
@@ -339,7 +338,7 @@ const styles = StyleSheet.create({
         marginHorizontal:20,
         fontWeight: 'bold',
         },
-        ExColorHex: {
+    ExColorHex: {
         height: 50,
         width: '50%', 
         borderWidth: 1,

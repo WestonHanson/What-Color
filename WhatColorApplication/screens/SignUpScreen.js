@@ -7,7 +7,8 @@ import axios from 'axios';
 //npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons react-native-async-storage/async-storage
 //npm install @react-navigation/stack
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import logo from '../assets/wclogo.png'; 
+import logo from '../assets/wclogo.png';
+import * as SecureStore from 'expo-secure-store'; // For secure password and email
 
 export default function SignUpScreen() {
   const navigation = useNavigation();
@@ -69,12 +70,19 @@ export default function SignUpScreen() {
     const response = await axios.post(API_URL, userInformation)
         .then(response => {
             console.log('Response:', response.data);
+            setSecureUserNamePassword(email, password);
             navigation.navigate('Welcome');
         })
         .catch(error => {
             console.error('Error:', error);
         })
   };
+
+  // Setting Secure password and email
+  const setSecureUserNamePassword = async (email, password) => {
+    await SecureStore.setItemAsync('mySecretKey1', email);
+    await SecureStore.setItemAsync('mySecretKey2', password);
+  }
 
   return (
     // Added views allow screen to go up when use clicks into text box 
