@@ -70,12 +70,19 @@ export default function SignUpScreen() {
     const response = await axios.post(API_URL, userInformation)
         .then(response => {
             console.log('Response:', response.data);
+            setSecureUserNamePassword(email, password);
             navigation.navigate('Welcome');
         })
         .catch(error => {
             console.error('Error:', error);
         })
   };
+
+  // Setting Secure password and email
+  const setSecureUserNamePassword = async (email, password) => {
+    await SecureStore.setItemAsync('mySecretKey1', email);
+    await SecureStore.setItemAsync('mySecretKey2', password);
+  }
 
   return (
     // Added views allow screen to go up when use clicks into text box 

@@ -97,6 +97,7 @@ export default function LoginScreen() {
             style={styles.email}
             placeholder="Email Address"
             placeholderTextColor="#000"
+            autoCapitalize="none"
             value={email}
             onChangeText={text => setEmail(text)}
           />

@@ -51,6 +51,8 @@ export default function ColorDetectionPage() {
             return;
         }
 
+        console.log('Image: ', imageURI);
+
         const formData = new FormData();
 
         const userEmail = await SecureStore.getItemAsync('mySecretKey1');
@@ -65,10 +67,11 @@ export default function ColorDetectionPage() {
         formData.append('image', file);
         formData.append('user_email', userEmail);
         formData.append('coordinates', JSON.stringify([
-        { x: coordinates.x, y: coordinates.y },
+            { x: coordinates.x, y: coordinates.y },
         ])); // Coordinates
 
         try {
+            console.log('body: ', formData);
             const response = await fetch(Detect_color_API, {
                 method: 'POST',
                 headers: {
@@ -78,74 +81,14 @@ export default function ColorDetectionPage() {
             });
 
             const data = await response.json();
-            console.log(data)
-            setColorData(data[0])
-            console.log(colorData)
+            console.log('Data: ', data);
+            setColorData(data[0]);
+            console.log('ColorData:', colorData);
         } catch (error) {
             console.error('Error detecting colors:', error);
         }
     
     };
-
-    // Test Function for uploading to API
-    // const uploadFuncttion = async () => {
-    //     const uploadinfo = {
-    //         url: imageURI,
-    //     };
-
-    //     console.log(uploadinfo);
-
-    //     newAPIURL= "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload";
-
-    //     const response = await axios.post(newAPIURL, uploadinfo)
-    //     .then(response => {
-    //         console.log('Response:', response.data);
-    //         if (response.data.statusCode == "200"){
-    //         } else if (response.data.statusCode == "401"){
-    //             setErrorMessage("User does not exist");
-    //             return;
-    //         } else if (response.data.statusCode == "500"){
-    //             setErrorMessage("Error in database");
-    //             return;
-    //         } else {
-    //             setErrorMessage("Something went wrong");
-    //             return;
-    //         }
-    //     })
-    //     .catch(error => {
-    //         console.error('Error:', error);
-    //     })
-    // }
-
-    // Test Function for getting userinfo from API
-    // const getuserInfoFuncttion = async () => {
-    //     const userInfo = {
-    //         email: 'test',
-    //     };
-
-    //     console.log(userInfo);
-
-    //     infroAPI= "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/user-account-info";
-
-    //     const response = await axios.post(infroAPI, userInfo)
-    //     .then(response => {
-    //         console.log('Response:', response.data);
-    //         if (response.data.statusCode == "200"){
-    //         } else if (response.data.statusCode == "404"){
-    //             setErrorMessage("User does not exist");
-    //             return;
-    //         } else if (response.data.statusCode == "500"){
-    //             setErrorMessage("Error in database");
-    //             return;
-    //         } else {
-    //             setErrorMessage("Something went wrong");
-    //             return;
-    //         }
-    //     })
-    //     .catch(error => {
-    //         console.error('Error:', error);
-    //     })
-    // }
 
     const convertImageToBase64 = async (uri) => {
         try {
@@ -197,7 +140,7 @@ export default function ColorDetectionPage() {
 
     const resetColorData = () => {
         setColorData(null);
-    }
+    };
 
     useEffect(() => {
         if (colorData) {
@@ -225,11 +168,11 @@ export default function ColorDetectionPage() {
     
             {/* Header */}
             <View style={styles.header}>
-            <TouchableOpacity onPress={() => navigation.navigate('Home')}>
-            <View style={styles.logoContainer}>
-                <Image source={logo} style={styles.logo} />
-                <View style={styles.logoLine}></View>
-            </View>
+                <TouchableOpacity onPress={() => navigation.navigate('Home')}>
+                    <View style={styles.logoContainer}>
+                        <Image source={logo} style={styles.logo} />
+                        <View style={styles.logoLine}></View>
+                    </View>
                 </TouchableOpacity>
             </View>
     
@@ -265,8 +208,7 @@ export default function ColorDetectionPage() {
                         ) : (
                             null
                         )
-                    };
-
+                    }
                 </View>
     
                
@@ -274,13 +216,15 @@ export default function ColorDetectionPage() {
     
                 {/*Display color data if available */}
                 {colorData ? (
-                    <TouchableOpacity
-                        onPress={() => {
-                            resetColorData();
-                        }}
-                    >
-                        <Text>Reset color or click screen again</Text>
-                    </TouchableOpacity>
+                    <>
+                        <TouchableOpacity
+                            onPress={() => {
+                                resetColorData();
+                            }}
+                        >
+                            <Text>Reset color or click screen again</Text>
+                        </TouchableOpacity>
+                    </>
                 ) : (
                     <Text style={styles.infoText}>Click on the image to detect color</Text>
                 )}
@@ -394,7 +338,7 @@ const styles = StyleSheet.create({
         marginHorizontal:20,
         fontWeight: 'bold',
         },
-        ExColorHex: {
+    ExColorHex: {
         height: 50,
         width: '50%', 
         borderWidth: 1,
