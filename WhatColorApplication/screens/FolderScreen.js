@@ -34,44 +34,44 @@ const FolderScreen = () => {
 
     const loadFolders = async () => {
         try {
-            // const storedFolders = await AsyncStorage.getItem("folders");
-            // console.log(storedFolders);
-            let data = null;
-            try {
-                const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+            const storedFolders = await AsyncStorage.getItem("folders");
+            console.log(storedFolders);
+            // let data = null;
+            // try {
+            //     const userEmail = await SecureStore.getItemAsync('mySecretKey1');
 
-                console.log('Useremail: ', userEmail);
-                formData = {
-                    "email": userEmail,
-                };
+            //     console.log('Useremail: ', userEmail);
+            //     formData = {
+            //         "email": userEmail,
+            //     };
 
-                const response = await fetch(Show_Images_API_URL, {
-                    method: 'POST',
-                    headers: {
-                    'Content-Type': 'multipart/form-data',
-                    },
-                    body: JSON.stringify(formData),
-                });
+            //     const response = await fetch(Show_Images_API_URL, {
+            //         method: 'POST',
+            //         headers: {
+            //         'Content-Type': 'multipart/form-data',
+            //         },
+            //         body: JSON.stringify(formData),
+            //     });
 
-                data = await response.json();
-                console.log('Data: ', data);
-            } catch (error) {
-                console.log('Error: ', error)
-            }
+            //     data = await response.json();
+            //     console.log('Data: ', data);
+            // } catch (error) {
+            //     console.log('Error: ', error)
+            // }
             
-            // Function to transform a single file path into a list of folders
-            const transformPath = (path) => {
-                // Split the path by '/' and remove the email part by slicing from index 1
-                const pathParts = path.split('/').slice(1); // Remove the email part and split the rest
+            // // Function to transform a single file path into a list of folders
+            // const transformPath = (path) => {
+            //     // Split the path by '/' and remove the email part by slicing from index 1
+            //     const pathParts = path.split('/').slice(1); // Remove the email part and split the rest
               
-                // Remove any empty string from the array (if the path ends with a '/')
-                const filteredParts = pathParts.filter(part => part !== "");
+            //     // Remove any empty string from the array (if the path ends with a '/')
+            //     const filteredParts = pathParts.filter(part => part !== "");
               
-                // Map each part to an object with the name property, capitalize the first letter of each part
-                return filteredParts.map(part => ({
-                  name: part.charAt(0).toUpperCase() + part.slice(1) // Capitalize the first letter of each folder name
-                }));
-            };
+            //     // Map each part to an object with the name property, capitalize the first letter of each part
+            //     return filteredParts.map(part => ({
+            //       name: part.charAt(0).toUpperCase() + part.slice(1) // Capitalize the first letter of each folder name
+            //     }));
+            // };
             
             // // Apply transformation to the files array
             // const transformedData = transformPath(data.files[0]);
@@ -80,7 +80,7 @@ const FolderScreen = () => {
 
             // const storedFolders = transformedData
 
-            const storedFolders = data;
+            // const storedFolders = data;
             
             if (storedFolders) {
                 setFolders(JSON.parse(storedFolders));
