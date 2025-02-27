@@ -1,4 +1,4 @@
-import React, { useState }  from 'react';
+import React, { useState, useEffect }  from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Modal } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
@@ -9,12 +9,18 @@ export default function DrawerContent({ navigation }) {
 
   const Delete_User_API_URL = "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/delete-user-account";
 
+  useEffect(() =>{
+    setModalDelete(false);
+  }, []);
+
   const deleteAccount = async () => {
+    setDeleting(true);
     try {
       const userEmail = await SecureStore.getItemAsync('mySecretKey1');
       
       if(userEmail == 'demo@gmail.com') {
         alert("Cannot delete demo account.");
+        setDeleting(false);
         return;
       }
       
@@ -38,10 +44,12 @@ export default function DrawerContent({ navigation }) {
         navigation.navigate('Login');
       } else {
         alert("Error deletting account.")
+        setDeleting(false);
         return;
       }
     } catch (error) {
         console.log('Error: ', error)
+        setDeleting(false);
         return;
     }
     

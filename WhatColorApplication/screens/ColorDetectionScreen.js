@@ -22,6 +22,7 @@ export default function ColorDetectionPage() {
     const [colorData, setColorData] = useState(null)
     const [imageDimensions, setImageDimensions] = useState({ width: 300, height: 300 })
     const [isButtonDisabled, setIsButtonDisabled] = useState(false); // Track state for sign up button
+    const [isColorSelected, setIsColorSelected] = useState(false);
 
     const Detect_color_API = 'https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/detect-colors'; //AWS API URL for detecting colors
 
@@ -47,6 +48,8 @@ export default function ColorDetectionPage() {
     //     }, 100);
     // };
     const getClickCoordinate = (event) => {
+        setIsColorSelected(true);
+
         const { locationX, locationY } = event.nativeEvent;
     
         // Log the coordinates to see if they are accurate
@@ -69,6 +72,7 @@ export default function ColorDetectionPage() {
 
         if (!imageURI) {
             setErrorMessage("Image URI is missing");
+            setIsColorSelected(false);
             return;
         }
 
@@ -105,8 +109,10 @@ export default function ColorDetectionPage() {
             console.log('Data: ', data);
             setColorData(data[0]);
             console.log('ColorData:', colorData);
+            setIsColorSelected(false);
         } catch (error) {
             console.error('Error detecting colors:', error);
+            setIsColorSelected(false);
         }
     
     };
@@ -231,7 +237,17 @@ export default function ColorDetectionPage() {
                         />
 
                     </TouchableOpacity>
-                    
+
+                    {/* Display calculating color pop up */}
+                    {isColorSelected ? (
+                            <View style={[ styles.colorLoadingText]}>
+                                <Text>Color is being calculated...</Text>
+                            </View>
+                        ) : (
+                            null
+                        )
+                    }
+
                     {/* Display a circle at the clicked coordinates */}
                     {colorData ? (
                         <View
@@ -286,7 +302,9 @@ export default function ColorDetectionPage() {
                 onPress={() => saveImage()}
                 disabled={isButtonDisabled}
                 >
-                <Text style={styles.SaveButtonText}>Save</Text>
+                <Text style={styles.SaveButtonText}>
+                    {isButtonDisabled ? 'Saving...' : 'Save'}
+                </Text>
             </TouchableOpacity>
 
             {/*Display color data if available */}
@@ -350,6 +368,19 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
+    },
+    colorLoadingText: {
+        position: 'absolute',
+        top: '50%',  // Position it at 50% of the container's height
+        left: '50%',  // Position it at 50% of the container's width
+        transform: [{ translateX: -150 }, { translateY: -100 }], // Offset the element by 50% of its own width/height to center it
+        backgroundColor: 'rgba(255, 255, 255, 1)', // Optional: Add a background for better readability
+        color: 'black', // Text color
+        padding: 5,
+        borderRadius: 10,
+        fontSize: 16,
+        fontWeight: 'bold',
+        textAlign: 'center', // Ensure text is centered within the box
     },
     highlightCircle: {
         position: 'absolute',
@@ -433,8 +464,11 @@ const styles = StyleSheet.create({
     },
     imageMessageText: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
+        justifyContent: 'center',
         width: '100%',
+        alignItems: 'center',
+    },
+    modalText : {
         alignItems: 'center',
     },
 });

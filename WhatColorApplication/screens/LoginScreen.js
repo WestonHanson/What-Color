@@ -19,11 +19,14 @@ export default function LoginScreen() {
   const [userExists, setUserExists] = useState(true); // Initialize userExists variable
   const [errorMessage, setErrorMessage] = useState(''); // Initialize error message variable
   const [passwordVisible, setPasswordVisible] = useState(false); // Initialize password visibility variable
+  const [isLoginButtonDisabled, setIsLoginButtonDisabled] = useState(false); // Initialize variable to set login button to "logging in ..."
 
   const API_URL = 'https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/login'; //AWS API URL
 
   // Function to send user login information to AWS
   const getAPIFunction = async () => {
+
+    setIsLoginButtonDisabled(true);
 
     console.log("Test function");
     
@@ -35,6 +38,7 @@ export default function LoginScreen() {
     if (email == '' || password == '') {
       setUserExists(false);
       setErrorMessage("Required fields empty!");
+      setIsLoginButtonDisabled(false);
       return;
     }
 
@@ -53,22 +57,26 @@ export default function LoginScreen() {
           console.log("Test 1");
           setUserExists(false);
           setErrorMessage("User does not exist");
+          setIsLoginButtonDisabled(false);
           return;
         } else if (response.data.statusCode == "500"){
           console.log("Test 3");
           setUserExists(false);
           setErrorMessage("Error in database");
+          setIsLoginButtonDisabled(false);
           return;
         } else {
           console.log("Test 2");
           setUserExists(false);
           setErrorMessage("Something went wrong");
           navigation.navigate('Home'); 
+          setIsLoginButtonDisabled(false);
           return;
         }
       })
       .catch(error => {
           console.error('Error:', error);
+          setIsLoginButtonDisabled(false);
           // For testing purposes - DELETE BEFORE UPLOADING
           // navigation.navigate('Home');  
           // End testing 
@@ -119,7 +127,8 @@ export default function LoginScreen() {
 
           {/* Login Button */}
           <TouchableOpacity style={styles.button} onPress={getAPIFunction}>
-            <Text style={styles.buttonText}>LOG IN</Text>
+            <Text style={styles.buttonText}>
+              {isLoginButtonDisabled? 'LOGGING IN ...' : 'LOGIN'}</Text>
           </TouchableOpacity>
 
           {/* Sign Up Link */}

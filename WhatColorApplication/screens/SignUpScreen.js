@@ -162,7 +162,10 @@ export default function SignUpScreen() {
             onPress={postAPIFunction}
             disabled={isButtonDisabled}
             >
-            <Text style={styles.signupbuttonText}>SIGN UP</Text>
+            {/* <Text style={styles.signupbuttonText}>SIGN UP</Text> */}
+            <Text style={styles.signupbuttonText}>
+              {isButtonDisabled ? 'SIGNING UP...' : 'SIGN UP'}
+            </Text>
           </TouchableOpacity>
           
           {/* LOG IN Link */}

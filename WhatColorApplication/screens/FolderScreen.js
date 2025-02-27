@@ -30,6 +30,7 @@ const FolderScreen = () => {
 
     useEffect(() => {
         loadFolders();
+        setDeleteModalVisible(false);
     }, []);
 
     const loadFolders = async () => {
@@ -95,6 +96,7 @@ const FolderScreen = () => {
     const addFolder = async () => {
         if (!newFolderName.trim()) {
             alert("Folder name cannot be empty!");
+            setModalVisible(false);
             return;
         }
 
@@ -122,20 +124,23 @@ const FolderScreen = () => {
 
                 const data = await response.json();
                 console.log('Data: ', data);
+                setModalVisible(false);
             } catch (error) {
                 console.log('Error: ', error)
+                setModalVisible(false)
             }
 
             setNewFolderName("");
             setModalVisible(false);
         } catch (error) {
             console.error("Error adding folder:", error);
+            setModalVisible(false)
         }
     };
 
     const confirmDeleteFolder = (folderName) => {
         setFolderToDelete(folderName);
-        setDeleteModalVisible(true);
+        setDeleteModalVisible(true);    
     };
 
     const deleteFolder = async () => {
@@ -165,15 +170,16 @@ const FolderScreen = () => {
 
                 const data = await response.json();
                 console.log('Data: ', data);
+                setDeleteModalVisible(false);
             } catch (error) {
-                console.log('Error: ', error)
+                console.log('Error: ', error);
+                setDeleteModalVisible(false);
             }
 
         } catch (error) {
             console.error("Error deleting folder:", error);
+            setDeleteModalVisible(false);
         }
-
-        setDeleteModalVisible(false);
     };
 
     return (
