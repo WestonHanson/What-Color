@@ -216,10 +216,6 @@ export default function ColorDetectionPage() {
 
                 {/* Buttons Row */}
 
-
-
-                
-
                 <View style={styles.uploadContainer}>
                     <View style={styles.imageOneContainer}>
                         {imageUriTop ? (
@@ -256,9 +252,15 @@ export default function ColorDetectionPage() {
                                     <Text style={styles.resetText}>Reset Image One</Text>
                                 </TouchableOpacity>
                         </>
-                        ) : (
-                            <ImageButton detectColors={false} setImageUri={setImageUriTop} />
+                        ) : (   
+                            <View style={styles.imageUploadWrap}>
+                                {/* <ImageButton detectColors={true} onImageSelected={handleImageSelected} /> */}
+                                <ImageButton detectColors={false} setImageUri={setImageUriTop} />
+                                <Text style={styles.uploadtesxt}>Upload Image</Text>
+                            </View>
                         )}
+
+            
 
                     </View>
 
@@ -300,7 +302,10 @@ export default function ColorDetectionPage() {
                                     </TouchableOpacity>
                                 </>
                             ) : (
-                                <ImageButton detectColors={false} setImageUri={setImageUriBottom} />
+                                <View style={styles.imageUploadWrap}>
+                                    <ImageButton detectColors={false} setImageUri={setImageUriBottom} />
+                                <Text style={styles.uploadtesxt}>Upload Image</Text>
+                            </View>
                             )}
                         </View>
                     </View>
@@ -380,6 +385,15 @@ const styles = StyleSheet.create ({
     uploadContainer: {
         marginTop: 50,
         marginBottom: 150,
+    },
+    imageUploadWrap: { // For image upload button
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    uploadText: {
+        marginTop: 10,
+        fontSize: 16,
+        color: '#555',
     },
     imageOneContainer: {
         alignItems: 'center', // Center the contents of this container

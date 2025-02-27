@@ -58,12 +58,20 @@ export default function HomePageScreen() {
 
             {/* Footer */}
             <View style={styles.footer}>
-                <TouchableOpacity onPress={() => navigation.navigate('Folder')}>
+                <TouchableOpacity 
+                    onPress={() => navigation.navigate('Folder')}
+                    style={styles.footerItem}
+                    >
                     <Image source={folderIcon} style={styles.folderIcon} />
+                    <Text style={styles.uploadtesxt}>Folders</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity onPress={() => navigation.navigate('Compare')}>
+                <TouchableOpacity 
+                    onPress={() => navigation.navigate('Compare')}
+                    style={styles.footerItem}
+                    >
                     <Image source={match} style={styles.matchIcon} />
+                    <Text style={styles.uploadtesxt}>Compare</Text>
                 </TouchableOpacity>
             </View>
         </View>
@@ -120,21 +128,29 @@ const styles = StyleSheet.create({
     },
     footer: {
         flexDirection: 'row',
-        justifyContent: 'space-around',
+        justifyContent: 'space-between',
         paddingHorizontal: 30,
         paddingVertical: 10,
+    },
+    footerItem: {
+        alignItems: 'center', // Centers the icon and text within each item
+        justifyContent: 'center', // Centers the content vertically
+        // flex: 1, // Ensures the footer items take up equal space
     },
     folderIcon: {
         width: 44,
         height: 44,
-        marginRight:225,
+        // marginRight: 225,
+        marginBottom: 5,
     },
     matchIcon: {
         width: 44,
         height: 44,
+        marginBottom: 5,
     },
     uploadtesxt: {
         fontWeight: 'bold',
-        flex:'center',
+        // flex:'center',
+        textAlign: 'center',
     },
 });
