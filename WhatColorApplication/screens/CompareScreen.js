@@ -6,6 +6,7 @@ import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';  
 import ImageButton from '../image-upload-button';
 import logo from '../assets/wclogo.png'; 
+import * as SecureStore from 'expo-secure-store'; // For secure password and email
 
 
 export default function ColorDetectionPage() {
@@ -82,71 +83,41 @@ export default function ColorDetectionPage() {
             // coordiatesFromMap = [...coordiatesFromMap, coordinates];
         });
 
-        // const formData = new FormData();
+        const userEmail = await SecureStore.getItemAsync('mySecretKey1');
 
-        // // Convert image URI to a file format that fetch can accept
-        // const file = {
-        // uri: imageURI,
-        // name: 'image.jpg',
-        // type: 'image/jpeg',
-        // };
+        const formData = new FormData();
 
-        // formData.append('s3_key', 'shirts.jpg');
-        // formData.append('image', file);
-        // formData.append('user_email', 'kimanip@spu.edu');
-        // formData.append('coordinates', JSON.stringify([
-        //     coordinates,
-        // ])); // Coordinates
+        // Convert image URI to a file format that fetch can accept
+        const file = {
+            uri: imageUriTop,
+            name: 'uploaded_image.jpg', // Only define name once
+            type: 'image/jpeg', // Ensure the type is correct
+        };
 
-        // try {
-        //     const response = await fetch(API_URL, {
-        //         method: 'POST',
-        //         headers: {
-        //         'Content-Type': 'multipart/form-data',
-        //         },
-        //         body: formData,
-        //     });
-
-        //     const data = await response.json();
-        //     console.log(data)
-        // } catch (error) {
-        //     console.error('Error detecting colors:', error);
-        // }
-    
-        console.log('Old coordinates: ', coordinates);
-        console.log('Sending coordinates: ', coordiatesFromMap);
+        // Append the file, user_email, and coordinates to the form data
+        formData.append('image', file);
+        formData.append('user_email', userEmail);
+        formData.append('coordinates', JSON.stringify(coordinates)); // Coordinates as a JSON string
 
         try {
-            const userInformation = {
-                "s3_key": "shirts.jpg",
-                "user_email": "kimanip@spu.edu",
-                coordinates: coordiatesFromMap,
-            };
+            const response = await fetch(API_URL, {
+            method: 'POST',
+            body: formData, // Directly pass formData as the body
+            });
 
-            console.log('User information:', userInformation);
+            // Check if the response is successful
+            if (response.ok) {
+            const data = await response.json();
+            console.log('Response:', data);
 
-            console.log('Final Payload:', JSON.stringify(userInformation, null, 2));
-
-
-            const config = {
-                method: 'post',
-                url: API_URL,
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                data: userInformation,
-            };
-
-            console.log('Config:', config);
-
-            const response = await axios(config);
-            console.log('Response:', response.data);
-            const responseData = response.data[0]; // Assuming you want to use the first color data object
+            const responseData = data[0]; // Assuming the first object contains the relevant color data
             console.log("Comparison: ", responseData.comparison);
-            setComparisonData(responseData)
+            setComparisonData(responseData); // Assuming you want to store comparison data in state
+            } else {
+            console.error('Error:', response.status); // Log response status for error checking
+            }
         } catch (error) {
-            console.error('Error:', error.message);
-            setMessage("Failed to fetch color data");
+            console.error('Error detecting colors:', error); // Log any error that occurs during the fetch request
         }
     };
 
