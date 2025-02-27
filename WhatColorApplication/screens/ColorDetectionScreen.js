@@ -21,6 +21,7 @@ export default function ColorDetectionPage() {
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }); // Coordinate variable that will be sent to API
     const [colorData, setColorData] = useState(null)
     const [imageDimensions, setImageDimensions] = useState({ width: 300, height: 300 })
+    const [isButtonDisabled, setIsButtonDisabled] = useState(false); // Track state for sign up button
 
     const Detect_color_API = 'https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/detect-colors'; //AWS API URL for detecting colors
 
@@ -29,24 +30,42 @@ export default function ColorDetectionPage() {
     useEffect(() => {
         setColorData(null);
         setCoordinates({ x: 0, y: 0 });
+        setIsButtonDisabled(false);
     }, []);
 
     // Function that gets the coordinates from where user clicks on uploaded image
+    // const getClickCoordinate = (event) => {
+    //     const { locationX, locationY } = event.nativeEvent;
+    //     const newCoordinates = { x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) };
+    //     setCoordinates(newCoordinates);
+    
+    //     console.log(`Clicked at: (${newCoordinates.x}, ${newCoordinates.y})`);
+    
+    //     // Ensure the API is called only AFTER state updates
+    //     setTimeout(() => {
+    //         processImageColors();
+    //     }, 100);
+    // };
     const getClickCoordinate = (event) => {
         const { locationX, locationY } = event.nativeEvent;
-        const newCoordinates = { x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) };
+    
+        // Log the coordinates to see if they are accurate
+        console.log(`Clicked at: (${locationX}, ${locationY})`);
+    
+        const newCoordinates = {
+            x: parseFloat(locationX.toFixed(0)),
+            y: parseFloat(locationY.toFixed(0)),
+        };
+
         setCoordinates(newCoordinates);
     
-        console.log(`Clicked at: (${newCoordinates.x}, ${newCoordinates.y})`);
-    
-        // Ensure the API is called only AFTER state updates
-        setTimeout(() => {
-            processImageColors();
-        }, 100);
+        // Pass the coordinates directly to the function
+        processImageColors(newCoordinates); // Now pass coordinates directly instead of relying on state
     };
+    
 
     // Function to process the selected image - sends image to API with coordinates and fetches the result
-    const processImageColors = async () => {
+    const processImageColors = async (paramCoordinates) => {
 
         if (!imageURI) {
             setErrorMessage("Image URI is missing");
@@ -69,7 +88,7 @@ export default function ColorDetectionPage() {
         formData.append('image', file);
         formData.append('user_email', userEmail);
         formData.append('coordinates', JSON.stringify([
-            { x: coordinates.x, y: coordinates.y },
+            { x: paramCoordinates.x, y: paramCoordinates.y },
         ])); // Coordinates
 
         try {
@@ -104,13 +123,17 @@ export default function ColorDetectionPage() {
     };
 
     const saveImage = async () => {
-        try {
-            if(coordinates.x == "0" && coordinates.y == "0") {
-                setImageSavedMessage('Image did not save. Did you click on the image?');
-                setSaveImageModal(true);
-                return;
-            };
 
+        setIsButtonDisabled(true);
+
+        if(coordinates.x == "0" && coordinates.y == "0") {
+            setImageSavedMessage('Image did not save. Did you click on the image?');
+            setSaveImageModal(true);
+            setIsButtonDisabled(false)
+            return;
+        };
+
+        try {
             // Get the base64 data
             const base64Data = await convertImageToBase64(imageURI);
             // console.log('image: ', base64Data);
@@ -139,12 +162,15 @@ export default function ColorDetectionPage() {
               console.log(`Upload successful! File saved as ${responseData.filename}`);
               setImageSavedMessage('Image saved correctly!');
               setSaveImageModal(true);
+              setIsButtonDisabled(false);
             } else {
                 console.log(`Upload failed: ${responseData.message || responseData.error}`);
                 setImageSavedMessage('Image did not save. Please try again or use a differnt image!');
+                setIsButtonDisabled(false);
             }
           } catch (error) {
             setImageSavedMessage('Image did not save. Did you click on the image?');
+            setIsButtonDisabled(false);
             console.error('Upload error:', error);
             console.log(`Error: ${error.message}`);
           }
@@ -255,7 +281,11 @@ export default function ColorDetectionPage() {
                 value={colorData ? `Hex: ${colorData.hex}` : 'Hex: click above'}
             />
 
-            <TouchableOpacity style={styles.SaveButton} onPress={() => saveImage()}>
+            <TouchableOpacity 
+                style={styles.SaveButton} 
+                onPress={() => saveImage()}
+                disabled={isButtonDisabled}
+                >
                 <Text style={styles.SaveButtonText}>Save</Text>
             </TouchableOpacity>
 
