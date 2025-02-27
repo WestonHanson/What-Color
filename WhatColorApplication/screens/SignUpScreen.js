@@ -1,4 +1,4 @@
-import React, { useState} from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, Image, TextInput, TouchableOpacity, Modal, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation 
 import axios from 'axios';
@@ -21,43 +21,57 @@ export default function SignUpScreen() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordMatch, setPasswordMatch] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
+  const [isButtonDisabled, setIsButtonDisabled] = useState(false); // Track state for sign up button
 
   const API_URL = 'https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/signup'; //AWS API URL
+
+  useEffect(() => {
+      setIsButtonDisabled(false);
+  }, []);
 
   // Function to send user sign up information to AWS
   const postAPIFunction = async () => {
 
+    setIsButtonDisabled(true);
+
     if (email == '' || fullName == '' || password == ''){
       setErrorMessage('Required feild is empty');
       setPasswordMatch(false);
+      setIsButtonDisabled(false);
       return;
     }
 
     if (password !== confirmPassword) { // If passwords dont match
       setErrorMessage('Passwords do not match');
       setPasswordMatch(false);
+      setIsButtonDisabled(false);
       return;
     }
 
     if (password.length < 8) {
       setErrorMessage('Password must be at least 8 characters long');
       setPasswordMatch(false);
+      setIsButtonDisabled(false);
       return;
     } if (password.length > 50){
       setErrorMessage('Password must be less than 50 characters long');
       setPasswordMatch(false);
+      setIsButtonDisabled(false);
       return;
     } if (!(/[!@#$%^&*()]/.test(password))){
       setErrorMessage('Password must have a special character:\n !@#$%^&*()');
       setPasswordMatch(false);
+      setIsButtonDisabled(false);
       return;
     } if (!(/[0-9]/.test(password))) {
       setErrorMessage('Password must have at least one number');
       setPasswordMatch(false);
+      setIsButtonDisabled(false);
       return;
     } if (!(/[A-Z]/.test(password))) {
       setErrorMessage('Password must have a capital letter');
       setPasswordMatch(false);
+      setIsButtonDisabled(false);
       return;
     }
     
@@ -75,6 +89,7 @@ export default function SignUpScreen() {
         })
         .catch(error => {
             console.error('Error:', error);
+            setIsButtonDisabled(false);
         })
   };
 
@@ -141,18 +156,22 @@ export default function SignUpScreen() {
             </TouchableOpacity>
           </View>
 
-    {/* SIGNUP Button */}
-    <TouchableOpacity style={styles.signupbutton} onPress={postAPIFunction}>
-      <Text style={styles.signupbuttonText}>SIGN UP</Text>
-    </TouchableOpacity>
-    
-    {/* LOG IN Link */}
-    <View style={styles.loginContainer}>
-        <Text style={styles.loginText}>Alread Have an Account?</Text>
-        <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-          <Text style={styles.loginLink}>Log In Now</Text>
-        </TouchableOpacity>
-    </View>
+          {/* SIGNUP Button */}
+          <TouchableOpacity 
+            style={styles.signupbutton} 
+            onPress={postAPIFunction}
+            disabled={isButtonDisabled}
+            >
+            <Text style={styles.signupbuttonText}>SIGN UP</Text>
+          </TouchableOpacity>
+          
+          {/* LOG IN Link */}
+          <View style={styles.loginContainer}>
+              <Text style={styles.loginText}>Alread Have an Account?</Text>
+              <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+                <Text style={styles.loginLink}>Log In Now</Text>
+              </TouchableOpacity>
+          </View>
 
           <Modal 
             animationType = 'fade'

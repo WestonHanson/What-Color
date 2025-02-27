@@ -16,9 +16,12 @@ export default function ColorDetectionPage() {
     const route = useRoute(); // Uses route to get the URI sent in the parameter
     const { imageURI } = route.params || {}; // Sets image URI from parameters
     const [errorMessage, setErrorMessage] = useState(''); // Initialize error message variable
+    const [imageSavedMessage, setImageSavedMessage] = useState(''); // Initialize error message for saving an image variable
+    const [saveImageModal, setSaveImageModal] = useState(false); // Initialize variable for showing the error message from saving an image
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }); // Coordinate variable that will be sent to API
     const [colorData, setColorData] = useState(null)
     const [imageDimensions, setImageDimensions] = useState({ width: 300, height: 300 })
+    const [isButtonDisabled, setIsButtonDisabled] = useState(false); // Track state for sign up button
 
     const Detect_color_API = 'https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/detect-colors'; //AWS API URL for detecting colors
 
@@ -27,24 +30,42 @@ export default function ColorDetectionPage() {
     useEffect(() => {
         setColorData(null);
         setCoordinates({ x: 0, y: 0 });
+        setIsButtonDisabled(false);
     }, []);
 
     // Function that gets the coordinates from where user clicks on uploaded image
+    // const getClickCoordinate = (event) => {
+    //     const { locationX, locationY } = event.nativeEvent;
+    //     const newCoordinates = { x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) };
+    //     setCoordinates(newCoordinates);
+    
+    //     console.log(`Clicked at: (${newCoordinates.x}, ${newCoordinates.y})`);
+    
+    //     // Ensure the API is called only AFTER state updates
+    //     setTimeout(() => {
+    //         processImageColors();
+    //     }, 100);
+    // };
     const getClickCoordinate = (event) => {
         const { locationX, locationY } = event.nativeEvent;
-        const newCoordinates = { x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) };
+    
+        // Log the coordinates to see if they are accurate
+        console.log(`Clicked at: (${locationX}, ${locationY})`);
+    
+        const newCoordinates = {
+            x: parseFloat(locationX.toFixed(0)),
+            y: parseFloat(locationY.toFixed(0)),
+        };
+
         setCoordinates(newCoordinates);
     
-        console.log(`Clicked at: (${newCoordinates.x}, ${newCoordinates.y})`);
-    
-        // Ensure the API is called only AFTER state updates
-        setTimeout(() => {
-            processImageColors();
-        }, 100);
+        // Pass the coordinates directly to the function
+        processImageColors(newCoordinates); // Now pass coordinates directly instead of relying on state
     };
+    
 
     // Function to process the selected image - sends image to API with coordinates and fetches the result
-    const processImageColors = async () => {
+    const processImageColors = async (paramCoordinates) => {
 
         if (!imageURI) {
             setErrorMessage("Image URI is missing");
@@ -67,7 +88,7 @@ export default function ColorDetectionPage() {
         formData.append('image', file);
         formData.append('user_email', userEmail);
         formData.append('coordinates', JSON.stringify([
-            { x: coordinates.x, y: coordinates.y },
+            { x: paramCoordinates.x, y: paramCoordinates.y },
         ])); // Coordinates
 
         try {
@@ -102,10 +123,20 @@ export default function ColorDetectionPage() {
     };
 
     const saveImage = async () => {
+
+        setIsButtonDisabled(true);
+
+        if(coordinates.x == "0" && coordinates.y == "0") {
+            setImageSavedMessage('Image did not save. Did you click on the image?');
+            setSaveImageModal(true);
+            setIsButtonDisabled(false)
+            return;
+        };
+
         try {
             // Get the base64 data
             const base64Data = await convertImageToBase64(imageURI);
-            console.log('image: ', base64Data);
+            // console.log('image: ', base64Data);
             // Generate a unique filename
             const timestamp = new Date().getTime();
             const filename = `photo_${timestamp}.jpg`;
@@ -129,10 +160,17 @@ export default function ColorDetectionPage() {
             const responseData = await response.json();
             if (response.ok) {
               console.log(`Upload successful! File saved as ${responseData.filename}`);
+              setImageSavedMessage('Image saved correctly!');
+              setSaveImageModal(true);
+              setIsButtonDisabled(false);
             } else {
                 console.log(`Upload failed: ${responseData.message || responseData.error}`);
+                setImageSavedMessage('Image did not save. Please try again or use a differnt image!');
+                setIsButtonDisabled(false);
             }
           } catch (error) {
+            setImageSavedMessage('Image did not save. Did you click on the image?');
+            setIsButtonDisabled(false);
             console.error('Upload error:', error);
             console.log(`Error: ${error.message}`);
           }
@@ -211,9 +249,6 @@ export default function ColorDetectionPage() {
                     }
                 </View>
     
-               
-               
-    
                 {/*Display color data if available */}
                 {colorData ? (
                     <>
@@ -246,9 +281,35 @@ export default function ColorDetectionPage() {
                 value={colorData ? `Hex: ${colorData.hex}` : 'Hex: click above'}
             />
 
-            <TouchableOpacity style={styles.SaveButton} onPress={() => saveImage()}>
+            <TouchableOpacity 
+                style={styles.SaveButton} 
+                onPress={() => saveImage()}
+                disabled={isButtonDisabled}
+                >
                 <Text style={styles.SaveButtonText}>Save</Text>
             </TouchableOpacity>
+
+            {/*Display color data if available */}
+            <Modal
+                animationType="slide"
+                transparent={true}
+                visible={saveImageModal}
+                onRequestClose={() => {setImageSavedMessage(''); setSaveImageModal(false);;}}
+                >
+                <View style={styles.imageMessageContainer}>
+                    <View style={styles.imageMessageButtonContainer}>
+                        <View style={styles.imageMessageText}>
+                            <TouchableOpacity
+                                style={styles.cancelButton}
+                                onPress={() => {setImageSavedMessage(''); setSaveImageModal(false);}} // Close modal without action
+                                >
+                                    <Text style={styles.modalText}>{imageSavedMessage}</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </View>
+            </Modal>
+
         </View>
     );
 }
@@ -355,5 +416,25 @@ const styles = StyleSheet.create({
         color: '#fff',
         fontSize: 26,
         fontWeight: 'bold',
+    },
+    // Modal Styles for save image message
+    imageMessageContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(0,0,0,0.5)', // Semi-transparent background
+    },
+    imageMessageButtonContainer: {
+        width: 300,
+        padding: 20,
+        backgroundColor: 'white',
+        borderRadius: 10,
+        alignItems: 'center',
+    },
+    imageMessageText: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        width: '100%',
+        alignItems: 'center',
     },
 });
