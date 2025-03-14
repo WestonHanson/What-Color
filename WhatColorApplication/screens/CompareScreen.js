@@ -7,11 +7,14 @@ import axios from 'axios';
 import ImageButton from '../image-upload-button';
 import logo from '../assets/wclogo.png'; 
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
+import addimage from '../assets/addimage.png';
 
 
 export default function ColorDetectionPage() {
 
     // Page after uploading an image from home page
+
+    const navigation = useNavigation();
 
     const [imageUriTop, setImageUriTop] = useState(null); // State to store the selected image URI
     const [imageUriBottom, setImageUriBottom] = useState(null); // State to store the selected image URI
@@ -309,6 +312,32 @@ export default function ColorDetectionPage() {
                             )}
                         </View>
                     </View>
+
+                    <View style={styles.imageThreeContainer}>
+                        <View>
+                            {imageUriBottom ? (
+                                <>
+                                    <TouchableOpacity 
+                                        onPress={(event) => {
+                                            getClickCoordinate(event);
+                                            processImageColors();
+                                        }}
+                                        >
+                                        <Image source={{ uri: imageUriBottom }} style={styles.imageThree} />
+                                    </TouchableOpacity>
+                                    <TouchableOpacity 
+                                        style={styles.resetButtonContainer}
+                                        onPress={() => setImageUriBottom(null)}
+                                    >
+                                        <Text style={styles.resetText}>Reset Image Three</Text>
+                                    </TouchableOpacity>
+                                </>
+                            ) : (
+                                <ImageButton detectColors={false} setImageUri={setImageUriBottom} />
+                            )}
+                        </View>
+                    </View>
+
                 </View>
 
                 {/* Modal for Error Message */}
@@ -330,6 +359,12 @@ export default function ColorDetectionPage() {
                 {/* Compare Button */}
                 <TouchableOpacity style={styles.CompareButton} onPress={() => processImageColors()}>
                     <Text style={styles.CompareButtonText}>COMPARE</Text>
+                </TouchableOpacity>
+
+                {/* Add Image Button */}
+                <TouchableOpacity onPress={() => navigation.navigate('Compare')}>
+                    <Image source={addimage} style={styles.addimage} />
+                    <Text style={styles.addtext}>Add Image</Text>
                 </TouchableOpacity>
 
                 {/* Results Box */}
@@ -407,6 +442,12 @@ const styles = StyleSheet.create ({
         minHeight: 200, // Reserve space for the image or ImageButton
         justifyContent: 'center', // Center the ImageButton vertically when the image is not present
     },
+    imageThreeContainer: {
+        alignItems: 'center', 
+
+        minHeight: 0, 
+        justifyContent: 'center', 
+    },
     resetButtonContainer: {
         marginTop: 10, // Add space between the image and reset button
     },
@@ -425,6 +466,11 @@ const styles = StyleSheet.create ({
         width: 300,
         height: 200,
         resizeMode: 'cover', // Ensure the image fills the space proportionally
+    },
+    imageThree: {
+        width: 300,
+        height: 200,
+        resizeMode: 'cover',  
     },
     highlightCircle: {
         position: 'absolute',
@@ -514,5 +560,9 @@ const styles = StyleSheet.create ({
         color: '#000',
         textAlign: 'center',
         marginBottom: 10,
+    },
+    addimage: {
+        width: 44,
+        height: 44,
     },
 });
