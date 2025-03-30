@@ -211,161 +211,161 @@ export default function ColorDetectionPage() {
 
     return (
         <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.container}>
-    
-            {/* Header */}
-            <View style={styles.header}>
-                <TouchableOpacity onPress={() => navigation.navigate('Home')}>
-                    <View style={styles.logoContainer}>
-                        <Image source={logo} style={styles.logo} />
-                        <View style={styles.logoLine}></View>
-                    </View>
-                </TouchableOpacity>
-            </View>
-    
-            <View style={styles.contentContainer}>
-                <View style={styles.imageContainer}>
-                    <TouchableOpacity
-                        onPress={(event) => {
-                            getClickCoordinate(event);
-                        }}
-                    >
-                        <Image 
-                            source={{ uri: imageURI }} 
-                            style={{ 
-                                width: imageDimensions.width, // Set a fixed width for the image
-                                height: imageDimensions.height, // Set a fixed height for the image
-                                resizeMode: 'contain', // Maintain the aspect ratio
-                            }} 
-                        />
-
+            <View style={styles.container}>
+        
+                {/* Header */}
+                <View style={styles.header}>
+                    <TouchableOpacity onPress={() => navigation.navigate('Home')}>
+                        <View style={styles.logoContainer}>
+                            <Image source={logo} style={styles.logo} />
+                            <View style={styles.logoLine}></View>
+                        </View>
                     </TouchableOpacity>
-
-                    {/* Display calculating color pop up */}
-                    {isColorSelected ? (
-                            <View style={[ styles.colorLoadingText]}>
-                                <Text>Color is being calculated...</Text>
-                            </View>
-                        ) : (
-                            null
-                        )
-                    }
-
-                    {/* Display a circle at the clicked coordinates */}
-                    {colorData ? (
-                        <View
-                            style={[
-                                styles.highlightCircle,
-                                {
-                                    left: coordinates.x - 15, // Adjust for the size of the circle (15px radius)
-                                    top: coordinates.y - 15,  // Adjust for the size of the circle (15px radius)
-                                }
-                            ]}
-                        />
-                        ) : (
-                            null
-                        )
-                    }
                 </View>
-    
-                {/*Display color data if available */}
-                {colorData ? (
-                    <>
+        
+                <View style={styles.contentContainer}>
+                    <View style={styles.imageContainer}>
                         <TouchableOpacity
-                            onPress={() => {
-                                resetColorData();
+                            onPress={(event) => {
+                                getClickCoordinate(event);
                             }}
                         >
-                            <Text>Reset color or click screen again</Text>
+                            <Image 
+                                source={{ uri: imageURI }} 
+                                style={{ 
+                                    width: imageDimensions.width, // Set a fixed width for the image
+                                    height: imageDimensions.height, // Set a fixed height for the image
+                                    resizeMode: 'contain', // Maintain the aspect ratio
+                                }} 
+                            />
+
                         </TouchableOpacity>
-                    </>
-                ) : (
-                    <Text style={styles.infoText}>Click on the image to detect color</Text>
-                )}
-            </View>
-       
-            {/* For Demo purposes only(Can delete Later.) */}
-            {/* Name Input */}
-            <TextInput 
-                style={styles.ExColorName}
-                placeholder="Name: Sky Blue"
-                placeholderTextColor="#000"
-                value={colorData ? `Name: ${colorData.color_name}` : 'Name: click above'}
-            />
 
-            <TextInput 
-                style={styles.ExColorHex}
-                placeholder="Hex: #1DDEFF"
-                placeholderTextColor="#000"
-                value={colorData ? `Hex: ${colorData.hex}` : 'Hex: click above'}
-            />
+                        {/* Display calculating color pop up */}
+                        {isColorSelected ? (
+                                <View style={[ styles.colorLoadingText]}>
+                                    <Text>Color is being calculated...</Text>
+                                </View>
+                            ) : (
+                                null
+                            )
+                        }
 
-<TouchableOpacity
-  style={styles.SaveButton}
-  onPress={() => setFolderModalVisible(true)}
->
-  <Text style={styles.SaveButtonText}>Save</Text>
-</TouchableOpacity>
-
-            {/*Display color data if available */}
-            <Modal
-                animationType="slide"
-                transparent={true}
-                visible={saveImageModal}
-                onRequestClose={() => {setImageSavedMessage(''); setSaveImageModal(false);;}}
-                >
-                <View style={styles.imageMessageContainer}>
-                    <View style={styles.imageMessageButtonContainer}>
-                        <View style={styles.imageMessageText}>
+                        {/* Display a circle at the clicked coordinates */}
+                        {colorData ? (
+                            <View
+                                style={[
+                                    styles.highlightCircle,
+                                    {
+                                        left: coordinates.x - 15, // Adjust for the size of the circle (15px radius)
+                                        top: coordinates.y - 15,  // Adjust for the size of the circle (15px radius)
+                                    }
+                                ]}
+                            />
+                            ) : (
+                                null
+                            )
+                        }
+                    </View>
+        
+                    {/*Display color data if available */}
+                    {colorData ? (
+                        <>
                             <TouchableOpacity
-                                style={styles.cancelButton}
-                                onPress={() => {setImageSavedMessage(''); setSaveImageModal(false);}} // Close modal without action
-                                >
-                                    <Text style={styles.modalText}>{imageSavedMessage}</Text>
+                                onPress={() => {
+                                    resetColorData();
+                                }}
+                            >
+                                <Text>Reset color or click screen again</Text>
+                            </TouchableOpacity>
+                        </>
+                    ) : (
+                        <Text style={styles.infoText}>Click on the image to detect color</Text>
+                    )}
+                </View>
+        
+                {/* For Demo purposes only(Can delete Later.) */}
+                {/* Name Input */}
+                <TextInput 
+                    style={styles.ExColorName}
+                    placeholder="Name: Sky Blue"
+                    placeholderTextColor="#000"
+                    value={colorData ? `Name: ${colorData.color_name}` : 'Name: click above'}
+                />
+
+                <TextInput 
+                    style={styles.ExColorHex}
+                    placeholder="Hex: #1DDEFF"
+                    placeholderTextColor="#000"
+                    value={colorData ? `Hex: ${colorData.hex}` : 'Hex: click above'}
+                />
+
+                <TouchableOpacity
+                    style={styles.SaveButton}
+                    onPress={() => setFolderModalVisible(true)}
+                    >
+                    <Text style={styles.SaveButtonText}>Save</Text>
+                </TouchableOpacity>
+
+                {/*Display color data if available */}
+                <Modal
+                    animationType="slide"
+                    transparent={true}
+                    visible={saveImageModal}
+                    onRequestClose={() => {setImageSavedMessage(''); setSaveImageModal(false);;}}
+                    >
+                    <View style={styles.imageMessageContainer}>
+                        <View style={styles.imageMessageButtonContainer}>
+                            <View style={styles.imageMessageText}>
+                                <TouchableOpacity
+                                    style={styles.cancelButton}
+                                    onPress={() => {setImageSavedMessage(''); setSaveImageModal(false);}} // Close modal without action
+                                    >
+                                        <Text style={styles.modalText}>{imageSavedMessage}</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+                    </View>
+                </Modal>
+
+                Modal for saving to a folder  
+                <Modal visible={folderModalVisible} transparent animationType="slide">
+                    <View style={styles.modalOverlay}>
+                        <View style={styles.modalView}>
+                            <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Select a Folder</Text>
+
+                            <ScrollView style={{ maxHeight: 250, width: '100%' }}>
+                                {Array.isArray(folders) && folders.length > 0 ? (
+                                folders.map((folder, index) => (
+                                    <TouchableOpacity
+                                    key={folder.id || index}
+                                    style={[styles.button, { backgroundColor: '#eee' }]}
+                                    onPress={() => {
+                                        console.log("Selected folder:", folder.name); // logic to be handled by teammate
+                                        setFolderModalVisible(false);
+                                    }}
+                                    >
+                                    <Text>{folder.name}</Text>
+                                    </TouchableOpacity>
+                                ))
+                                ) : (
+                                <Text style={{ textAlign: 'center', padding: 10 }}>No folders found.</Text>
+                                )}
+                            </ScrollView>
+
+                            <TouchableOpacity
+                                style={[styles.button, { marginTop: 10 }]}
+                                onPress={() => setFolderModalVisible(false)}
+                            >
+                                <Text>Cancel</Text>
                             </TouchableOpacity>
                         </View>
                     </View>
-                </View>
-            </Modal>
+                </Modal>
 
-{/* Modal for saving to a folder*/}  
-<Modal visible={folderModalVisible} transparent animationType="slide">
-  <View style={styles.modalOverlay}>
-    <View style={styles.modalView}>
-      <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Select a Folder</Text>
+                {/* Modal for saving to a folder*/}  
 
-      <ScrollView style={{ maxHeight: 250, width: '100%' }}>
-        {Array.isArray(folders) && folders.length > 0 ? (
-          folders.map((folder, index) => (
-            <TouchableOpacity
-              key={folder.id || index}
-              style={[styles.button, { backgroundColor: '#eee' }]}
-              onPress={() => {
-                console.log("Selected folder:", folder.name); // logic to be handled by teammate
-                setFolderModalVisible(false);
-              }}
-            >
-              <Text>{folder.name}</Text>
-            </TouchableOpacity>
-          ))
-        ) : (
-          <Text style={{ textAlign: 'center', padding: 10 }}>No folders found.</Text>
-        )}
-      </ScrollView>
-
-      <TouchableOpacity
-        style={[styles.button, { marginTop: 10 }]}
-        onPress={() => setFolderModalVisible(false)}
-      >
-        <Text>Cancel</Text>
-      </TouchableOpacity>
-    </View>
-  </View>
-</Modal>
-
-{/* Modal for saving to a folder*/}  
-
-        </View>
+            </View>
         </ScrollView>
         
     );
