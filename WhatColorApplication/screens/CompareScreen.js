@@ -38,6 +38,11 @@ export default function ColorDetectionPage() {
     const [imageLabelMap, setImageLabelMap] = useState(new Map());
     const [typedLabel, setTypedLabel] = useState('');
     const [isButtonDisabled, setIsButtonDisabled] = useState(false); // Track state for sign up button
+    const [folderModalVisible, setFolderModalVisible] = useState(false);
+    const [folders, setFolders] = useState([]);
+
+
+    
 
 
     const API_URL = "https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/compare-colors";
@@ -476,10 +481,55 @@ export default function ColorDetectionPage() {
                                                 
             </View>
         </View>
+{/* Results Box */}
 
-        <TouchableOpacity style={styles.SaveButton}>
-            <Text style={styles.SaveButtonText}>Save</Text>
-        </TouchableOpacity>
+      {/* Save Button */}  
+
+        <TouchableOpacity
+  style={styles.SaveButton}
+  onPress={() => setFolderModalVisible(true)}
+>
+  <Text style={styles.SaveButtonText}>Save</Text>
+</TouchableOpacity>
+{/* Save Button */}  
+
+{/* Modal for saving to a folder*/}  
+<Modal visible={folderModalVisible} transparent animationType="slide">
+  <View style={styles.modalOverlay}>
+    <View style={styles.modalView}>
+      <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Select a Folder</Text>
+
+      <ScrollView style={{ maxHeight: 250, width: '100%' }}>
+        {Array.isArray(folders) && folders.length > 0 ? (
+          folders.map((folder, index) => (
+            <TouchableOpacity
+              key={folder.id || index}
+              style={[styles.button, { backgroundColor: '#eee' }]}
+              onPress={() => {
+                console.log('Selected folder:', folder.name);
+                setFolderModalVisible(false);
+              }}
+            >
+              <Text>{folder.name}</Text>
+            </TouchableOpacity>
+          ))
+        ) : (
+          <Text style={{ textAlign: 'center', padding: 10 }}>No folders found.</Text>
+        )}
+      </ScrollView>
+
+      <TouchableOpacity
+        style={[styles.button, { marginTop: 10 }]}
+        onPress={() => setFolderModalVisible(false)}
+      >
+        <Text>Cancel</Text>
+      </TouchableOpacity>
+    </View>
+  </View>
+</Modal>
+{/* Modal for saving to a folder*/}  
+
+        
         
         </ScrollView>
     );
