@@ -71,7 +71,12 @@ const ImageButton = ({ detectColors, setImageUri  }) => {
             <TouchableOpacity onPress={cameraDecisionButton} style={styles.uploadButton}>
                 <Image source={uploadIcon} style={styles.uploadIcon} />
             </TouchableOpacity>
-    
+
+            {/* <View style={styles.uploadContainer}>
+                <ImageButton detectColors={true} onImageSelected={handleImageSelected} />
+                <Text style={styles.uploadtesxt}>Upload Image</Text>
+            </View> */}
+
             {/* Modal for Camera Selection */}
             <Modal
                 animationType="fade"

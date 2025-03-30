@@ -32,8 +32,8 @@ export default function HomePageScreen() {
     }, []);
 
     const handleImageSelected = (uri) => {
-    setSelectedImage(uri);
-    // Handle the selected image URI as needed
+        setSelectedImage(uri);
+        // Handle the selected image URI as needed
     };
 
     return (

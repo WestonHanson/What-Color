@@ -24,7 +24,7 @@ export default function ColorDetectionPage() {
     const [isButtonDisabled, setIsButtonDisabled] = useState(false); // Track state for sign up button
     const [isColorSelected, setIsColorSelected] = useState(false);
 
-    const Detect_color_API = 'https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/detect-colors'; //AWS API URL for detecting colors
+    const Detect_color_API = 'https://s7165uehng.execute-api.us-east-1.amazonaws.com/prod/detect-colors'; //AWS API URL for detecting colors
 
     const Save_image_API= "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload"; //AWS API URL for saving an image
 
