@@ -27,6 +27,7 @@ const FolderScreen = () => {
     const Add_Folder_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/add-folder";
     const Delete_Folder_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/delete-folder";
     const Show_Images_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-all-images";
+    const Get_All_Folders_API_URL = "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/get-folders";
 
     useEffect(() => {
         loadFolders();
@@ -36,29 +37,36 @@ const FolderScreen = () => {
     const loadFolders = async () => {
         try {
             const storedFolders = await AsyncStorage.getItem("folders");
-            console.log(storedFolders);
-            // let data = null;
-            // try {
-            //     const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+            console.log("Stored Folders: ", storedFolders);
 
-            //     console.log('Useremail: ', userEmail);
-            //     formData = {
-            //         "email": userEmail,
-            //     };
+            let data = null;
+            let folders = null;
+            try {
+                const userEmail = await SecureStore.getItemAsync('mySecretKey1');
 
-            //     const response = await fetch(Show_Images_API_URL, {
-            //         method: 'POST',
-            //         headers: {
-            //         'Content-Type': 'multipart/form-data',
-            //         },
-            //         body: JSON.stringify(formData),
-            //     });
+                console.log('Useremail: ', userEmail);
+                let formData = {
+                    "email": userEmail,
+                };
 
-            //     data = await response.json();
-            //     console.log('Data: ', data);
-            // } catch (error) {
-            //     console.log('Error: ', error)
-            // }
+                const response = await fetch(Get_All_Folders_API_URL, {
+                    method: 'POST',
+                    headers: {
+                    'Content-Type': 'multipart/form-data',
+                    },
+                    body: JSON.stringify(formData),
+                });
+
+                data = await response.json();
+                console.log('Data: ', data);
+                const body = JSON.parse(data.body);
+                console.log("Body: ", body);
+
+                folders = body.folders;
+                console.log("Folders: ", folders);
+            } catch (error) {
+                console.log('Error: ', error)
+            }
             
             // // Function to transform a single file path into a list of folders
             // const transformPath = (path) => {
@@ -83,8 +91,12 @@ const FolderScreen = () => {
 
             // const storedFolders = data;
             
-            if (storedFolders) {
-                setFolders(JSON.parse(storedFolders));
+            if (folders) {
+                // setFolders(JSON.parse(storedFolders));
+                const formattedFolders = folders.map(folder => ({ name: folder }));
+                setFolders(formattedFolders);
+
+                console.log("Folders: ", formattedFolders);
             } else {
                 setFolders([{ name: "Pictures" }, { name: "Favorites" }]);
             }
