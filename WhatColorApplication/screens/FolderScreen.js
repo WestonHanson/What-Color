@@ -26,7 +26,7 @@ const FolderScreen = () => {
 
     const Add_Folder_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/add-folder";
     const Delete_Folder_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/delete-folder";
-    const Show_Images_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-all-images";
+    const Show_Images_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-all-images"; //Might not need this one
     const Get_All_Folders_API_URL = "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/get-folders";
 
     useEffect(() => {

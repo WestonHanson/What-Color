@@ -30,6 +30,8 @@ export default function ColorDetectionPage() {
 
     const Save_image_API= "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload"; //AWS API URL for saving an image
 
+    const Get_All_Folders_API_URL = "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/get-folders";
+
     useEffect(() => {
         setColorData(null);
         setCoordinates({ x: 0, y: 0 });
@@ -130,7 +132,7 @@ export default function ColorDetectionPage() {
         }
     };
 
-    const saveImage = async () => {
+    const saveImage = async (folderSelected) => {
 
         setIsButtonDisabled(true);
 
@@ -155,6 +157,7 @@ export default function ColorDetectionPage() {
               email: userEmail,
               filename: filename,
               body: base64Data,
+              folder: folderSelected,
               isBase64Encoded: true
             };
             // Make the API request
@@ -182,6 +185,52 @@ export default function ColorDetectionPage() {
             console.error('Upload error:', error);
             console.log(`Error: ${error.message}`);
           }
+    };
+
+    // Function to get folders from the backend
+    const loadFolders = async () => { 
+        try {
+            let data = null;
+            let folders = null;
+            try {
+                const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+
+                console.log('Useremail: ', userEmail);
+                let formData = {
+                    "email": userEmail,
+                };
+
+                const response = await fetch(Get_All_Folders_API_URL, {
+                    method: 'POST',
+                    headers: {
+                    'Content-Type': 'multipart/form-data',
+                    },
+                    body: JSON.stringify(formData),
+                });
+
+                data = await response.json();
+                console.log('Data: ', data);
+                const body = JSON.parse(data.body);
+                console.log("Body: ", body);
+
+                folders = body.folders;
+                console.log("Folders: ", folders);
+            } catch (error) {
+                console.log('Error: ', error)
+            }
+            
+            if (folders) {
+                // setFolders(JSON.parse(storedFolders));
+                const formattedFolders = folders.map(folder => ({ name: folder }));
+                setFolders(formattedFolders);
+
+                console.log("Folders: ", formattedFolders);
+            } else {
+                setFolders([{ name: "Pictures" }, { name: "Favorites" }]);
+            }
+        } catch (error) {
+            console.error("Error loading folders:", error);
+        }
     };
 
     const resetColorData = () => {
@@ -302,7 +351,11 @@ export default function ColorDetectionPage() {
 
                 <TouchableOpacity
                     style={styles.SaveButton}
-                    onPress={() => setFolderModalVisible(true)}
+                    onPress={() => {
+                                loadFolders();
+                                setFolderModalVisible(true);
+                            }
+                        }
                     >
                     <Text style={styles.SaveButtonText}>Save</Text>
                 </TouchableOpacity>
@@ -328,7 +381,7 @@ export default function ColorDetectionPage() {
                     </View>
                 </Modal>
 
-                Modal for saving to a folder  
+                {/* Modal for saving to a folder   */}
                 <Modal visible={folderModalVisible} transparent animationType="slide">
                     <View style={styles.modalOverlay}>
                         <View style={styles.modalView}>
@@ -342,6 +395,7 @@ export default function ColorDetectionPage() {
                                     style={[styles.button, { backgroundColor: '#eee' }]}
                                     onPress={() => {
                                         console.log("Selected folder:", folder.name); // logic to be handled by teammate
+                                        saveImage(folder.name);
                                         setFolderModalVisible(false);
                                     }}
                                     >
@@ -362,8 +416,6 @@ export default function ColorDetectionPage() {
                         </View>
                     </View>
                 </Modal>
-
-                {/* Modal for saving to a folder*/}  
 
             </View>
         </ScrollView>
