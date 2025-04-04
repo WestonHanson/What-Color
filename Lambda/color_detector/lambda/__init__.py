@@ -1,1 +1,0 @@
-from .main import color_methods, choose_detect_colors, choose_compare_colors
