@@ -9,6 +9,7 @@ import logo from '../assets/wclogo.png';
 import folderIcon from '../assets/foldericon.png'; // Path to folder icon
 import match from '../assets/match.jpg'; // Path to match icon
 import axios from 'axios';
+import Wardrobe from '../assets/Wardrobe.png';
 
 export default function HomePageScreen() {
     const navigation = useNavigation(); // Initialize navigation
@@ -59,19 +60,19 @@ export default function HomePageScreen() {
             {/* Footer */}
             <View style={styles.footer}>
                 <TouchableOpacity 
-                    onPress={() => navigation.navigate('Folder')}
+                    onPress={() => navigation.navigate('Wardrobe')}
                     style={styles.footerItem}
                     >
-                    <Image source={folderIcon} style={styles.folderIcon} />
-                    <Text style={styles.uploadtesxt}>Folders</Text>
+                    <Image source={Wardrobe} style={styles.Wardrobe} />
+                    <Text style={styles.uploadtesxt}>Wardrobe</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity 
-                    onPress={() => navigation.navigate('Compare')}
+                    onPress={() => navigation.navigate('Build Outfit')}
                     style={styles.footerItem}
                     >
                     <Image source={match} style={styles.matchIcon} />
-                    <Text style={styles.uploadtesxt}>Compare</Text>
+                    <Text style={styles.uploadtesxt}>Build Outfit</Text>
                 </TouchableOpacity>
             </View>
         </View>
@@ -137,7 +138,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center', // Centers the content vertically
         // flex: 1, // Ensures the footer items take up equal space
     },
-    folderIcon: {
+    Wardrobe: {
         width: 44,
         height: 44,
         // marginRight: 225,

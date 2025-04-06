@@ -9,7 +9,6 @@ import logo from '../assets/wclogo.png';
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
 
 import match from '../assets/match.jpg'; // Path to match icon
-import addimage from '../assets/addimage.png';
 
 
 export default function ColorDetectionPage() {
@@ -18,9 +17,11 @@ export default function ColorDetectionPage() {
 
     const navigation = useNavigation();
 
-    const [imageUriTop, setImageUriTop] = useState(null); // State to store the selected image URI
-    const [imageUriMiddle, setImageUriMiddle] = useState(null);
-    const [imageUriBottom, setImageUriBottom] = useState(null); // State to store the selected image URI
+    const [imageUriFirst, setImageUriFirst] = useState(null); // State to store the selected image URI
+    const [imageUriSecond, setImageUriSecond] = useState(null);
+    const [imageUriThird, setImageUriThird] = useState(null); // State to store the selected image URI
+    const [imageUriFourth, setImageUriFourth] = useState(null);
+    const [imageUriFifth, setImageUriFifth] = useState(null);
 
     // Using hashmap to store images and coordinates Test
     const [imageES6Map, setImageES6Map] = useState(new Map());
@@ -49,9 +50,9 @@ export default function ColorDetectionPage() {
 
     useEffect(() => {
         setCoordinates([]);
-        setImageUriTop(null);
-        setImageUriTop(null);
-        setImageUriBottom(null);
+        setImageUriFirst(null);
+        setImageUriFirst(null);
+        setImageUriThird(null);
         setImageES6Map(new Map());
         setComparisonData('');
     }, []);
@@ -83,7 +84,7 @@ export default function ColorDetectionPage() {
      // Function to process the selected image - sends image to API with coordinates and fetches the result
      const processImageColors = async () => {
        
-        if (!imageUriTop && !imageUriBottom) {
+        if (!imageUriFirst && !imageUriFifth) {
             setMessage('Please select an image first.');
             return;
         }
@@ -108,7 +109,7 @@ export default function ColorDetectionPage() {
 
         // Convert image URI to a file format that fetch can accept
         const file = {
-            uri: imageUriTop,
+            uri: imageUriFirst,
             name: 'uploaded_image.jpg', // Only define name once
             type: 'image/jpeg', // Ensure the type is correct
         };
@@ -210,11 +211,11 @@ export default function ColorDetectionPage() {
 
     useEffect(() => {
         setCoordinates([]);
-    }, [imageUriTop]);
+    }, [imageUriFirst]);
 
     useEffect(() => {
         setCoordinates([]);
-    }, [imageUriBottom]);
+    }, [imageUriFifth]);
 
     useEffect(() => {
         setMapContainsImage(!mapContainsImage);
@@ -222,7 +223,7 @@ export default function ColorDetectionPage() {
 
     return (
         
-        <ScrollView style={styles.scrollContainer}>
+      <ScrollView style={{ backgroundColor: '#fff' }}>
 
 <Modal visible={labelModalVisible} transparent animationType="fade">
   <View style={styles.modalOverlay}>
@@ -239,9 +240,12 @@ export default function ColorDetectionPage() {
     width: '100%',
     padding: 10,
     borderRadius: 5,
-    marginBottom: 10
+    marginBottom: 10,
+
   }}
 />
+
+{/* This is for buttons inside the label model */}
       <TouchableOpacity
         style={[styles.button, { backgroundColor: '#000' }]}
         onPress={() => {
@@ -266,7 +270,7 @@ export default function ColorDetectionPage() {
     </View>
   </View>
 </Modal>
-
+{/* This is for buttons inside the label model */}
 
         <View style={styles.container}>
             {/* Header */}
@@ -289,28 +293,28 @@ export default function ColorDetectionPage() {
 
                 <View style={styles.uploadContainer}>
                     <View style={styles.imageOneContainer}>
-                    {imageUriTop ? (
+                    {imageUriFirst ? (
   <>
-    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriTop)}>
+    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriFirst)}>
       <Image
-        source={{ uri: imageUriTop }}
+        source={{ uri: imageUriFirst }}
         style={styles.imageOne}
-        onLoad={() => handleAddImage(imageUriTop)}
+        onLoad={() => handleAddImage(imageUriFirst)}
       />
     </TouchableOpacity>
 
     {/*  Display the label below the first/top image */}
-    {imageLabelMap.has(imageUriTop) && (
-      <Text style={styles.labelText}>{imageLabelMap.get(imageUriTop)}</Text>
+    {imageLabelMap.has(imageUriFirst) && (
+      <Text style={styles.labelText}>{imageLabelMap.get(imageUriFirst)}</Text>
     )}
 
     <TouchableOpacity
       style={styles.resetButtonContainer}
       onPress={() => {
-        setImageUriTop(null);
+        setImageUriFirst(null);
         setImageLabelMap(prev => {
           const newMap = new Map(prev);
-          newMap.delete(imageUriTop); // This removes the label with the pic.
+          newMap.delete(imageUriFirst); // This removes the label with the pic.
           return newMap;
         });
       }}
@@ -324,7 +328,7 @@ export default function ColorDetectionPage() {
       detectColors={false}
       setImageUri={(uri) => {
         setPendingImageUri(uri);
-        setImageUriTop(uri);
+        setImageUriFirst(uri);
         setLabelModalVisible(true);
       }}
     />
@@ -336,32 +340,33 @@ export default function ColorDetectionPage() {
             
 
                     </View>
+                {/* First Container */}
 
-
+{/* Second Container */}
                     <View style={styles.imageTwoContainer}>
                         <View>
-                        {imageUriMiddle ? (
+                        {imageUriSecond ? (
   <>
-    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriMiddle)}>
+    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriSecond)}>
       <Image
-        source={{ uri: imageUriMiddle }}
+        source={{ uri: imageUriSecond }}
         style={styles.imageOne}
-        onLoad={() => handleAddImage(imageUriMiddle)}
+        onLoad={() => handleAddImage(imageUriSecond)}
       />
     </TouchableOpacity>
 
-    {/* Display label below the middle image */}
-    {imageLabelMap.has(imageUriMiddle) && (
-      <Text style={styles.labelText}>{imageLabelMap.get(imageUriMiddle)}</Text>
+    {/* Display label below the Second image */}
+    {imageLabelMap.has(imageUriSecond) && (
+      <Text style={styles.labelText}>{imageLabelMap.get(imageUriSecond)}</Text>
     )}
 
     <TouchableOpacity
       style={styles.resetButtonContainer}
       onPress={() => {
-        setImageUriMiddle(null);
+        setImageUriSecond(null);
         setImageLabelMap(prev => {
           const newMap = new Map(prev);
-          newMap.delete(imageUriMiddle); // This removes the label with the pic.
+          newMap.delete(imageUriSecond); // This removes the label with the pic.
           return newMap;
         });
       }}
@@ -375,7 +380,7 @@ export default function ColorDetectionPage() {
   detectColors={false}
   setImageUri={(uri) => {
     setPendingImageUri(uri);
-    setImageUriMiddle(uri); 
+    setImageUriSecond(uri); 
     setLabelModalVisible(true);
   }}
 />
@@ -384,31 +389,32 @@ export default function ColorDetectionPage() {
 )}
                  </View>
                     </View>
-
+                    {/* Second Container */}
+{/* Third Container */}
                     <View style={styles.imageThreeContainer}>
                         <View>
-                            {imageUriBottom ? (
+                            {imageUriThird ? (
                                 <>
-    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriBottom)}>
+    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriThird)}>
       <Image
-        source={{ uri: imageUriBottom }}
+        source={{ uri: imageUriThird }}
         style={styles.imageOne}
-        onLoad={() => handleAddImage(imageUriBottom)}
+        onLoad={() => handleAddImage(imageUriThird)}
       />
     </TouchableOpacity>
 
     {/*  Displays the label under the last image */}
-    {imageLabelMap.has(imageUriBottom) && (
-      <Text style={styles.labelText}>{imageLabelMap.get(imageUriBottom)}</Text>
+    {imageLabelMap.has(imageUriThird) && (
+      <Text style={styles.labelText}>{imageLabelMap.get(imageUriThird)}</Text>
     )}
 
     <TouchableOpacity
       style={styles.resetButtonContainer}
       onPress={() => {
-        setImageUriBottom(null);
+        setImageUriThird(null);
         setImageLabelMap(prev => {
           const newMap = new Map(prev);
-          newMap.delete(imageUriBottom); // This removes the label with the pic. 
+          newMap.delete(imageUriThird); // This removes the label with the pic. 
           return newMap;
         });
       }}
@@ -422,7 +428,7 @@ export default function ColorDetectionPage() {
   detectColors={false}
   setImageUri={(uri) => {
     setPendingImageUri(uri);
-    setImageUriBottom(uri); 
+    setImageUriThird(uri); 
     setLabelModalVisible(true);
   }}
 />
@@ -433,6 +439,110 @@ export default function ColorDetectionPage() {
                     </View>
 
                 </View>
+                {/* Third Container */}
+
+{/* Fourth Container */}
+
+                <View style={styles.imageFourthContainer}>
+                        <View>
+                        {imageUriFourth ? (
+  <>
+    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriFourth)}>
+      <Image
+        source={{ uri: imageUriFourth }}
+        style={styles.imageOne}
+        onLoad={() => handleAddImage(imageUriFourth)}
+      />
+    </TouchableOpacity>
+
+    {/* Display label below the Second image */}
+    {imageLabelMap.has(imageUriFourth) && (
+      <Text style={styles.labelText}>{imageLabelMap.get(imageUriFourth)}</Text>
+    )}
+
+    <TouchableOpacity
+      style={styles.resetButtonContainer}
+      onPress={() => {
+        setImageUriFourth(null);
+        setImageLabelMap(prev => {
+          const newMap = new Map(prev);
+          newMap.delete(imageUriFourth); // This removes the label with the pic.
+          return newMap;
+        });
+      }}
+    >
+      <Text style={styles.resetText}>Reset Image</Text>
+    </TouchableOpacity>
+  </>
+) : (
+  <>
+<ImageButton
+  detectColors={false}
+  setImageUri={(uri) => {
+    setPendingImageUri(uri);
+    setImageUriFourth(uri); 
+    setLabelModalVisible(true);
+  }}
+/>
+    <Text style={styles.uploadText}>Upload Image</Text>
+  </>
+)}
+                 </View>
+                    </View>
+
+                    {/* Fourth Container */}
+
+{/* Fifth Container */}
+
+<View style={styles.imageFifthContainer}>
+                        <View>
+                        {imageUriFifth ? (
+  <>
+    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriFifth)}>
+      <Image
+        source={{ uri: imageUriFifth }}
+        style={styles.imageOne}
+        onLoad={() => handleAddImage(imageUriFifth)}
+      />
+    </TouchableOpacity>
+
+    {/* Display label below the Second image */}
+    {imageLabelMap.has(imageUriFifth) && (
+      <Text style={styles.labelText}>{imageLabelMap.get(imageUriFifth)}</Text>
+    )}
+
+    <TouchableOpacity
+      style={styles.resetButtonContainer}
+      onPress={() => {
+        setImageUriFifth(null);
+        setImageLabelMap(prev => {
+          const newMap = new Map(prev);
+          newMap.delete(imageUriFifth); // This removes the label with the pic.
+          return newMap;
+        });
+      }}
+    >
+      <Text style={styles.resetText}>Reset Image</Text>
+    </TouchableOpacity>
+  </>
+) : (
+  <>
+<ImageButton
+  detectColors={false}
+  setImageUri={(uri) => {
+    setPendingImageUri(uri);
+    setImageUriFifth(uri); 
+    setLabelModalVisible(true);
+  }}
+/>
+    <Text style={styles.uploadText}>Upload Image</Text>
+  </>
+)}
+                 </View>
+                    </View>
+
+                    {/* Fifth Container */}
+
 
                 {/* Modal for Error Message */}
                 <Modal
@@ -454,15 +564,12 @@ export default function ColorDetectionPage() {
                 <View style={styles.footer}>
                 <TouchableOpacity style={styles.matchIcon} onPress={() => processImageColors()}>
                     <Image source={match} style={styles.matchIcon} />
-                    <Text style={styles.comparetext}>Compare</Text>
+                    <Text style={styles.comparetext}>Build</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity onPress={() => navigation.navigate('Compare')}>
-                    <Image source={addimage} style={styles.addimage} />
-                    <Text style={styles.addtext}>Add Image</Text>
-                </TouchableOpacity>
             </View>
-
+   
+                
                 {/* Results Box */}
 
                 <View style={styles.resultBox}>
@@ -483,9 +590,10 @@ export default function ColorDetectionPage() {
         </View>
 {/* Results Box */}
 
-      {/* Save Button */}  
 
-        <TouchableOpacity
+{/* Save Button */}  
+
+<TouchableOpacity
   style={styles.SaveButton}
   onPress={() => setFolderModalVisible(true)}
 >
@@ -528,6 +636,7 @@ export default function ColorDetectionPage() {
   </View>
 </Modal>
 {/* Modal for saving to a folder*/}  
+
 
         
         
@@ -578,7 +687,6 @@ const styles = StyleSheet.create ({
     },
     imageOneContainer: {
         alignItems: 'center', 
-
         minHeight: 200, 
         justifyContent: 'center', 
     },
@@ -594,9 +702,25 @@ const styles = StyleSheet.create ({
         minHeight: 0, 
         justifyContent: 'center', 
         marginTop:50,
+        marginBottom:10,
     },
-    resetButtonContainer: {
-        marginTop: 10, 
+    imageFourthContainer: {
+      alignItems: 'center', 
+      minHeight: 0, 
+      justifyContent: 'center', 
+      marginBottom:50,
+      marginTop:-45,
+  },
+    imageFifthContainer: {
+      alignItems: 'center', 
+      minHeight: 0, 
+      justifyContent: 'center', 
+      marginBottom:150,
+      marginTop:70,
+
+  },
+  resetButtonContainer: {
+    marginTop: 10, 
     },
     resetText: {
         color: '#FF0000', 
@@ -658,7 +782,7 @@ const styles = StyleSheet.create ({
         shadowRadius: 4,
         elevation: 5,
     },
-    button: {
+    button: { //This is for buttons inside the label model
         width: '100%', 
         padding: 12,
         borderRadius: 10,
@@ -678,7 +802,7 @@ const styles = StyleSheet.create ({
         width: 300,
         minHeight: 150,
         alignSelf: 'center', 
-        marginTop:20,
+        marginTop:50,
         padding: 10,
         marginBottom: 30,
     },
@@ -693,10 +817,6 @@ const styles = StyleSheet.create ({
         textAlign: 'center',
         marginBottom: 25,
     },
-    addimage: {
-        width: 44,
-        height: 44,
-    },
     footer: {
         flexDirection: 'row',
         justifyContent: 'space-around',
@@ -704,30 +824,30 @@ const styles = StyleSheet.create ({
         paddingVertical: 10,
     },
     matchIcon: {
-        width: 44,
-        height: 44,
-        marginRight:210,
+        width: 55,
+        height: 55,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
-    addimage: {
-        width: 44,
-        height: 44,
-    },
-    addtext: {
-        fontWeight: 'bold',
-        marginHorizontal:-15,
-    },
+
     comparetext: {
         fontWeight: 'bold',
         marginHorizontal:-8,
+        
     },
     labelText: {
         fontSize: 18,
         fontWeight: 'bold',
         marginTop: 8,
         backgroundColor: '#e6e6e6',
-        paddingHorizontal: 16,
+        paddingHorizontal: 26,
         paddingVertical: 4,
         borderRadius: 5,
+        width:100,
+        textAlign: 'center',
+        justifyContent: 'center',
+        alignItems: 'center',
+        
       },
       SaveButton: {
         width: '30%',
@@ -736,11 +856,10 @@ const styles = StyleSheet.create ({
         alignItems: 'center',
         backgroundColor: '#000',
         borderRadius: 5,
-        marginTop: 30,
-        alignSelf: 'center', 
-        marginBottom:50,
-      },      
-      SaveButtonText: {
+        marginHorizontal:140,
+        marginVertical:6,
+    },
+    SaveButtonText: {
         color: '#fff',
         fontSize: 26,
         fontWeight: 'bold',

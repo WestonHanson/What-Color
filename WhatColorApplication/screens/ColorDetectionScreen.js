@@ -30,6 +30,8 @@ export default function ColorDetectionPage() {
 
     const Save_image_API= "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload"; //AWS API URL for saving an image
 
+    const Get_All_Folders_API_URL = "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/get-folders";
+
     useEffect(() => {
         setColorData(null);
         setCoordinates({ x: 0, y: 0 });
@@ -130,7 +132,7 @@ export default function ColorDetectionPage() {
         }
     };
 
-    const saveImage = async () => {
+    const saveImage = async (folderSelected) => {
 
         setIsButtonDisabled(true);
 
@@ -155,6 +157,7 @@ export default function ColorDetectionPage() {
               email: userEmail,
               filename: filename,
               body: base64Data,
+              folder: folderSelected,
               isBase64Encoded: true
             };
             // Make the API request
@@ -184,6 +187,52 @@ export default function ColorDetectionPage() {
           }
     };
 
+    // Function to get folders from the backend
+    const loadFolders = async () => { 
+        try {
+            let data = null;
+            let folders = null;
+            try {
+                const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+
+                console.log('Useremail: ', userEmail);
+                let formData = {
+                    "email": userEmail,
+                };
+
+                const response = await fetch(Get_All_Folders_API_URL, {
+                    method: 'POST',
+                    headers: {
+                    'Content-Type': 'multipart/form-data',
+                    },
+                    body: JSON.stringify(formData),
+                });
+
+                data = await response.json();
+                console.log('Data: ', data);
+                const body = JSON.parse(data.body);
+                console.log("Body: ", body);
+
+                folders = body.folders;
+                console.log("Folders: ", folders);
+            } catch (error) {
+                console.log('Error: ', error)
+            }
+            
+            if (folders) {
+                // setFolders(JSON.parse(storedFolders));
+                const formattedFolders = folders.map(folder => ({ name: folder }));
+                setFolders(formattedFolders);
+
+                console.log("Folders: ", formattedFolders);
+            } else {
+                setFolders([{ name: "Pictures" }, { name: "Favorites" }]);
+            }
+        } catch (error) {
+            console.error("Error loading folders:", error);
+        }
+    };
+
     const resetColorData = () => {
         setColorData(null);
     };
@@ -210,7 +259,8 @@ export default function ColorDetectionPage() {
     }, [imageURI]); // Dependency array ensures it updates if the URI changes
 
     return (
-        <ScrollView contentContainerStyle={styles.scrollContent}>
+        <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
+
             <View style={styles.container}>
         
                 {/* Header */}
@@ -302,7 +352,11 @@ export default function ColorDetectionPage() {
 
                 <TouchableOpacity
                     style={styles.SaveButton}
-                    onPress={() => setFolderModalVisible(true)}
+                    onPress={() => {
+                                loadFolders();
+                                setFolderModalVisible(true);
+                            }
+                        }
                     >
                     <Text style={styles.SaveButtonText}>Save</Text>
                 </TouchableOpacity>
@@ -328,42 +382,39 @@ export default function ColorDetectionPage() {
                     </View>
                 </Modal>
 
-                Modal for saving to a folder  
-                <Modal visible={folderModalVisible} transparent animationType="slide">
-                    <View style={styles.modalOverlay}>
-                        <View style={styles.modalView}>
-                            <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Select a Folder</Text>
+{/* Modal for saving to a folder   */}
+<Modal visible={folderModalVisible} transparent animationType="fade">
+  <View style={styles.modalOverlay}>
+    <View style={styles.cleanModalView}>
+      <Text style={styles.modalTitle}>Select a Folder</Text>
 
-                            <ScrollView style={{ maxHeight: 250, width: '100%' }}>
-                                {Array.isArray(folders) && folders.length > 0 ? (
-                                folders.map((folder, index) => (
-                                    <TouchableOpacity
-                                    key={folder.id || index}
-                                    style={[styles.button, { backgroundColor: '#eee' }]}
-                                    onPress={() => {
-                                        console.log("Selected folder:", folder.name); // logic to be handled by teammate
-                                        setFolderModalVisible(false);
-                                    }}
-                                    >
-                                    <Text>{folder.name}</Text>
-                                    </TouchableOpacity>
-                                ))
-                                ) : (
-                                <Text style={{ textAlign: 'center', padding: 10 }}>No folders found.</Text>
-                                )}
-                            </ScrollView>
+      <ScrollView style={styles.folderList}>
+        {Array.isArray(folders) && folders.length > 0 ? (
+          folders.map((folder, index) => (
+            <TouchableOpacity
+              key={folder.id || index}
+              style={styles.folderItem}
+              onPress={() => {
+                console.log("Selected folder:", folder.name);
+                saveImage(folder.name);
+                setFolderModalVisible(false);
+              }}
+            >
+              <Text style={styles.folderText}>{folder.name}</Text>
+            </TouchableOpacity>
+          ))
+        ) : (
+          <Text style={styles.noFoldersText}>No folders found.</Text>
+        )}
+      </ScrollView>
 
-                            <TouchableOpacity
-                                style={[styles.button, { marginTop: 10 }]}
-                                onPress={() => setFolderModalVisible(false)}
-                            >
-                                <Text>Cancel</Text>
-                            </TouchableOpacity>
-                        </View>
-                    </View>
-                </Modal>
+      <TouchableOpacity style={styles.cancelButton} onPress={() => setFolderModalVisible(false)}>
+        <Text style={styles.cancelText}>Cancel</Text>
+      </TouchableOpacity>
+    </View>
+  </View>
+</Modal>
 
-                {/* Modal for saving to a folder*/}  
 
             </View>
         </ScrollView>
@@ -407,6 +458,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
+        marginTop:20,
     },
     colorLoadingText: {
         position: 'absolute',
@@ -445,15 +497,6 @@ const styles = StyleSheet.create({
         fontSize: 16,
         color: '#333',
     },
-    SaveButton: {
-        width: '30%',
-        height: 50,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#000',
-        borderRadius: 5,
-        marginHorizontal:140,
-    },
     ExColorName: {
         height: 50,
         width: '50%', 
@@ -476,10 +519,20 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10, 
         fontSize: 16,
         color: '#000',
-        marginBottom: 20,
+        marginBottom: 200,
         marginHorizontal:20,
         fontWeight: 'bold',
         },
+    
+    SaveButton: {
+        width: '30%',
+        height: 50,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#000',
+        borderRadius: 5,
+        marginHorizontal:140,
+    },
     SaveButtonText: {
         color: '#fff',
         fontSize: 26,
@@ -505,27 +558,73 @@ const styles = StyleSheet.create({
         width: '100%',
         alignItems: 'center',
     },
-    modalText : {
-        alignItems: 'center',
-    },
     modalOverlay: {
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: 'rgba(0,0,0,0.3)',
+        backgroundColor: 'rgba(0,0,0,0.5)',
       },
-      modalView: {
-        width: '80%',
+      scrollContent: {
+        flexGrow: 1,
+        justifyContent: 'space-between',
+        paddingBottom: 5,
         backgroundColor: 'white',
-        borderRadius: 15,
-        paddingVertical: 20,
-        paddingHorizontal: 30,
+      },
+      cleanModalView: {
+        width: '85%',
+        backgroundColor: '#fff',
+        borderRadius: 20,
+        padding: 20,
         alignItems: 'center',
         shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
+        shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.25,
-        shadowRadius: 4,
-        elevation: 5,
+        shadowRadius: 6,
+        elevation: 10,
       },
+      modalTitle: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        marginBottom: 15,
+        textAlign: 'center',
+      },
+      folderList: {
+        maxHeight: 250,
+        width: '70%',
+      },
+      
+      folderItem: {
+        padding: 12,
+        marginVertical: 6,
+        backgroundColor: '#000',
+        borderRadius: 10,
+        alignItems: 'center',
+      },
+      
+      folderText: {
+        fontSize: 16,
+        color: '#fff',
+        fontWeight: 'bold',
+      },
+      
+      noFoldersText: {
+        textAlign: 'center',
+        padding: 10,
+        color: '#888',
+      },
+      
+      cancelButton: {
+        marginTop: 15,
+        paddingVertical: 1,
+        width: '100%',
+        alignItems: 'center',
+      },
+      
+      cancelText: {
+        fontSize: 16,
+        color: '#000',
+        fontWeight:'bold',
+      }
+      
       
 });

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, FlatList, Image, ActivityIndicator, StyleSheet } from "react-native";
-import folderIcon from '../assets/foldericon.png'; // Path to folder icon
+import Wardrobe from '../assets/Wardrobe.png'; // Path to folder icon
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
 
 const FolderContentsScreen = ({ route }) => {
@@ -114,7 +114,7 @@ const FolderContentsScreen = ({ route }) => {
 
   return (
     <View style={styles.container}>
-     <Text style={styles.title}><Image source={folderIcon} style={styles.folderIcon} /> {folderName}</Text>
+     <Text style={styles.title}><Image source={Wardrobe} style={styles.Wardrobe} /> {folderName}</Text>
 
         {loading ? (
           <ActivityIndicator size="large" color="#0000ff" />
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
     color: "red",
     fontSize: 16,
   },
-  folderIcon: {
+  Wardrobe: {
     width: 20,
     height: 20,
     marginRight:225,
