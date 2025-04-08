@@ -22,8 +22,8 @@ function DrawerNavigator() {
       drawerContent={(props) => <DrawerContent {...props} />} // Custom drawer content
     >
       <Drawer.Screen name="Home" component={HomePageScreen} />
-      <Drawer.Screen name="Folder" component={FolderScreen} />
-      <Drawer.Screen name="Compare" component={CompareScreen} />
+      <Drawer.Screen name="Wardrobe" component={FolderScreen} />
+      <Drawer.Screen name="Build Outfit" component={CompareScreen} />
       <Drawer.Screen name="Color Detection" component={ColorDetectionScreen} />
     </Drawer.Navigator>
   );

@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, FlatList, Image, ActivityIndicator, StyleSheet } from "react-native";
-import folderIcon from '../assets/foldericon.png'; // Path to folder icon
+import Wardrobe from '../assets/Wardrobe.png'; // Path to folder icon
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
+import FastImage from 'react-native-fast-image';
 
 const FolderContentsScreen = ({ route }) => {
   const { folderName } = route.params;
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  // const [imageData, setImageData] = useState(null);
-  const [imageDataList, setIamgeDataList] = useState([]);
+  // const [imageDataList, setIamgeDataList] = useState([]);
 
   const Get_One_image_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-image"
   const Get_All_images_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-all-images"
@@ -88,6 +88,7 @@ const FolderContentsScreen = ({ route }) => {
       });
       console.log("Response:", response);
       const data = await response.json();
+      console.log("images:", data.images);
       setImages(data.images);
       console.log("images:", images);
       // console.log("API Response:", filename, ":", da);
@@ -107,14 +108,15 @@ const FolderContentsScreen = ({ route }) => {
     }
 };
 
+  
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>
-        <Image source={folderIcon} style={styles.folderIcon} />
-        {folderName}
-      </Text>
+     <Text style={styles.title}>
+
+      <Image source={Wardrobe} style={styles.Wardrobe} />{folderName}</Text>
+
       {loading ? (
-        <ActivityIndicator size="large" color="#0000FF" />
+        <ActivityIndicator size="large" color="#0000ff" />
       ) : error ? (
         <Text style={styles.errorText}>{error}</Text>
       ) : (
@@ -137,7 +139,7 @@ const FolderContentsScreen = ({ route }) => {
           )}
           // Add some styling props for better display
           numColumns={2}
-          contentContainerStyle={images.length === 0 ? styles.emptyList : null}
+          // contentContainerStyle={images.length === 0 ? styles.emptyList : null}
           ListEmptyComponent={<Text style={styles.emptyText}>No images in this folder</Text>}
         />
       )}
@@ -166,7 +168,7 @@ const styles = StyleSheet.create({
     color: "red",
     fontSize: 16,
   },
-  folderIcon: {
+  Wardrobe: {
     width: 20,
     height: 20,
     marginRight:225,

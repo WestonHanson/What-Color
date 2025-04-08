@@ -14,7 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
 import logo from "../assets/wclogo.png";
-import folderIcon from "../assets/foldericon.png"; 
+import Wardrobe from '../assets/Wardrobe.png';
 
 const FolderScreen = () => {
     const navigation = useNavigation();
@@ -214,7 +214,7 @@ const FolderScreen = () => {
                         style={styles.folderItem} 
                         onPress={() => navigation.navigate("FolderContents", { folderName: item.name })}
                     >
-                        <Image source={folderIcon} style={styles.folderIcon} />
+                        <Image source={Wardrobe} style={styles.Wardrobe} />
                         <Text style={styles.folderText}>{item.name}</Text>
                         <TouchableOpacity onPress={() => confirmDeleteFolder(item.name)}>
                             <Text style={styles.deleteText}>-</Text>
@@ -225,7 +225,7 @@ const FolderScreen = () => {
 
             {/* Add New Folder Button */}
             <TouchableOpacity style={styles.addButton} onPress={() => setModalVisible(true)}>
-                <Text style={styles.addText}>+ Add New Folder</Text>
+                <Text style={styles.addText}>+ Add To Wardrobe</Text>
             </TouchableOpacity>
 
             {/* Modal for Adding Folder */}
@@ -237,10 +237,10 @@ const FolderScreen = () => {
             >
                 <View style={styles.modalContainer}>
                     <View style={styles.modalContent}>
-                        <Text style={styles.modalTitle}>Enter Folder Name</Text>
+                        <Text style={styles.modalTitle}>Add Item</Text>
                         <TextInput
                             style={styles.input}
-                            placeholder="Folder Name"
+                            placeholder="Item Name"
                             value={newFolderName}
                             onChangeText={setNewFolderName}
                         />
@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
         borderBottomColor: "#ccc",
         justifyContent: "space-between",
     },
-    folderIcon: {
+    Wardrobe: {
         width: 24,
         height: 24,
         marginRight: 15,
@@ -380,6 +380,7 @@ const styles = StyleSheet.create({
     cancelButton: {
         backgroundColor: "#777",
     },
+    
 });
 
 export default FolderScreen;

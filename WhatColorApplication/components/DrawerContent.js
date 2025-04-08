@@ -67,16 +67,16 @@ export default function DrawerContent({ navigation }) {
 
       <TouchableOpacity
         style={styles.menuItem}
-        onPress={() => navigation.navigate('Compare')} // Navigate to Compare
+        onPress={() => navigation.navigate('Build Outfit')} // Navigate to Compare
       >
-        <Text style={styles.menuText}>Compare</Text>
+        <Text style={styles.menuText}>Build Outfit</Text>
       </TouchableOpacity>
 
       <TouchableOpacity
         style={styles.menuItem}
-        onPress={() => navigation.navigate('Folder')} // Navigate to Folder
+        onPress={() => navigation.navigate('Wardrobe')} // Navigate to Folder
       >
-        <Text style={styles.menuText}>Folder</Text>
+        <Text style={styles.menuText}>Wardrobe</Text>
       </TouchableOpacity>
 
 

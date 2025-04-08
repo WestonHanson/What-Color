@@ -26,7 +26,7 @@ export default function ColorDetectionPage() {
     const [folderModalVisible, setFolderModalVisible] = useState(false);
     const [folders, setFolders] = useState([]);
 
-    const Detect_color_API = 'https://s7165uehng.execute-api.us-east-1.amazonaws.com/prod/detect'; //AWS API URL for detecting colors
+    const Detect_color_API = 'https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/detect'; //AWS API URL for detecting colors
 
     const Save_image_API= "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload"; //AWS API URL for saving an image
 
@@ -113,7 +113,19 @@ export default function ColorDetectionPage() {
 
             const data = await response.json();
             console.log('Data: ', data);
-            setColorData(data[0]);
+            const imageResults = data.results.images[0].detections[0];
+            console.log('Image results:', imageResults);
+            const colorName = imageResults.color_name;
+            console.log('color_name:', colorName);
+            const colorFamily = imageResults.roygbiv;
+            console.log('Color family:', colorFamily);
+            const retrievedColor = [
+                {
+                    color_name: colorName,
+                    color_family: colorFamily,
+                }
+            ];
+            setColorData(retrievedColor[0]);
             console.log('ColorData:', colorData);
             setIsColorSelected(false);
         } catch (error) {
@@ -161,7 +173,7 @@ export default function ColorDetectionPage() {
               filename: filename,
               body: base64Data,
               folder: folderSelected,
-              isBase64Encoded: false
+              isBase64Encoded: true
             };
             // Make the API request
             const response = await fetch(Save_image_API, {
@@ -264,7 +276,8 @@ export default function ColorDetectionPage() {
     }, [imageURI]); // Dependency array ensures it updates if the URI changes
 
     return (
-        <ScrollView contentContainerStyle={styles.scrollContent}>
+        <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
+
             <View style={styles.container}>
         
                 {/* Header */}
@@ -351,7 +364,7 @@ export default function ColorDetectionPage() {
                     style={styles.ExColorHex}
                     placeholder="Hex: #1DDEFF"
                     placeholderTextColor="#000"
-                    value={colorData ? `Hex: ${colorData.hex}` : 'Hex: click above'}
+                    value={colorData ? `Hex: ${colorData.color_family}` : 'Color Family: click above'}
                 />
 
                 <TouchableOpacity
@@ -386,41 +399,39 @@ export default function ColorDetectionPage() {
                     </View>
                 </Modal>
 
-                {/* Modal for saving to a folder   */}
-                <Modal visible={folderModalVisible} transparent animationType="slide">
-                    <View style={styles.modalOverlay}>
-                        <View style={styles.modalView}>
-                            <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Select a Folder</Text>
+                        {/* Modal for saving to a folder   */}
+                        <Modal visible={folderModalVisible} transparent animationType="fade">
+                        <View style={styles.modalOverlay}>
+                            <View style={styles.cleanModalView}>
+                            <Text style={styles.modalTitle}>Select a Folder</Text>
 
-                            <ScrollView style={{ maxHeight: 250, width: '100%' }}>
+                            <ScrollView style={styles.folderList}>
                                 {Array.isArray(folders) && folders.length > 0 ? (
                                 folders.map((folder, index) => (
                                     <TouchableOpacity
                                     key={folder.id || index}
-                                    style={[styles.button, { backgroundColor: '#eee' }]}
+                                    style={styles.folderItem}
                                     onPress={() => {
-                                        console.log("Selected folder:", folder.name); // logic to be handled by teammate
+                                        console.log("Selected folder:", folder.name);
                                         saveImage(folder.name);
                                         setFolderModalVisible(false);
                                     }}
                                     >
-                                    <Text>{folder.name}</Text>
+                                    <Text style={styles.folderText}>{folder.name}</Text>
                                     </TouchableOpacity>
                                 ))
                                 ) : (
-                                <Text style={{ textAlign: 'center', padding: 10 }}>No folders found.</Text>
+                                <Text style={styles.noFoldersText}>No folders found.</Text>
                                 )}
                             </ScrollView>
 
-                            <TouchableOpacity
-                                style={[styles.button, { marginTop: 10 }]}
-                                onPress={() => setFolderModalVisible(false)}
-                            >
-                                <Text>Cancel</Text>
-                            </TouchableOpacity>
-                        </View>
-                    </View>
-                </Modal>
+      <TouchableOpacity style={styles.cancelButton} onPress={() => setFolderModalVisible(false)}>
+        <Text style={styles.cancelText}>Cancel</Text>
+      </TouchableOpacity>
+    </View>
+  </View>
+</Modal>
+
 
             </View>
         </ScrollView>
@@ -464,6 +475,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
+        marginTop:20,
     },
     colorLoadingText: {
         position: 'absolute',
@@ -502,15 +514,6 @@ const styles = StyleSheet.create({
         fontSize: 16,
         color: '#333',
     },
-    SaveButton: {
-        width: '30%',
-        height: 50,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#000',
-        borderRadius: 5,
-        marginHorizontal:140,
-    },
     ExColorName: {
         height: 50,
         width: '50%', 
@@ -533,10 +536,20 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10, 
         fontSize: 16,
         color: '#000',
-        marginBottom: 210,
+        marginBottom: 200,
         marginHorizontal:20,
         fontWeight: 'bold',
         },
+    
+    SaveButton: {
+        width: '30%',
+        height: 50,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#000',
+        borderRadius: 5,
+        marginHorizontal:140,
+    },
     SaveButtonText: {
         color: '#fff',
         fontSize: 26,
@@ -562,27 +575,73 @@ const styles = StyleSheet.create({
         width: '100%',
         alignItems: 'center',
     },
-    modalText : {
-        alignItems: 'center',
-    },
     modalOverlay: {
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: 'rgba(0,0,0,0.3)',
+        backgroundColor: 'rgba(0,0,0,0.5)',
       },
-      modalView: {
-        width: '80%',
+      scrollContent: {
+        flexGrow: 1,
+        justifyContent: 'space-between',
+        paddingBottom: 5,
         backgroundColor: 'white',
-        borderRadius: 15,
-        paddingVertical: 20,
-        paddingHorizontal: 30,
+      },
+      cleanModalView: {
+        width: '85%',
+        backgroundColor: '#fff',
+        borderRadius: 20,
+        padding: 20,
         alignItems: 'center',
         shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
+        shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.25,
-        shadowRadius: 4,
-        elevation: 5,
+        shadowRadius: 6,
+        elevation: 10,
       },
+      modalTitle: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        marginBottom: 15,
+        textAlign: 'center',
+      },
+      folderList: {
+        maxHeight: 250,
+        width: '70%',
+      },
+      
+      folderItem: {
+        padding: 12,
+        marginVertical: 6,
+        backgroundColor: '#000',
+        borderRadius: 10,
+        alignItems: 'center',
+      },
+      
+      folderText: {
+        fontSize: 16,
+        color: '#fff',
+        fontWeight: 'bold',
+      },
+      
+      noFoldersText: {
+        textAlign: 'center',
+        padding: 10,
+        color: '#888',
+      },
+      
+      cancelButton: {
+        marginTop: 15,
+        paddingVertical: 1,
+        width: '100%',
+        alignItems: 'center',
+      },
+      
+      cancelText: {
+        fontSize: 16,
+        color: '#000',
+        fontWeight:'bold',
+      }
+      
       
 });
