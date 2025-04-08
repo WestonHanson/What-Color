@@ -43,12 +43,12 @@ export default function ColorDetectionPage() {
     const [folderModalVisible, setFolderModalVisible] = useState(false);
     const [folders, setFolders] = useState([]);
 
-    const API_URL = "https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/compare-colors";
+    const API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/compare";
 
     useEffect(() => {
         setCoordinates([]);
         setImageUriFirst(null);
-        setImageUriFirst(null);
+        setImageUriSecond(null);
         setImageUriThird(null);
         setImageES6Map(new Map());
         setComparisonData('');
