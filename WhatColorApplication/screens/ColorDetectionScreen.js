@@ -26,7 +26,7 @@ export default function ColorDetectionPage() {
     const [folderModalVisible, setFolderModalVisible] = useState(false);
     const [folders, setFolders] = useState([]);
 
-    const Detect_color_API = 'https://s7165uehng.execute-api.us-east-1.amazonaws.com/prod/detect-colors'; //AWS API URL for detecting colors
+    const Detect_color_API = 'https://s7165uehng.execute-api.us-east-1.amazonaws.com/prod/detect'; //AWS API URL for detecting colors
 
     const Save_image_API= "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload"; //AWS API URL for saving an image
 
@@ -93,11 +93,13 @@ export default function ColorDetectionPage() {
             type: 'image/jpeg',
         };
 
-        formData.append('image', file);
+        formData.append('image-1', file);
         formData.append('user_email', userEmail);
-        formData.append('coordinates', JSON.stringify([
-            { x: paramCoordinates.x, y: paramCoordinates.y },
-        ])); // Coordinates
+        formData.append('coordinates', JSON.stringify({
+            "image-1": [
+                { x: paramCoordinates.x, y: paramCoordinates.y },  // You can add more coordinates if needed
+            ],
+        }));
 
         try {
             console.log('body: ', formData);
@@ -153,12 +155,13 @@ export default function ColorDetectionPage() {
             // User email (you might want to get this from your auth system)
             const userEmail = await SecureStore.getItemAsync('mySecretKey1');
             // Prepare the payload
+            console.log("Folder:", folderSelected);
             const payload = {
               email: userEmail,
               filename: filename,
               body: base64Data,
               folder: folderSelected,
-              isBase64Encoded: true
+              isBase64Encoded: false
             };
             // Make the API request
             const response = await fetch(Save_image_API, {
@@ -221,10 +224,12 @@ export default function ColorDetectionPage() {
             
             if (folders) {
                 // setFolders(JSON.parse(storedFolders));
-                const formattedFolders = folders.map(folder => ({ name: folder }));
-                setFolders(formattedFolders);
+                const formattedFolders = folders
+                    // .filter(folder => folder !== "Outfits") // Remove "Outfits"
+                    .map(folder => ({ name: folder }));
 
-                console.log("Folders: ", formattedFolders);
+                console.log("Folders formatted: ", formattedFolders);
+                setFolders(formattedFolders);
             } else {
                 setFolders([{ name: "Pictures" }, { name: "Favorites" }]);
             }
@@ -528,7 +533,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10, 
         fontSize: 16,
         color: '#000',
-        marginBottom: 20,
+        marginBottom: 210,
         marginHorizontal:20,
         fontWeight: 'bold',
         },

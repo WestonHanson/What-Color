@@ -7,6 +7,7 @@ import axios from 'axios';
 import ImageButton from '../image-upload-button';
 import logo from '../assets/wclogo.png'; 
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
+import * as FileSystem from 'expo-file-system';
 
 import match from '../assets/match.jpg'; // Path to match icon
 import addimage from '../assets/addimage.png';
@@ -27,10 +28,10 @@ export default function ColorDetectionPage() {
     const [mapContainsImage, setMapContainsImage] = useState(false);
 
     const route = useRoute(); // Uses route to get the URI sent in the parameter
-    const { imageURI } = route.params || {}; // Sets image URI from parameters
+    const { imageURI } = route.params || {}; // Sets image URI from parameters - MIGHT NOT NEED
     const [message, setMessage] = useState(''); // Error or success message from API
-    // const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }) // Coordinate variable that will be sent to API
     const [coordinates, setCoordinates] = useState([]);
+    const [imageLables, setImageLables] = useState([]); // Variable to set all the lables for each compared image
     const [comparisonData, setComparisonData] = useState('');
 
     const [labelModalVisible, setLabelModalVisible] = useState(false);
@@ -41,16 +42,12 @@ export default function ColorDetectionPage() {
     const [folderModalVisible, setFolderModalVisible] = useState(false);
     const [folders, setFolders] = useState([]);
 
-
-    
-
-
     const API_URL = "https://cfcv6o2sjl.execute-api.us-east-1.amazonaws.com/prod/compare-colors";
 
     useEffect(() => {
         setCoordinates([]);
         setImageUriTop(null);
-        setImageUriTop(null);
+        setImageUriMiddle(null);
         setImageUriBottom(null);
         setImageES6Map(new Map());
         setComparisonData('');
@@ -198,8 +195,85 @@ export default function ColorDetectionPage() {
         });
     };
 
-    const getAll = () => {
+    // Function to save all compared images to the backend
+    const saveComparedImages = async () => {
+      console.log("Save compared images is not complete");
+      const imageList = getAllImages();
+      console.log(imageList);
+
+      // Function to generate a map of key value pairs (image number and url converted to base64)
+      const generateImageList = async (imageES6Map) => {
+        const imageEntries = Array.from(imageES6Map.keys());
+    
+        const base64Images = await Promise.all(
+            imageEntries.map(async (imageURL, index) => {
+                const base64 = await convertImageToBase64(imageURL);
+                const label = imageLabelMap.get(imageURL);
+                return { [label]: base64 };
+            })
+        );
+    
+        return base64Images.reduce((acc, obj) => Object.assign(acc, obj), {});
+      };
+      
+      const generatedList = await generateImageList(imageES6Map);
+      console.log("Image list:", generatedList);
+
+      try {
+        // Generate a unique filename
+        const timestamp = new Date().getTime();
+        const filename = `photo_${timestamp}.jpg`;
+        // User email (you might want to get this from your auth system)
+        const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+        // Prepare the payload
+        const payload = {
+          email: userEmail,
+          filename: filename,
+          body: generatedList,
+          folder: "Outfits",
+          isBase64Encoded: true
+        };
+        // Make the API request
+        const response = await fetch(Save_image_API, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload)
+        });
+        const responseData = await response.json();
+        if (response.ok) {
+          console.log(`Upload successful! File saved as ${responseData.filename}`);
+          setImageSavedMessage('Image saved correctly!');
+          setSaveImageModal(true);
+          setIsButtonDisabled(false);
+        } else {
+            console.log(`Upload failed: ${responseData.message || responseData.error}`);
+            setImageSavedMessage('Image did not save. Please try again or use a differnt image!');
+            setIsButtonDisabled(false);
+        }
+      } catch (error) {
+        setImageSavedMessage('Image did not save. Did you click on the image?');
+        setIsButtonDisabled(false);
+        console.error('Upload error:', error);
+        console.log(`Error: ${error.message}`);
+      }
+    };
+
+    const convertImageToBase64 = async (uri) => {
+            try {
+                const base64Data = await FileSystem.readAsStringAsync(uri, {
+                encoding: FileSystem.EncodingType.Base64,
+                });
+                return base64Data;
+            } catch (error) {
+                console.error('Error converting image to base64:', error);
+            }
+        };
+
+    const getAllImages = () => {
         console.log('Map: ', Array.from(imageES6Map.entries()));
+        return(Array.from(imageES6Map.entries()));
     };
 
     useEffect(() => {
@@ -221,237 +295,232 @@ export default function ColorDetectionPage() {
     }, [imageES6Map]);
 
     return (
-        
-        <ScrollView style={styles.scrollContainer}>
+      <ScrollView style={styles.scrollContainer}>
 
-<Modal visible={labelModalVisible} transparent animationType="fade">
-  <View style={styles.modalOverlay}>
-    <View style={styles.modalView}>
-      <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Enter a Label</Text>
-      <TextInput
-  placeholder="Type label (e.g., Pants, Shirt)"
-  value={typedLabel}
-  onChangeText={setTypedLabel}
-  autoFocus={true} // forces keyboard focus (I added this becasue my keyboard wasn't working if it works on your guys laptop without this then we can take it out.)
-  style={{
-    borderWidth: 1,
-    borderColor: '#ccc',
-    width: '100%',
-    padding: 10,
-    borderRadius: 5,
-    marginBottom: 10
-  }}
-/>
-      <TouchableOpacity
-        style={[styles.button, { backgroundColor: '#000' }]}
-        onPress={() => {
-          if (pendingImageUri && typedLabel.trim() !== '') {
-            setImageLabelMap(prev => new Map(prev).set(pendingImageUri, typedLabel.trim()));
-            setLabelModalVisible(false);
-            setTypedLabel('');
-          }
-        }}
-      >
-        <Text style={{ color: 'white' }}>Confirm</Text>
-      </TouchableOpacity>
-      <TouchableOpacity
-        style={[styles.button, { marginTop: 5 }]}
-        onPress={() => {
-          setLabelModalVisible(false);
-          setTypedLabel('');
-        }}
-      >
-        <Text>Cancel</Text>
-      </TouchableOpacity>
-    </View>
-  </View>
-</Modal>
+        <Modal visible={labelModalVisible} transparent animationType="fade">
+          <View style={styles.modalOverlay}>
+            <View style={styles.modalView}>
+              <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Enter a Label</Text>
+              <TextInput
+                placeholder="Type label (e.g., Pants, Shirt)"
+                value={typedLabel}
+                onChangeText={setTypedLabel}
+                autoFocus={true} // forces keyboard focus (I added this becasue my keyboard wasn't working if it works on your guys laptop without this then we can take it out.)
+                style={{
+                  borderWidth: 1,
+                  borderColor: '#ccc',
+                  width: '100%',
+                  padding: 10,
+                  borderRadius: 5,
+                  marginBottom: 10
+                }}
+              />
+              <TouchableOpacity
+                style={[styles.button, { backgroundColor: '#000' }]}
+                onPress={() => {
+                  if (pendingImageUri && typedLabel.trim() !== '') {
+                    setImageLabelMap(prev => new Map(prev).set(pendingImageUri, typedLabel.trim()));
+                    setLabelModalVisible(false);
+                    setTypedLabel('');
+                  }
+                }}
+              >
+                <Text style={{ color: 'white' }}>Confirm</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.button, { marginTop: 5 }]}
+                onPress={() => {
+                  setLabelModalVisible(false);
+                  setTypedLabel('');
+                }}
+              >
+                <Text>Cancel</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
 
 
         <View style={styles.container}>
-            {/* Header */}
-            <View style={styles.header}>
-                <View style={styles.logoContainer}>
-                    <TouchableOpacity onPress={() => navigation.navigate('Home')}>
-                    <Image source={logo} style={styles.logo} />
-                    </TouchableOpacity>
-                    <View style={styles.logoLine}></View>
-                </View>
+          {/* Header */}
+          <View style={styles.header}>
+            <View style={styles.logoContainer}>
+                <TouchableOpacity onPress={() => navigation.navigate('Home')}>
+                <Image source={logo} style={styles.logo} />
+                </TouchableOpacity>
+                <View style={styles.logoLine}></View>
             </View>
-                    
-            
-            
+          </View>
+                  
+          
+          
 
-            {/* Main Content */}
-            <View>
+          {/* Main Content */}
+          <View>
 
-                {/* Buttons Row */}
+              {/* Buttons Row */}
+              <View style={styles.uploadContainer}>
+                <View style={styles.imageOneContainer}>
+                  {imageUriTop ? (
+                      <>
+                        <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriTop)}>
+                          <Image
+                            source={{ uri: imageUriTop }}
+                            style={styles.imageOne}
+                            onLoad={() => handleAddImage(imageUriTop)}
+                          />
+                        </TouchableOpacity>
 
-                <View style={styles.uploadContainer}>
-                    <View style={styles.imageOneContainer}>
-                    {imageUriTop ? (
-  <>
-    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriTop)}>
-      <Image
-        source={{ uri: imageUriTop }}
-        style={styles.imageOne}
-        onLoad={() => handleAddImage(imageUriTop)}
-      />
-    </TouchableOpacity>
+                        {/*  Display the label below the first/top image */}
+                        {imageLabelMap.has(imageUriTop) && (
+                          <Text style={styles.labelText}>{imageLabelMap.get(imageUriTop)}</Text>
+                        )}
 
-    {/*  Display the label below the first/top image */}
-    {imageLabelMap.has(imageUriTop) && (
-      <Text style={styles.labelText}>{imageLabelMap.get(imageUriTop)}</Text>
-    )}
-
-    <TouchableOpacity
-      style={styles.resetButtonContainer}
-      onPress={() => {
-        setImageUriTop(null);
-        setImageLabelMap(prev => {
-          const newMap = new Map(prev);
-          newMap.delete(imageUriTop); // This removes the label with the pic.
-          return newMap;
-        });
-      }}
-    >
-      <Text style={styles.resetText}>Reset Image</Text>
-    </TouchableOpacity>
-  </>
-) : (
-  <>
-    <ImageButton
-      detectColors={false}
-      setImageUri={(uri) => {
-        setPendingImageUri(uri);
-        setImageUriTop(uri);
-        setLabelModalVisible(true);
-      }}
-    />
-    <Text style={styles.uploadText}>Upload Image</Text>
-  </>
-)}
-
-
-            
-
-                    </View>
-
-
-                    <View style={styles.imageTwoContainer}>
-                        <View>
-                        {imageUriMiddle ? (
-  <>
-    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriMiddle)}>
-      <Image
-        source={{ uri: imageUriMiddle }}
-        style={styles.imageOne}
-        onLoad={() => handleAddImage(imageUriMiddle)}
-      />
-    </TouchableOpacity>
-
-    {/* Display label below the middle image */}
-    {imageLabelMap.has(imageUriMiddle) && (
-      <Text style={styles.labelText}>{imageLabelMap.get(imageUriMiddle)}</Text>
-    )}
-
-    <TouchableOpacity
-      style={styles.resetButtonContainer}
-      onPress={() => {
-        setImageUriMiddle(null);
-        setImageLabelMap(prev => {
-          const newMap = new Map(prev);
-          newMap.delete(imageUriMiddle); // This removes the label with the pic.
-          return newMap;
-        });
-      }}
-    >
-      <Text style={styles.resetText}>Reset Image</Text>
-    </TouchableOpacity>
-  </>
-) : (
-  <>
-<ImageButton
-  detectColors={false}
-  setImageUri={(uri) => {
-    setPendingImageUri(uri);
-    setImageUriMiddle(uri); 
-    setLabelModalVisible(true);
-  }}
-/>
-    <Text style={styles.uploadText}>Upload Image</Text>
-  </>
-)}
-                 </View>
-                    </View>
-
-                    <View style={styles.imageThreeContainer}>
-                        <View>
-                            {imageUriBottom ? (
-                                <>
-    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriBottom)}>
-      <Image
-        source={{ uri: imageUriBottom }}
-        style={styles.imageOne}
-        onLoad={() => handleAddImage(imageUriBottom)}
-      />
-    </TouchableOpacity>
-
-    {/*  Displays the label under the last image */}
-    {imageLabelMap.has(imageUriBottom) && (
-      <Text style={styles.labelText}>{imageLabelMap.get(imageUriBottom)}</Text>
-    )}
-
-    <TouchableOpacity
-      style={styles.resetButtonContainer}
-      onPress={() => {
-        setImageUriBottom(null);
-        setImageLabelMap(prev => {
-          const newMap = new Map(prev);
-          newMap.delete(imageUriBottom); // This removes the label with the pic. 
-          return newMap;
-        });
-      }}
-    >
-      <Text style={styles.resetText}>Reset Image</Text>
-    </TouchableOpacity>
-  </>
-) : (
-  <>
-<ImageButton
-  detectColors={false}
-  setImageUri={(uri) => {
-    setPendingImageUri(uri);
-    setImageUriBottom(uri); 
-    setLabelModalVisible(true);
-  }}
-/>
-    <Text style={styles.uploadText}>Upload Image</Text>
-  </>
-)}
-                        </View>
-                    </View>
-
+                        <TouchableOpacity
+                          style={styles.resetButtonContainer}
+                          onPress={() => {
+                            setImageUriTop(null);
+                            setImageLabelMap(prev => {
+                              const newMap = new Map(prev);
+                              newMap.delete(imageUriTop); // This removes the label with the pic.
+                              return newMap;
+                            });
+                          }}
+                        >
+                          <Text style={styles.resetText}>Reset Image</Text>
+                        </TouchableOpacity>
+                      </>
+                    ) : (
+                      <>
+                        <ImageButton
+                          detectColors={false}
+                          setImageUri={(uri) => {
+                            setPendingImageUri(uri);
+                            setImageUriTop(uri);
+                            setLabelModalVisible(true);
+                          }}
+                        />
+                        <Text style={styles.uploadText}>Upload Image</Text>
+                      </>
+                    )
+                  }
                 </View>
 
-                {/* Modal for Error Message */}
-                <Modal
-                    animationType="fade"
-                    transparent={true}
-                    visible={!!message}
-                    onRequestClose={() => setMessage('')}
-                >
-                    <View style={styles.modalOverlay}>
-                        <View style={styles.modalView}>
-                            <TouchableOpacity style={styles.button} onPress={() => setMessage('')}>
-                                <Text>{message}</Text>
-                            </TouchableOpacity>
-                        </View>
-                    </View>
-                </Modal>
 
-                {/* Compare Button */}
-                <View style={styles.footer}>
+                <View style={styles.imageTwoContainer}>
+                  <View>
+                    {imageUriMiddle ? (
+                      <>
+                        <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriMiddle)}>
+                          <Image
+                            source={{ uri: imageUriMiddle }}
+                            style={styles.imageOne}
+                            onLoad={() => handleAddImage(imageUriMiddle)}
+                          />
+                        </TouchableOpacity>
+
+                        {/* Display label below the middle image */}
+                        {imageLabelMap.has(imageUriMiddle) && (
+                          <Text style={styles.labelText}>{imageLabelMap.get(imageUriMiddle)}</Text>
+                        )}
+
+                        <TouchableOpacity
+                          style={styles.resetButtonContainer}
+                          onPress={() => {
+                            setImageUriMiddle(null);
+                            setImageLabelMap(prev => {
+                              const newMap = new Map(prev);
+                              newMap.delete(imageUriMiddle); // This removes the label with the pic.
+                              return newMap;
+                            });
+                          }}
+                        >
+                          <Text style={styles.resetText}>Reset Image</Text>
+                        </TouchableOpacity>
+                      </>
+                    ) : (
+                      <>
+                        <ImageButton
+                          detectColors={false}
+                          setImageUri={(uri) => {
+                            setPendingImageUri(uri);
+                            setImageUriMiddle(uri); 
+                            setLabelModalVisible(true);
+                          }}
+                        />
+                        <Text style={styles.uploadText}>Upload Image</Text>
+                      </>
+                    )}
+                  </View>
+                </View>
+
+                <View style={styles.imageThreeContainer}>
+                  <View>
+                    {imageUriBottom ? (
+                        <>
+                          <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriBottom)}>
+                            <Image
+                              source={{ uri: imageUriBottom }}
+                              style={styles.imageOne}
+                              onLoad={() => handleAddImage(imageUriBottom)}
+                            />
+                          </TouchableOpacity>
+
+                          {/*  Displays the label under the last image */}
+                          {imageLabelMap.has(imageUriBottom) && (
+                            <Text style={styles.labelText}>{imageLabelMap.get(imageUriBottom)}</Text>
+                          )}
+
+                          <TouchableOpacity
+                            style={styles.resetButtonContainer}
+                            onPress={() => {
+                              setImageUriBottom(null);
+                              setImageLabelMap(prev => {
+                                const newMap = new Map(prev);
+                                newMap.delete(imageUriBottom); // This removes the label with the pic. 
+                                return newMap;
+                              });
+                            }}
+                          >
+                            <Text style={styles.resetText}>Reset Image</Text>
+                          </TouchableOpacity>
+                        </>
+                      ) : (
+                        <>
+                      <ImageButton
+                        detectColors={false}
+                        setImageUri={(uri) => {
+                          setPendingImageUri(uri);
+                          setImageUriBottom(uri); 
+                          setLabelModalVisible(true);
+                        }}
+                      />
+                          <Text style={styles.uploadText}>Upload Image</Text>
+                        </>
+                      )
+                    }
+                  </View>
+                </View>
+              </View>
+
+              {/* Modal for Error Message */}
+              <Modal
+                  animationType="fade"
+                  transparent={true}
+                  visible={!!message}
+                  onRequestClose={() => setMessage('')}
+                >
+                  <View style={styles.modalOverlay}>
+                      <View style={styles.modalView}>
+                          <TouchableOpacity style={styles.button} onPress={() => setMessage('')}>
+                              <Text>{message}</Text>
+                          </TouchableOpacity>
+                      </View>
+                  </View>
+              </Modal>
+
+              {/* Compare Button */}
+              <View style={styles.footer}>
                 <TouchableOpacity style={styles.matchIcon} onPress={() => processImageColors()}>
                     <Image source={match} style={styles.matchIcon} />
                     <Text style={styles.comparetext}>Compare</Text>
@@ -461,77 +530,86 @@ export default function ColorDetectionPage() {
                     <Image source={addimage} style={styles.addimage} />
                     <Text style={styles.addtext}>Add Image</Text>
                 </TouchableOpacity>
-            </View>
+              </View>
 
-                {/* Results Box */}
+              {/* Results Box */}
 
-                <View style={styles.resultBox}>
-                    <Text style={styles.resultsText}>RESULT</Text>
-                    {comparisonData && (
-                        <View style={styles.comparisonContainer}>
-                            <Text>Analogous: {comparisonData.Analogous ? 'Yes' : 'No'}</Text>
-                            <Text>Black: {comparisonData.Black ? 'Yes' : 'No'}</Text>
-                            <Text>Complementary: {comparisonData.Complementary ? 'Yes' : 'No'}</Text>
-                            <Text>Monochromatic: {comparisonData.Monochromatic ? 'Yes' : 'No'}</Text>
-                            <Text>Triadic: {comparisonData.Triadic ? 'Yes' : 'No'}</Text>
-                            <Text>White: {comparisonData.White ? 'Yes' : 'No'}</Text>
-                        </View>
-                    )}
-                </View>
-                                                
-            </View>
+              <View style={styles.resultBox}>
+                <Text style={styles.resultsText}>RESULT</Text>
+                {comparisonData && (
+                    <View style={styles.comparisonContainer}>
+                        <Text>Analogous: {comparisonData.Analogous ? 'Yes' : 'No'}</Text>
+                        <Text>Black: {comparisonData.Black ? 'Yes' : 'No'}</Text>
+                        <Text>Complementary: {comparisonData.Complementary ? 'Yes' : 'No'}</Text>
+                        <Text>Monochromatic: {comparisonData.Monochromatic ? 'Yes' : 'No'}</Text>
+                        <Text>Triadic: {comparisonData.Triadic ? 'Yes' : 'No'}</Text>
+                        <Text>White: {comparisonData.White ? 'Yes' : 'No'}</Text>
+                    </View>
+                )}
+              </View>
+                                              
+          </View>
         </View>
-{/* Results Box */}
+        {/* Results Box */}
 
-      {/* Save Button */}  
+        {/* Save Button */}  
+          <TouchableOpacity
+            style={styles.SaveButton}
+            onPress={() => setFolderModalVisible(true)}
+          >
+            <Text style={styles.SaveButtonText}>Save</Text>
+          </TouchableOpacity>
+          {/* Save Button */}  
 
-        <TouchableOpacity
-  style={styles.SaveButton}
-  onPress={() => setFolderModalVisible(true)}
->
-  <Text style={styles.SaveButtonText}>Save</Text>
-</TouchableOpacity>
-{/* Save Button */}  
+          {/* Modal for saving to a folder*/}  
+          <Modal visible={folderModalVisible} transparent animationType="slide">
+            <View style={styles.modalOverlay}>
+              <View style={styles.modalView}>
+                <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Save to Outfits Folder</Text>
 
-{/* Modal for saving to a folder*/}  
-<Modal visible={folderModalVisible} transparent animationType="slide">
-  <View style={styles.modalOverlay}>
-    <View style={styles.modalView}>
-      <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Select a Folder</Text>
+                <ScrollView style={{ maxHeight: 250, width: '100%' }}>
+                  <TouchableOpacity
+                    style={[styles.button, { backgroundColor: '#eee' }]}
+                    onPress={() => {
+                      console.log('Selected Outfits folder');
+                      saveComparedImages();
+                      setFolderModalVisible(false);
+                    }}
+                  >
+                    <Text>Outfits</Text>
+                  </TouchableOpacity>
+                  {/* {Array.isArray(folders) && folders.length > 0 ? (
+                    folders.map((folder, index) => (
+                      <TouchableOpacity
+                        key={folder.id || index}
+                        style={[styles.button, { backgroundColor: '#eee' }]}
+                        onPress={() => {
+                          console.log('Selected folder:', folder.name);
+                          setFolderModalVisible(false);
+                        }}
+                      >
+                        <Text>{folder.name}</Text>
+                      </TouchableOpacity>
+                    ))
+                  ) : (
+                    <Text style={{ textAlign: 'center', padding: 10 }}>No folders found.</Text>
+                  )} */}
+                </ScrollView>
 
-      <ScrollView style={{ maxHeight: 250, width: '100%' }}>
-        {Array.isArray(folders) && folders.length > 0 ? (
-          folders.map((folder, index) => (
-            <TouchableOpacity
-              key={folder.id || index}
-              style={[styles.button, { backgroundColor: '#eee' }]}
-              onPress={() => {
-                console.log('Selected folder:', folder.name);
-                setFolderModalVisible(false);
-              }}
-            >
-              <Text>{folder.name}</Text>
-            </TouchableOpacity>
-          ))
-        ) : (
-          <Text style={{ textAlign: 'center', padding: 10 }}>No folders found.</Text>
-        )}
+                <TouchableOpacity
+                  style={[styles.button, { marginTop: 10 }]}
+                  onPress={() => setFolderModalVisible(false)}
+                >
+                  <Text>Cancel</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </Modal>
+          {/* Modal for saving to a folder*/}  
+
+        
+        
       </ScrollView>
-
-      <TouchableOpacity
-        style={[styles.button, { marginTop: 10 }]}
-        onPress={() => setFolderModalVisible(false)}
-      >
-        <Text>Cancel</Text>
-      </TouchableOpacity>
-    </View>
-  </View>
-</Modal>
-{/* Modal for saving to a folder*/}  
-
-        
-        
-        </ScrollView>
     );
 };
 
