@@ -43,7 +43,8 @@ export default function ColorDetectionPage() {
     const [folderModalVisible, setFolderModalVisible] = useState(false);
     const [folders, setFolders] = useState([]);
 
-    const API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/compare";
+    // const API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/compare";
+    const API_URL = "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/color-algorithm";
 
     useEffect(() => {
         setCoordinates([]);
