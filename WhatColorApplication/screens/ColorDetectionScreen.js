@@ -237,7 +237,7 @@ export default function ColorDetectionPage() {
             if (folders) {
                 // setFolders(JSON.parse(storedFolders));
                 const formattedFolders = folders
-                    // .filter(folder => folder !== "Outfits") // Remove "Outfits"
+                    // .filter(folder => folder !== "Outfits") // Remove "Outfits" - KEEP FOR NOW!
                     .map(folder => ({ name: folder }));
 
                 console.log("Folders formatted: ", formattedFolders);
@@ -364,7 +364,7 @@ export default function ColorDetectionPage() {
                     style={styles.ExColorHex}
                     placeholder="Hex: #1DDEFF"
                     placeholderTextColor="#000"
-                    value={colorData ? `Hex: ${colorData.color_family}` : 'Color Family: click above'}
+                    value={colorData ? `Color Family: ${colorData.color_family}` : 'Color Family: click above'}
                 />
 
                 <TouchableOpacity
