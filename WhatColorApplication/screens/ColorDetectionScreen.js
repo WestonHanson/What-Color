@@ -163,7 +163,9 @@ export default function ColorDetectionPage() {
             // console.log('image: ', base64Data);
             // Generate a unique filename
             const timestamp = new Date().getTime();
-            const filename = `photo_${timestamp}.jpg`;
+            // const filename = `photo_${timestamp}.jpg`;
+            const filename = `${colorData.color_name}:${colorData.color_family}.jpg`;
+            console.log("file name:", filename);
             // User email (you might want to get this from your auth system)
             const userEmail = await SecureStore.getItemAsync('mySecretKey1');
             // Prepare the payload
@@ -237,7 +239,7 @@ export default function ColorDetectionPage() {
             if (folders) {
                 // setFolders(JSON.parse(storedFolders));
                 const formattedFolders = folders
-                    // .filter(folder => folder !== "Outfits") // Remove "Outfits" - KEEP FOR NOW!
+                    .filter(folder => folder !== "Outfits") // Remove "Outfits" - KEEP FOR NOW!
                     .map(folder => ({ name: folder }));
 
                 console.log("Folders formatted: ", formattedFolders);
@@ -399,10 +401,10 @@ export default function ColorDetectionPage() {
                     </View>
                 </Modal>
 
-                        {/* Modal for saving to a folder   */}
-                        <Modal visible={folderModalVisible} transparent animationType="fade">
-                        <View style={styles.modalOverlay}>
-                            <View style={styles.cleanModalView}>
+                {/* Modal for saving to a folder   */}
+                <Modal visible={folderModalVisible} transparent animationType="fade">
+                    <View style={styles.modalOverlay}>
+                        <View style={styles.cleanModalView}>
                             <Text style={styles.modalTitle}>Select a Folder</Text>
 
                             <ScrollView style={styles.folderList}>
@@ -425,14 +427,12 @@ export default function ColorDetectionPage() {
                                 )}
                             </ScrollView>
 
-      <TouchableOpacity style={styles.cancelButton} onPress={() => setFolderModalVisible(false)}>
-        <Text style={styles.cancelText}>Cancel</Text>
-      </TouchableOpacity>
-    </View>
-  </View>
-</Modal>
-
-
+                            <TouchableOpacity style={styles.cancelButton} onPress={() => setFolderModalVisible(false)}>
+                                <Text style={styles.cancelText}>Cancel</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </Modal>
             </View>
         </ScrollView>
         
