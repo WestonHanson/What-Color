@@ -51,6 +51,8 @@ export default function ColorDetectionPage() {
         setImageUriFirst(null);
         setImageUriSecond(null);
         setImageUriThird(null);
+        setImageUriFourth(null);
+        setImageUriFifth(null);
         setImageES6Map(new Map());
         setComparisonData('');
     }, []);
