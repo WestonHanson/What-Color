@@ -21,7 +21,7 @@ export default function ColorDetectionPage() {
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }); // Coordinate variable that will be sent to API
     const [colorData, setColorData] = useState(null)
     const [imageDimensions, setImageDimensions] = useState({ width: 300, height: 300 })
-    const [isButtonDisabled, setIsButtonDisabled] = useState(false); // Track state for sign up button
+    const [saveButtonDisabled, setSaveButtonDisabled] = useState(false); // Track state for clicking on image
     const [isColorSelected, setIsColorSelected] = useState(false);
     const [folderModalVisible, setFolderModalVisible] = useState(false);
     const [folders, setFolders] = useState([]);
@@ -35,7 +35,7 @@ export default function ColorDetectionPage() {
     useEffect(() => {
         setColorData(null);
         setCoordinates({ x: 0, y: 0 });
-        setIsButtonDisabled(false);
+        setSaveButtonDisabled(false);
     }, []);
 
     // Function that gets the coordinates from where user clicks on uploaded image
@@ -148,12 +148,12 @@ export default function ColorDetectionPage() {
 
     const saveImage = async (folderSelected) => {
 
-        setIsButtonDisabled(true);
+        setSaveButtonDisabled(true);
 
         if(coordinates.x == "0" && coordinates.y == "0") {
             setImageSavedMessage('Image did not save. Did you click on the image?');
             setSaveImageModal(true);
-            setIsButtonDisabled(false)
+            setSaveButtonDisabled(false)
             return;
         };
 
@@ -190,15 +190,16 @@ export default function ColorDetectionPage() {
               console.log(`Upload successful! File saved as ${responseData.filename}`);
               setImageSavedMessage('Image saved correctly!');
               setSaveImageModal(true);
-              setIsButtonDisabled(false);
+              setSaveButtonDisabled(false);
             } else {
                 console.log(`Upload failed: ${responseData.message || responseData.error}`);
                 setImageSavedMessage('Image did not save. Please try again or use a differnt image!');
-                setIsButtonDisabled(false);
+                setSaveImageModal(true);
+                setSaveButtonDisabled(false);
             }
           } catch (error) {
             setImageSavedMessage('Image did not save. Did you click on the image?');
-            setIsButtonDisabled(false);
+            setSaveButtonDisabled(false);
             console.error('Upload error:', error);
             console.log(`Error: ${error.message}`);
           }
@@ -369,16 +370,30 @@ export default function ColorDetectionPage() {
                     value={colorData ? `Color Family: ${colorData.color_family}` : 'Color Family: click above'}
                 />
 
-                <TouchableOpacity
-                    style={styles.SaveButton}
-                    onPress={() => {
-                                loadFolders();
-                                setFolderModalVisible(true);
+                {saveButtonDisabled ? (
+                        <TouchableOpacity
+                        style={styles.SaveButton}
+                        onPress={() => {
+                                    loadFolders();
+                                    setFolderModalVisible(true);
+                                }
                             }
-                        }
-                    >
-                    <Text style={styles.SaveButtonText}>Save</Text>
-                </TouchableOpacity>
+                        >
+                            <Text style={styles.SaveButtonText}>Saving...</Text>
+                        </TouchableOpacity>
+                    ) : (
+                        <TouchableOpacity
+                        style={styles.SaveButton}
+                        onPress={() => {
+                                    loadFolders();
+                                    setFolderModalVisible(true);
+                                }
+                            }
+                        >
+                            <Text style={styles.SaveButtonText}>Save</Text>
+                        </TouchableOpacity>
+                    )
+                }
 
                 {/*Display color data if available */}
                 <Modal
