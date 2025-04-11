@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, FlatList, Image, ActivityIndicator, StyleSheet } from "react-native";
+import { View, Text, FlatList, Image, ActivityIndicator, StyleSheet} from "react-native";
 import Wardrobe from '../assets/Wardrobe.png'; // Path to folder icon
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
-import FastImage from 'react-native-fast-image';
+
 
 const FolderContentsScreen = ({ route }) => {
   const { folderName } = route.params;

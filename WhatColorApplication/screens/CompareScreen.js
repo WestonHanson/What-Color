@@ -684,7 +684,7 @@ export default function ColorDetectionPage() {
 
                 <ScrollView style={{ maxHeight: 250, width: '100%' }}>
                   <TouchableOpacity
-                    style={[styles.button, { backgroundColor: '#eee' }]}
+                    style={[styles.button, { backgroundColor: '#f1f1f1' }]}
                     onPress={() => {
                       console.log('Selected Outfits folder');
                       saveComparedImages();
@@ -774,6 +774,7 @@ const styles = StyleSheet.create ({
         alignItems: 'center', 
         minHeight: 200, 
         justifyContent: 'center', 
+        marginBottom:10,
     },
     imageTwoContainer: {
         alignItems: 'center',
@@ -793,7 +794,7 @@ const styles = StyleSheet.create ({
       alignItems: 'center', 
       minHeight: 0, 
       justifyContent: 'center', 
-      marginBottom:50,
+      marginBottom:35,
       marginTop:-45,
   },
     imageFifthContainer: {
@@ -893,8 +894,7 @@ const styles = StyleSheet.create ({
     },
     comparisonContainer: {
         justifyContent: 'center',
-        alignItems: 'stretch', 
-        flexWrap: 'wrap', 
+        
     },
     resultsText: {
         fontSize: 16,
@@ -925,13 +925,15 @@ const styles = StyleSheet.create ({
         fontWeight: 'bold',
         marginTop: 8,
         backgroundColor: '#e6e6e6',
-        paddingHorizontal: 26,
-        paddingVertical: 4,
+        paddingHorizontal: 6,
+        paddingVertical: 1,
         borderRadius: 5,
-        width:100,
+        width:110,
         textAlign: 'center',
         justifyContent: 'center',
         alignItems: 'center',
+        marginHorizontal:100,
+        marginVertical:6,
         
       },
       SaveButton: {
