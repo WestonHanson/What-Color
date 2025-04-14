@@ -164,7 +164,7 @@ export default function ColorDetectionPage() {
             // Generate a unique filename
             const timestamp = new Date().getTime();
             // const filename = `photo_${timestamp}.jpg`;
-            const filename = `${colorData.color_name}:${colorData.color_family}.jpg`;
+            const filename = `${colorData.color_name}:${colorData.color_family}:${timestamp}.jpg`;
             console.log("file name:", filename);
             // User email (you might want to get this from your auth system)
             const userEmail = await SecureStore.getItemAsync('mySecretKey1');

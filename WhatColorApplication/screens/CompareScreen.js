@@ -41,13 +41,14 @@ export default function ColorDetectionPage() {
   const [folderModalVisible, setFolderModalVisible] = useState(false);
   const [folders, setFolders] = useState([]);
 
-  // const API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/compare";
-  const API_URL = "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/color-algorithm";
+  const Compare_Outfit_API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/compare";
+  const Save_Outfit_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload";
+  const Color_Alorithm_API_URL = "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/color-algorithm";
 
   useEffect(() => {
     setCoordinates([]);
-    setImageUriFirst(null);
-    setImageUriSecond(null);
+    // setImageUriFirst(null);
+    // setImageUriSecond(null);
     setImageUriThird(null);
     setImageUriFourth(null);
     setImageUriFifth(null);
@@ -216,23 +217,25 @@ export default function ColorDetectionPage() {
       const filename = `photo_${timestamp}.jpg`;
       // User email (you might want to get this from your auth system)
       const userEmail = await SecureStore.getItemAsync('mySecretKey1');
-      // Prepare the payload
-      const payload = {
+      // Prepare the request
+      const request = {
         email: userEmail,
         filename: filename,
-        body: generatedList,
+        list: generatedList,
         folder: "Outfits",
-        isBase64Encoded: true
+        // add outfit_name: outfitName
       };
+      console.log("request: ", request);
       // Make the API request
-      const response = await fetch(Save_image_API, {
+      const response = await fetch(Save_Outfit_API_URL, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'multipart/form-data',
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(request)
       });
       const responseData = await response.json();
+      console.log("Response: ", responseData);
       if (response.ok) {
         console.log(`Upload successful! File saved as ${responseData.filename}`);
         setImageSavedMessage('Image saved correctly!');
@@ -246,7 +249,6 @@ export default function ColorDetectionPage() {
     } catch (error) {
       setImageSavedMessage('Image did not save. Did you click on the image?');
       setIsButtonDisabled(false);
-      console.error('Upload error:', error);
       console.log(`Error: ${error.message}`);
     }
   };
@@ -263,6 +265,7 @@ export default function ColorDetectionPage() {
   };
 
   const getAllImages = () => {
+    console.log("Getting all images.");
     console.log('Map: ', Array.from(imageES6Map.entries()));
     return (Array.from(imageES6Map.entries()));
   };
