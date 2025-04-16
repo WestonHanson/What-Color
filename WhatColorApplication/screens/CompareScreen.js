@@ -41,6 +41,7 @@ export default function ColorDetectionPage() {
   const [folderModalVisible, setFolderModalVisible] = useState(false);
   const [folders, setFolders] = useState([]);
 
+
   const Compare_Outfit_API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/compare";
   const Save_Outfit_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload";
   const Color_Alorithm_API_URL = "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/color-algorithm";
@@ -621,6 +622,7 @@ export default function ColorDetectionPage() {
                       setFolderModalVisible(false);
                     }}
                   >
+                    
                     <Text>Outfits</Text>
                   </TouchableOpacity>
                 </ScrollView>
@@ -683,28 +685,28 @@ const styles = StyleSheet.create ({
         alignItems: 'center', 
         minHeight: 200, 
         justifyContent: 'center', 
-        marginBottom:10,
+        marginBottom:-150,
     },
     imageTwoContainer: {
         alignItems: 'center',
         marginTop: 10, 
         minHeight: 200, 
         justifyContent: 'center', 
-        marginBottom:10,
+        marginBottom:-10,
     },
     imageThreeContainer: {
         alignItems: 'center', 
         minHeight: 0, 
         justifyContent: 'center', 
         marginTop:50,
-        marginBottom:10,
+        marginBottom:100,
     },
     imageFourthContainer: {
       alignItems: 'center', 
       minHeight: 0, 
       justifyContent: 'center', 
       marginBottom:35,
-      marginTop:-45,
+      marginTop:-10,
   },
     imageFifthContainer: {
       alignItems: 'center', 

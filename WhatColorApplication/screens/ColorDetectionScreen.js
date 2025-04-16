@@ -24,6 +24,8 @@ export default function ColorDetectionPage() {
     const [saveButtonDisabled, setSaveButtonDisabled] = useState(false); // Track state for clicking on image
     const [isColorSelected, setIsColorSelected] = useState(false);
     const [folderModalVisible, setFolderModalVisible] = useState(false);
+    const [newFolderName, setNewFolderName] = useState('');
+
     const [folders, setFolders] = useState([]);
 
     const Detect_color_API = 'https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/detect'; //AWS API URL for detecting colors
@@ -73,26 +75,20 @@ export default function ColorDetectionPage() {
 
     // Function to process the selected image - sends image to API with coordinates and fetches the result
     const processImageColors = async (paramCoordinates) => {
-
         if (!imageURI) {
             setErrorMessage("Image URI is missing");
             setIsColorSelected(false);
             return;
         }
-
         console.log('Image: ', imageURI);
-
         const formData = new FormData();
-
         const userEmail = await SecureStore.getItemAsync('mySecretKey1');
-
         // Convert image URI to a file format that fetch can accept
         const file = {
             uri: imageURI,
             name: 'image.jpg',
             type: 'image/jpeg',
         };
-
         formData.append('image-1', file);
         formData.append('user_email', userEmail);
         formData.append('coordinates', JSON.stringify({
@@ -100,7 +96,6 @@ export default function ColorDetectionPage() {
                 { x: paramCoordinates.x, y: paramCoordinates.y },  // You can add more coordinates if needed
             ],
         }));
-
         try {
             console.log('body: ', formData);
             const response = await fetch(Detect_color_API, {
@@ -110,7 +105,6 @@ export default function ColorDetectionPage() {
                 },
                 body: formData,
             });
-
             const data = await response.json();
             console.log('Data: ', data);
             const imageResults = data.results.images[0].detections[0];
@@ -132,77 +126,6 @@ export default function ColorDetectionPage() {
             console.error('Error detecting colors:', error);
             setIsColorSelected(false);
         }
-    
-    };
-
-    const convertImageToBase64 = async (uri) => {
-        try {
-            const base64Data = await FileSystem.readAsStringAsync(uri, {
-            encoding: FileSystem.EncodingType.Base64,
-            });
-            return base64Data;
-        } catch (error) {
-            console.error('Error converting image to base64:', error);
-        }
-    };
-
-    const saveImage = async (folderSelected) => {
-
-        setSaveButtonDisabled(true);
-
-        if(coordinates.x == "0" && coordinates.y == "0") {
-            setImageSavedMessage('Image did not save. Did you click on the image?');
-            setSaveImageModal(true);
-            setSaveButtonDisabled(false)
-            return;
-        };
-
-        try {
-            // Get the base64 data
-            const base64Data = await convertImageToBase64(imageURI);
-            // console.log('image: ', base64Data);
-            // Generate a unique filename
-            const timestamp = new Date().getTime();
-            // const filename = `photo_${timestamp}.jpg`;
-            const filename = `${colorData.color_name}:${colorData.color_family}:${timestamp}.jpg`;
-            console.log("file name:", filename);
-            // User email (you might want to get this from your auth system)
-            const userEmail = await SecureStore.getItemAsync('mySecretKey1');
-            // Prepare the payload
-            console.log("Folder:", folderSelected);
-            const payload = {
-              email: userEmail,
-              filename: filename,
-              body: base64Data,
-              folder: folderSelected,
-              isBase64Encoded: true
-            };
-            // Make the API request
-            const response = await fetch(Save_image_API, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify(payload)
-            });
-            const responseData = await response.json();
-            if (response.ok) {
-              console.log(`Upload successful! File saved as ${responseData.filename}`);
-              setImageSavedMessage('Image saved correctly!');
-              setSaveImageModal(true);
-              setSaveButtonDisabled(false);
-            } else {
-                console.log(`Upload failed: ${responseData.message || responseData.error}`);
-                setImageSavedMessage('Image did not save. Please try again or use a differnt image!');
-                setSaveImageModal(true);
-                setSaveButtonDisabled(false);
-            }
-          } catch (error) {
-            setImageSavedMessage('Image did not save. Did you click on the image?');
-            setSaveButtonDisabled(false);
-            console.error('Upload error:', error);
-            console.log(`Error: ${error.message}`);
-          }
     };
 
     // Function to get folders from the backend
@@ -441,6 +364,43 @@ export default function ColorDetectionPage() {
                                 <Text style={styles.noFoldersText}>No folders found.</Text>
                                 )}
                             </ScrollView>
+                           
+                            {/* Add new folder input ***New code*** */}
+<View style={{ width: '100%', marginTop: 10 }}>
+  <Text style={{ fontWeight: 'bold', marginBottom: 6 }}>Or create a new folder:</Text>
+  
+  <TextInput
+    placeholder="Enter new folder name"
+    value={newFolderName}
+    onChangeText={setNewFolderName}
+    style={{
+      borderWidth: 1,
+      borderColor: '#ccc',
+      borderRadius: 8,
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      marginBottom: 10,
+      width: '100%',
+    }}
+  />
+
+  <TouchableOpacity
+    style={[styles.folderItem, { backgroundColor: '#000' }]}
+    onPress={() => {
+      if (newFolderName.trim()) {
+        console.log("Saving to new folder:", newFolderName);
+        saveImage(newFolderName.trim());
+        setNewFolderName('');
+        setFolderModalVisible(false);
+      } else {
+        Alert.alert('Folder name required', 'Please enter a folder name.');
+      }
+    }}
+  >
+    <Text style={{ color: 'white', fontWeight: 'bold' }}>Save to New Folder</Text>
+  </TouchableOpacity>
+</View>
+{/* Add new folder input ***New code*** */}
 
                             <TouchableOpacity style={styles.cancelButton} onPress={() => setFolderModalVisible(false)}>
                                 <Text style={styles.cancelText}>Cancel</Text>
