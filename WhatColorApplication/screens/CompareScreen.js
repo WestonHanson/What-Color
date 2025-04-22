@@ -223,7 +223,7 @@ export default function ColorDetectionPage() {
         filename: filename,
         list: generatedList,
         folder: "Outfits",
-        // add outfit_name: outfitName
+        outfit_name: outfitName,
       };
       console.log("request: ", request);
       // Make the API request

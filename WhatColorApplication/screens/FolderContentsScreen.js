@@ -16,7 +16,7 @@ const FolderContentsScreen = ({ route }) => {
   const tileWidth = screenWidth / numColumns - 24;  // 24 for padding
 
   const Get_One_image_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-image"
-  const Get_History_API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/history";
+  const Get_History_API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/history"; //Not using this
 
   useEffect(() => {
     fetchOutfitImages();
