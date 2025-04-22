@@ -19,19 +19,13 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      },
-      "package": "com.weston1.WhatColorApplication"
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-secure-store"
-    ],
-    "extra": {
-      "eas": {
-        "projectId": "8b5cbfcc-33ac-4b9f-bdff-a0b38f0a451b"
-      }
-    }
+    ]
   }
 }
