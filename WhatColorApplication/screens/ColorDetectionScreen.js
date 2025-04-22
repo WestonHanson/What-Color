@@ -364,7 +364,7 @@ export default function ColorDetectionPage() {
                 />
 
                 <TextInput 
-                    style={styles.ExColorFamily}
+                    style={styles.ExColorHex}
                     placeholder="Hex: #1DDEFF"
                     placeholderTextColor="#000"
                     value={colorData ? `Color Family: ${colorData.color_family}` : 'Color Family: click above'}
@@ -542,9 +542,9 @@ const styles = StyleSheet.create({
         marginHorizontal:20,
         fontWeight: 'bold',
         },
-    ExColorFamily: {
+    ExColorHex: {
         height: 50,
-        width: '60%', 
+        width: '50%', 
         borderWidth: 1,
         borderColor: '#000', 
         borderRadius: 8, 
@@ -628,14 +628,14 @@ const styles = StyleSheet.create({
       folderItem: {
         padding: 12,
         marginVertical: 6,
-        backgroundColor: '#f1f1f1',
+        backgroundColor: '#000',
         borderRadius: 10,
         alignItems: 'center',
       },
       
       folderText: {
         fontSize: 16,
-        color: '#000',
+        color: '#fff',
         fontWeight: 'bold',
       },
       
