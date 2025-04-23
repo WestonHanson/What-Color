@@ -1,0 +1,10 @@
+CMake Error at C:/Project Folder/React_Native_Apps/What-Color/WhatColorApplication/node_modules/react-native/ReactAndroid/cmake-utils/ReactNative-application.cmake:42 (add_library):
+  Syntax error in cmake code when parsing string
+
+    C:\Project Folder\React_Native_Apps\What-Color\WhatColorApplication\node_modules\react-native\ReactAndroid/cmake-utils/default-app-setup/OnLoad.cpp
+
+  Invalid character escape '\P'.
+Call Stack (most recent call first):
+  CMakeLists.txt:31 (include)
+
+
