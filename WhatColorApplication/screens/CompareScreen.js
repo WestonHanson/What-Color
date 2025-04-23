@@ -40,6 +40,8 @@ export default function ColorDetectionPage() {
   const [isButtonDisabled, setIsButtonDisabled] = useState(false); // Track state for sign up button
   const [folderModalVisible, setFolderModalVisible] = useState(false);
   const [folders, setFolders] = useState([]);
+  const [outfitName, setOutfitName] = useState('');
+
 
 
   const Compare_Outfit_API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/compare";
@@ -189,7 +191,7 @@ export default function ColorDetectionPage() {
   };
 
   // Function to save all compared images to the backend
-  const saveComparedImages = async () => {
+  const saveComparedImages = async (outfitName) => {
     console.log("Save compared images is not complete");
     const imageList = getAllImages();
     console.log(imageList);
@@ -224,6 +226,7 @@ export default function ColorDetectionPage() {
         filename: filename,
         list: generatedList,
         folder: "Outfits",
+        outfit_name: outfitName,
         // add outfit_name: outfitName
       };
       console.log("request: ", request);
@@ -611,29 +614,52 @@ export default function ColorDetectionPage() {
 
           <Modal visible={folderModalVisible} transparent animationType="slide">
             <View style={styles.modalOverlay}>
-              <View style={styles.modalView}>
-                <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Save to Outfits Folder</Text>
-                <ScrollView style={{ maxHeight: 250, width: '100%' }}>
-                  <TouchableOpacity
-                    style={[styles.button, { backgroundColor: '#f1f1f1' }]}
-                    onPress={() => {
-                      console.log('Selected Outfits folder');
-                      saveComparedImages();
-                      setFolderModalVisible(false);
-                    }}
-                  >
-                    
-                    <Text>Outfits</Text>
-                  </TouchableOpacity>
-                </ScrollView>
-                <TouchableOpacity
-                  style={[styles.button, { marginTop: 10 }]}
-                  onPress={() => setFolderModalVisible(false)}
-                >
-                  <Text>Cancel</Text>
-                </TouchableOpacity>
-              </View>
+            <View style={styles.modalView}>
+              <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Name Your Outfit</Text>
+
+              <TextInput
+                placeholder="e.g. Dinner Outfit"
+                value={outfitName}
+                onChangeText={setOutfitName}
+                style={{
+                  borderWidth: 1,
+                  borderColor: '#ccc',
+                  borderRadius: 8,
+                  paddingHorizontal: 12,
+                  paddingVertical: 8,
+                  marginBottom: 16,
+                  width: '100%',
+                }}
+              />
+
+              <TouchableOpacity
+                style={[styles.button, { backgroundColor: '#f1f1f1' }]}
+                onPress={() => {
+                  if (!outfitName.trim()) {
+                    Alert.alert('Please enter a name for your outfit');
+                    return;
+                  }
+
+                  console.log('Saving outfit to Outfits folder as:', outfitName);
+                  saveComparedImages(outfitName.trim());
+                  setFolderModalVisible(false);
+                  setOutfitName('');
+                }}
+              >
+                <Text>Save to Outfits</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.button, { marginTop: 10 }]}
+                onPress={() => {
+                  setFolderModalVisible(false);
+                  setOutfitName('');
+                }}
+              >
+                <Text>Cancel</Text>
+              </TouchableOpacity>
             </View>
+          </View>
           </Modal>
         </View>
       </ScrollView>

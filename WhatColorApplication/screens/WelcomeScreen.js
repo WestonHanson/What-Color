@@ -10,6 +10,7 @@ import logo from '../assets/wclogo.png';
 import Wardrobe from '../assets/Wardrobe.png';
 import uploadicon from '../assets/upload-icon.png';
 import match from '../assets/match.jpg';
+import savebutton from '../assets/Savebutton.png';
 
 
 export default function LoginScreen() {
@@ -46,12 +47,14 @@ export default function LoginScreen() {
           </Text>
         </View>
         
-
+      
+        <View style={styles.warimg}>
+        <Image source={savebutton} style={styles.savebutton} />
         <Text style={styles.save}>
-          <Text style={{ fontWeight: 'bold' }}> Save:</Text> 
           Add your favorite outfits and detections to your wardrobe. 
         </Text>
-        
+        </View>
+     
         <View style={styles.warimg}>
           <Image source={Wardrobe} style={styles.Wardrobe} /> 
           <Text style={styles.wardrobe}>
@@ -122,6 +125,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
     color: '#000',
     marginBottom:20,
+    marginHorizontal:3,
   },
   wardrobe:{
     fontSize: 17,
@@ -145,6 +149,11 @@ const styles = StyleSheet.create({
   Wardrobe: {
     width: 30,
     height: 30,
+    marginBottom: 5,
+  },
+  savebutton: {
+    width: '20%',
+    height: 40,
     marginBottom: 5,
   },
 });
