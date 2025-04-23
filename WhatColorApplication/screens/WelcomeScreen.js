@@ -1,6 +1,6 @@
 import React from 'react';
-// import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity,ScrollView } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 // Download using this:
 //npm install @react-navigation/native 
@@ -10,18 +10,16 @@ import logo from '../assets/wclogo.png';
 import Wardrobe from '../assets/Wardrobe.png';
 import uploadicon from '../assets/upload-icon.png';
 import match from '../assets/match.jpg';
+import savebutton from '../assets/Savebutton.png';
 
 
 export default function LoginScreen() {
   const navigation = useNavigation(); // Initialize navigation
 
   return (
-
-    <ScrollView style={{ backgroundColor: '#fff' }}>
-    
-      <View style={styles.container}>
-        {/* LOGO */}
-        <Image source={logo} style={styles.logo} />
+    <View style={styles.container}>
+      {/* LOGO */}
+      <Image source={logo} style={styles.logo} />
 
         {/* Welcome Heading */}
         <Text style={styles.heading}>Welcome to WhatColor!</Text>
@@ -46,12 +44,14 @@ export default function LoginScreen() {
           </Text>
         </View>
         
-
+      
+        <View style={styles.warimg}>
+        <Image source={savebutton} style={styles.savebutton} />
         <Text style={styles.save}>
-          <Text style={{ fontWeight: 'bold' }}> Save:</Text> 
           Add your favorite outfits and detections to your wardrobe. 
         </Text>
-        
+        </View>
+     
         <View style={styles.warimg}>
           <Image source={Wardrobe} style={styles.Wardrobe} /> 
           <Text style={styles.wardrobe}>
@@ -61,14 +61,12 @@ export default function LoginScreen() {
         </View>
 
 
-      {/* Get Started Button */}
-      <TouchableOpacity style={styles.GetStartedbutton} onPress={() => navigation.navigate('Main')}>
-        <Text style={styles.GetStartedbuttonText}>GET STARTED</Text>
-      </TouchableOpacity>
+          {/* Get Started Button */}
+    <TouchableOpacity style={styles.GetStartedbutton} onPress={() => navigation.navigate('Main')}>
+  <Text style={styles.GetStartedbuttonText}>GET STARTED</Text>
+</TouchableOpacity>
 
       </View>
-    </ScrollView>
-      
   );
 }    
 
@@ -122,6 +120,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
     color: '#000',
     marginBottom:20,
+    marginHorizontal:3,
   },
   wardrobe:{
     fontSize: 17,
@@ -145,6 +144,11 @@ const styles = StyleSheet.create({
   Wardrobe: {
     width: 30,
     height: 30,
+    marginBottom: 5,
+  },
+  savebutton: {
+    width: '20%',
+    height: 40,
     marginBottom: 5,
   },
 });

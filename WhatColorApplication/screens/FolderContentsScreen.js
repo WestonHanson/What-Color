@@ -13,7 +13,7 @@ const FolderContentsScreen = ({ route }) => {
   // Calculate screen width for grid layout
   const screenWidth = Dimensions.get('window').width;
   const numColumns = 2;
-  const tileWidth = screenWidth / numColumns - 24;  // 24 for padding
+  const tileWidth = screenWidth / numColumns - 65;  // 24 for padding
 
   const Get_One_image_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-image"
   const Get_History_API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/history";
@@ -109,25 +109,57 @@ const FolderContentsScreen = ({ route }) => {
     return new Date(dateString).toLocaleDateString();
   };
 
+  const handleDelete = (key) => {
+    Alert.alert(
+      'Delete',
+      'Are you sure you want to delete this image?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: () => {
+            // Simulate deleting by removing from local state
+            setImages((prevImages) => prevImages.filter((img) => img.key !== key));
+          },
+        },
+      ]
+    );
+  };
+  
+
   const renderImageItem = ({ item }) => (
-    <TouchableOpacity
-      style={styles.imageContainer}
-      onPress={() => setSelectedImage(item)}
-    >
-      <Image
-        source={{ uri: item.url }}
-        style={[styles.image, { width: tileWidth, height: tileWidth * 1.3 }]}
-        resizeMode="cover"
-      />
+    <View style={styles.imageContainer}>
+      <TouchableOpacity onPress={() => setSelectedImage(item)}>
+        <Image
+          source={{ uri: item.url }}
+          style={[styles.image, { width: tileWidth * 1.3, height: tileWidth * 1.3 }]}
+          resizeMode="cover"
+        />
+      </TouchableOpacity>
+  
       <Text style={styles.dateText}>
         {formatDate(item.lastModified)}
       </Text>
+  
       {item.colorName && item.colorFamily && (
         <Text style={styles.dateText}>
-          {item.colorName} | {item.colorFamily}
+          <Text style={styles.NameLabel}>Name:</Text> {item.colorName} |{' '}
+          <Text style={styles.NameLabel}>Family:</Text>{item.colorFamily}
         </Text>
       )}
-    </TouchableOpacity>
+  
+      {/* Delete Button */}
+      <TouchableOpacity
+        onPress={() => handleDelete(item.key)}
+        style={styles.deleteButton}
+      >
+        <Text style={styles.deleteButtonText}>Delete</Text>
+      </TouchableOpacity>
+    </View>
+
+  
+
   );
 
   if (loading) {
@@ -220,6 +252,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
+
   },
   image: {
     borderRadius: 8,
@@ -286,6 +319,25 @@ const styles = StyleSheet.create({
     height: 20,
     marginRight:225,
   },
+  NameLabel: {
+    width: 20,
+    height: 20,
+    color: "#000",
+    fontWeight:"bold",
+  },
+  deleteButton: {
+    backgroundColor: '#000',
+    padding: 6,
+    borderRadius: 6,
+    marginHorizontal: 8,
+    marginBottom: 8,
+    alignItems: 'center',
+  },
+  deleteButtonText: {
+    color: '#fff',
+    fontWeight: '600',
+  },
+ 
 });
 
 export default FolderContentsScreen;

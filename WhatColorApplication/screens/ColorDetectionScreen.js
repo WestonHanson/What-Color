@@ -24,6 +24,8 @@ export default function ColorDetectionPage() {
     const [saveButtonDisabled, setSaveButtonDisabled] = useState(false); // Track state for clicking on image
     const [isColorSelected, setIsColorSelected] = useState(false);
     const [folderModalVisible, setFolderModalVisible] = useState(false);
+    const [newFolderName, setNewFolderName] = useState('');
+
     const [folders, setFolders] = useState([]);
 
     const Detect_color_API = 'https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/detect'; //AWS API URL for detecting colors
@@ -73,26 +75,20 @@ export default function ColorDetectionPage() {
 
     // Function to process the selected image - sends image to API with coordinates and fetches the result
     const processImageColors = async (paramCoordinates) => {
-
         if (!imageURI) {
             setErrorMessage("Image URI is missing");
             setIsColorSelected(false);
             return;
         }
-
         console.log('Image: ', imageURI);
-
         const formData = new FormData();
-
         const userEmail = await SecureStore.getItemAsync('mySecretKey1');
-
         // Convert image URI to a file format that fetch can accept
         const file = {
             uri: imageURI,
             name: 'image.jpg',
             type: 'image/jpeg',
         };
-
         formData.append('image-1', file);
         formData.append('user_email', userEmail);
         formData.append('coordinates', JSON.stringify({
@@ -100,7 +96,6 @@ export default function ColorDetectionPage() {
                 { x: paramCoordinates.x, y: paramCoordinates.y },  // You can add more coordinates if needed
             ],
         }));
-
         try {
             console.log('body: ', formData);
             const response = await fetch(Detect_color_API, {
@@ -110,7 +105,6 @@ export default function ColorDetectionPage() {
                 },
                 body: formData,
             });
-
             const data = await response.json();
             console.log('Data: ', data);
             const imageResults = data.results.images[0].detections[0];
@@ -132,7 +126,6 @@ export default function ColorDetectionPage() {
             console.error('Error detecting colors:', error);
             setIsColorSelected(false);
         }
-    
     };
 
     const convertImageToBase64 = async (uri) => {
@@ -364,7 +357,7 @@ export default function ColorDetectionPage() {
                 />
 
                 <TextInput 
-                    style={styles.ExColorFamily}
+                    style={styles.ExColorHex}
                     placeholder="Hex: #1DDEFF"
                     placeholderTextColor="#000"
                     value={colorData ? `Color Family: ${colorData.color_family}` : 'Color Family: click above'}
@@ -441,6 +434,43 @@ export default function ColorDetectionPage() {
                                 <Text style={styles.noFoldersText}>No folders found.</Text>
                                 )}
                             </ScrollView>
+                           
+                            {/* Add new folder input ***New code*** */}
+                            <View style={{ width: '100%', marginTop: 10 }}>
+                            <Text style={{ fontWeight: 'bold', marginBottom: 6 }}>Or create a new folder:</Text>
+                            
+                            <TextInput
+                                placeholder="Enter new folder name"
+                                value={newFolderName}
+                                onChangeText={setNewFolderName}
+                                style={{
+                                borderWidth: 1,
+                                borderColor: '#ccc',
+                                borderRadius: 8,
+                                paddingHorizontal: 12,
+                                paddingVertical: 8,
+                                marginBottom: 10,
+                                width: '100%',
+                                }}
+                            />
+
+                            <TouchableOpacity
+                                style={[styles.folderItem, { backgroundColor: '#000' }]}
+                                onPress={() => {
+                                if (newFolderName.trim()) {
+                                    console.log("Saving to new folder:", newFolderName);
+                                    saveImage(newFolderName.trim());
+                                    setNewFolderName('');
+                                    setFolderModalVisible(false);
+                                } else {
+                                    Alert.alert('Folder name required', 'Please enter a folder name.');
+                                }
+                                }}
+                            >
+                                <Text style={{ color: 'white', fontWeight: 'bold' }}>Save to New Folder</Text>
+                            </TouchableOpacity>
+                            </View>
+                            {/* Add new folder input ***New code*** */}
 
                             <TouchableOpacity style={styles.cancelButton} onPress={() => setFolderModalVisible(false)}>
                                 <Text style={styles.cancelText}>Cancel</Text>
@@ -542,9 +572,9 @@ const styles = StyleSheet.create({
         marginHorizontal:20,
         fontWeight: 'bold',
         },
-    ExColorFamily: {
+    ExColorHex: {
         height: 50,
-        width: '60%', 
+        width: '50%', 
         borderWidth: 1,
         borderColor: '#000', 
         borderRadius: 8, 
@@ -628,14 +658,14 @@ const styles = StyleSheet.create({
       folderItem: {
         padding: 12,
         marginVertical: 6,
-        backgroundColor: '#f1f1f1',
+        backgroundColor: '#000',
         borderRadius: 10,
         alignItems: 'center',
       },
       
       folderText: {
         fontSize: 16,
-        color: '#000',
+        color: '#fff',
         fontWeight: 'bold',
       },
       

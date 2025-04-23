@@ -40,6 +40,9 @@ export default function ColorDetectionPage() {
   const [isButtonDisabled, setIsButtonDisabled] = useState(false); // Track state for sign up button
   const [folderModalVisible, setFolderModalVisible] = useState(false);
   const [folders, setFolders] = useState([]);
+  const [outfitName, setOutfitName] = useState('');
+
+
 
   const Compare_Outfit_API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/compare";
   const Save_Outfit_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload";
@@ -188,7 +191,7 @@ export default function ColorDetectionPage() {
   };
 
   // Function to save all compared images to the backend
-  const saveComparedImages = async () => {
+  const saveComparedImages = async (outfitName) => {
     console.log("Save compared images is not complete");
     const imageList = getAllImages();
     console.log(imageList);
@@ -223,7 +226,7 @@ export default function ColorDetectionPage() {
         filename: filename,
         list: generatedList,
         folder: "Outfits",
-        // add outfit_name: outfitName
+        outfit_name: outfitName,
       };
       console.log("request: ", request);
       // Make the API request
@@ -610,28 +613,52 @@ export default function ColorDetectionPage() {
 
           <Modal visible={folderModalVisible} transparent animationType="slide">
             <View style={styles.modalOverlay}>
-              <View style={styles.modalView}>
-                <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Save to Outfits Folder</Text>
-                <ScrollView style={{ maxHeight: 250, width: '100%' }}>
-                  <TouchableOpacity
-                    style={[styles.button, { backgroundColor: '#f1f1f1' }]}
-                    onPress={() => {
-                      console.log('Selected Outfits folder');
-                      saveComparedImages();
-                      setFolderModalVisible(false);
-                    }}
-                  >
-                    <Text>Outfits</Text>
-                  </TouchableOpacity>
-                </ScrollView>
-                <TouchableOpacity
-                  style={[styles.button, { marginTop: 10 }]}
-                  onPress={() => setFolderModalVisible(false)}
-                >
-                  <Text>Cancel</Text>
-                </TouchableOpacity>
-              </View>
+            <View style={styles.modalView}>
+              <Text style={{ fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}>Name Your Outfit</Text>
+
+              <TextInput
+                placeholder="e.g. Dinner Outfit"
+                value={outfitName}
+                onChangeText={setOutfitName}
+                style={{
+                  borderWidth: 1,
+                  borderColor: '#ccc',
+                  borderRadius: 8,
+                  paddingHorizontal: 12,
+                  paddingVertical: 8,
+                  marginBottom: 16,
+                  width: '100%',
+                }}
+              />
+
+              <TouchableOpacity
+                style={[styles.button, { backgroundColor: '#f1f1f1' }]}
+                onPress={() => {
+                  if (!outfitName.trim()) {
+                    Alert.alert('Please enter a name for your outfit');
+                    return;
+                  }
+
+                  console.log('Saving outfit to Outfits folder as:', outfitName);
+                  saveComparedImages(outfitName.trim());
+                  setFolderModalVisible(false);
+                  setOutfitName('');
+                }}
+              >
+                <Text>Save to Outfits</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.button, { marginTop: 10 }]}
+                onPress={() => {
+                  setFolderModalVisible(false);
+                  setOutfitName('');
+                }}
+              >
+                <Text>Cancel</Text>
+              </TouchableOpacity>
             </View>
+          </View>
           </Modal>
         </View>
       </ScrollView>
@@ -683,28 +710,28 @@ const styles = StyleSheet.create ({
         alignItems: 'center', 
         minHeight: 200, 
         justifyContent: 'center', 
-        marginBottom:10,
+        marginBottom:-150,
     },
     imageTwoContainer: {
         alignItems: 'center',
         marginTop: 10, 
         minHeight: 200, 
         justifyContent: 'center', 
-        marginBottom:10,
+        marginBottom:-10,
     },
     imageThreeContainer: {
         alignItems: 'center', 
         minHeight: 0, 
         justifyContent: 'center', 
         marginTop:50,
-        marginBottom:10,
+        marginBottom:100,
     },
     imageFourthContainer: {
       alignItems: 'center', 
       minHeight: 0, 
       justifyContent: 'center', 
       marginBottom:35,
-      marginTop:-45,
+      marginTop:-10,
   },
     imageFifthContainer: {
       alignItems: 'center', 
@@ -803,7 +830,8 @@ const styles = StyleSheet.create ({
     },
     comparisonContainer: {
         justifyContent: 'center',
-        
+        alignItems: 'stretch', 
+        flexWrap: 'wrap', 
     },
     resultsText: {
         fontSize: 16,
@@ -834,15 +862,13 @@ const styles = StyleSheet.create ({
         fontWeight: 'bold',
         marginTop: 8,
         backgroundColor: '#e6e6e6',
-        paddingHorizontal: 6,
-        paddingVertical: 1,
+        paddingHorizontal: 26,
+        paddingVertical: 4,
         borderRadius: 5,
-        width:110,
+        width:100,
         textAlign: 'center',
         justifyContent: 'center',
         alignItems: 'center',
-        marginHorizontal:100,
-        marginVertical:6,
         
       },
       SaveButton: {
