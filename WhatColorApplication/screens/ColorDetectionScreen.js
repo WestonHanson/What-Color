@@ -562,27 +562,27 @@ const styles = StyleSheet.create({
     ExColorName: {
         height: 50,
         width: '50%', 
-        borderWidth: 1,
+        borderWidth: 2,
         borderColor: '#000', 
         borderRadius: 8, 
         paddingHorizontal: 10, 
         fontSize: 16,
         color: '#000',
         marginBottom: 20,
-        marginHorizontal:20,
+        marginHorizontal:'auto',
         fontWeight: 'bold',
         },
     ExColorHex: {
         height: 50,
-        width: '50%', 
-        borderWidth: 1,
+        width: '60%', 
+        borderWidth: 2,
         borderColor: '#000', 
         borderRadius: 8, 
         paddingHorizontal: 10, 
         fontSize: 16,
         color: '#000',
         marginBottom: 200,
-        marginHorizontal:20,
+        marginHorizontal:'auto',
         fontWeight: 'bold',
         },
     
@@ -685,6 +685,10 @@ const styles = StyleSheet.create({
       cancelText: {
         fontSize: 16,
         color: '#000',
+        fontWeight:'bold',
+      },
+      infoText: {
+        marginBottom:10,
         fontWeight:'bold',
       }
       

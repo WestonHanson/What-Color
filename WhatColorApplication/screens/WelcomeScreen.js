@@ -1,6 +1,6 @@
 import React from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity } from 'react-native';
+// import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity,ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 // Download using this:
 //npm install @react-navigation/native 
@@ -17,9 +17,12 @@ export default function LoginScreen() {
   const navigation = useNavigation(); // Initialize navigation
 
   return (
-    <View style={styles.container}>
-      {/* LOGO */}
-      <Image source={logo} style={styles.logo} />
+
+    <ScrollView style={{ backgroundColor: '#fff' }}>
+    
+      <View style={styles.container}>
+        {/* LOGO */}
+        <Image source={logo} style={styles.logo} />
 
         {/* Welcome Heading */}
         <Text style={styles.heading}>Welcome to WhatColor!</Text>
@@ -44,9 +47,15 @@ export default function LoginScreen() {
           </Text>
         </View>
         
-      
+
+        
         <View style={styles.warimg}>
-        <Image source={savebutton} style={styles.savebutton} />
+       
+            style={styles.SaveButton}
+          
+            <Text style={styles.SaveButtonText}>Save</Text>
+           
+      
         <Text style={styles.save}>
           Add your favorite outfits and detections to your wardrobe. 
         </Text>
@@ -61,12 +70,14 @@ export default function LoginScreen() {
         </View>
 
 
-          {/* Get Started Button */}
-    <TouchableOpacity style={styles.GetStartedbutton} onPress={() => navigation.navigate('Main')}>
-  <Text style={styles.GetStartedbuttonText}>GET STARTED</Text>
-</TouchableOpacity>
+      {/* Get Started Button */}
+      <TouchableOpacity style={styles.GetStartedbutton} onPress={() => navigation.navigate('Main')}>
+        <Text style={styles.GetStartedbuttonText}>GET STARTED</Text>
+      </TouchableOpacity>
 
       </View>
+    </ScrollView>
+      
   );
 }    
 
@@ -107,26 +118,26 @@ const styles = StyleSheet.create({
     textDecorationLine:'underline',
   },
   detect:{
-    fontSize: 17,
+    fontSize: 15,
     color: '#000',
     marginBottom:20,
   },
   build:{
-    fontSize: 17,
+    fontSize: 15,
     color: '#000',
     marginBottom:20,  
   },
   save:{
-    fontSize: 17,
+    fontSize: 15,
     color: '#000',
     marginBottom:20,
     marginHorizontal:3,
   },
   wardrobe:{
-    fontSize: 17,
+    fontSize: 15,
     color: '#000',
     marginBottom:20,
-    marginHorizontal:10,
+    marginHorizontal:1,
   },
   GetStartedbutton: {
     width: '80%',

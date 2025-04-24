@@ -35,7 +35,7 @@ export default function App() {
       <Stack.Navigator>
         <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Sign Up" component={SignUpScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: true }} />
         <Stack.Screen name="FolderContents" component={FolderContentsScreen} />
         {/* Replace HomepageScreen with DrawerNavigator */}
         <Stack.Screen

@@ -118,14 +118,41 @@ const FolderContentsScreen = ({ route }) => {
         {
           text: 'Delete',
           style: 'destructive',
-          onPress: () => {
-            // Simulate deleting by removing from local state
+          onPress: async () => {
+            try {
+              const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+              const segments = key.split('/'); // ["demo@gmail.com", "Outfits", "Shoes.jpg"]
+              const filename = segments.pop(); // "Shoes.jpg"
+              const outfitName = segments.pop(); // "Outfits" or actual outfit name if using nested folders
+              const folder = folderName;
+  
+              const response = await fetch("https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/delete-image", {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  email: userEmail,
+                  folder: folder,
+                  delete_folder: "no",
+                  outfit_name: outfitName,
+                  filename: filename,
+                }),
+              });
+
+              const result = await response.json();
+              console.log("Delete result:", result);
+
+            // We still need this to delete locally.
             setImages((prevImages) => prevImages.filter((img) => img.key !== key));
-          },
+
+          } catch (err) {
+            console.error('Error deleting image:', err);
+            Alert.alert('Error', 'Failed to delete image. Please try again.');
+          }
         },
-      ]
-    );
-  };
+      },
+    ]
+  );
+};
   
 
   const renderImageItem = ({ item }) => (
