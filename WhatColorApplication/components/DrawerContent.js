@@ -79,6 +79,17 @@ export default function DrawerContent({ navigation }) {
         <Text style={styles.menuText}>Wardrobe</Text>
       </TouchableOpacity>
 
+      {/* Just a sec I am working on the welcome page.*/}
+
+      <TouchableOpacity
+        style={styles.menuItem}
+        onPress={() => navigation.navigate('Welcome')} // Navigate to Folder
+      >
+        <Text style={styles.menuText}>Welcome</Text>
+      </TouchableOpacity>
+
+{/* Just a sec I am working on the welcome page.*/}
+
 
       {/* Sign Out Button */}
       <TouchableOpacity

@@ -1,6 +1,6 @@
 import React from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity } from 'react-native';
+// import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity,ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 // Download using this:
 //npm install @react-navigation/native 
@@ -17,9 +17,12 @@ export default function LoginScreen() {
   const navigation = useNavigation(); // Initialize navigation
 
   return (
-    <View style={styles.container}>
-      {/* LOGO */}
-      <Image source={logo} style={styles.logo} />
+
+    <ScrollView style={{ backgroundColor: '#fff' }}>
+    
+      <View style={styles.container}>
+        {/* LOGO */}
+        <Image source={logo} style={styles.logo} />
 
         {/* Welcome Heading */}
         <Text style={styles.heading}>Welcome to WhatColor!</Text>
@@ -30,7 +33,7 @@ export default function LoginScreen() {
         <View style={styles.warimg}>
           <Image source={uploadicon} style={styles.Wardrobe} />
           <Text style={styles.detect}>
-            <Text style={{ fontWeight: 'bold' }}>Color Detection:</Text> 
+            <Text style={{ fontWeight: 'bold' }}>Color Detection: </Text> 
             Upload a picture and let our AI detect the main color and color family for you.
           </Text>
         </View>
@@ -39,34 +42,40 @@ export default function LoginScreen() {
         <View style={styles.warimg}>
           <Image source={match} style={styles.Wardrobe} />
           <Text style={styles.build}>
-            <Text style={{ fontWeight: 'bold' }}>Build Your Outfits:</Text> 
+            <Text style={{ fontWeight: 'bold' }}>Build Your Outfits :</Text> 
             Compare outfit items and see what matches best. 
           </Text>
         </View>
         
-      
+
+        
         <View style={styles.warimg}>
-        <Image source={savebutton} style={styles.savebutton} />
-        <Text style={styles.save}>
-          Add your favorite outfits and detections to your wardrobe. 
-        </Text>
+               
+          <Text style={styles.SaveButtonText}>Save</Text>
+      
+          <Text style={styles.save}>
+            <Text style={{ fontWeight: 'bold' }}>Save: </Text>
+            Add your favorite outfits and detections to your wardrobe. 
+          </Text>
         </View>
      
         <View style={styles.warimg}>
           <Image source={Wardrobe} style={styles.Wardrobe} /> 
           <Text style={styles.wardrobe}>
-            <Text style={{ fontWeight: 'bold' }}>Wardrobe:</Text>
+            <Text style={{ fontWeight: 'bold' }}>Wardrobe: </Text>
            Customize and view everything you’ve saved in one place
           </Text>
         </View>
 
 
-          {/* Get Started Button */}
-    <TouchableOpacity style={styles.GetStartedbutton} onPress={() => navigation.navigate('Main')}>
-  <Text style={styles.GetStartedbuttonText}>GET STARTED</Text>
-</TouchableOpacity>
+      {/* Get Started Button */}
+      <TouchableOpacity style={styles.GetStartedbutton} onPress={() => navigation.navigate('Main')}>
+        <Text style={styles.GetStartedbuttonText}>GET STARTED</Text>
+      </TouchableOpacity>
 
       </View>
+    </ScrollView>
+      
   );
 }    
 
@@ -107,26 +116,26 @@ const styles = StyleSheet.create({
     textDecorationLine:'underline',
   },
   detect:{
-    fontSize: 17,
+    fontSize: 15,
     color: '#000',
     marginBottom:20,
   },
   build:{
-    fontSize: 17,
+    fontSize: 15,
     color: '#000',
     marginBottom:20,  
   },
   save:{
-    fontSize: 17,
+    fontSize: 15,
     color: '#000',
     marginBottom:20,
     marginHorizontal:3,
   },
   wardrobe:{
-    fontSize: 17,
+    fontSize: 15,
     color: '#000',
     marginBottom:20,
-    marginHorizontal:10,
+    marginHorizontal:1,
   },
   GetStartedbutton: {
     width: '80%',

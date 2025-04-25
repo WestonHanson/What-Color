@@ -54,22 +54,88 @@ export default function ColorDetectionPage() {
     //     }, 100);
     // };
     const getClickCoordinate = (event) => {
-        setIsColorSelected(true);
+        setIsColorSelected(true); // Show loading indicator
 
         const { locationX, locationY } = event.nativeEvent;
-    
-        // Log the coordinates to see if they are accurate
-        console.log(`Clicked at: (${locationX}, ${locationY})`);
-    
-        const newCoordinates = {
+
+        // Store the raw click coordinates for visual feedback (the circle)
+        const visualCoordinates = {
             x: parseFloat(locationX.toFixed(0)),
             y: parseFloat(locationY.toFixed(0)),
         };
+        setCoordinates(visualCoordinates);
 
-        setCoordinates(newCoordinates);
-    
-        // Pass the coordinates directly to the function
-        processImageColors(newCoordinates); // Now pass coordinates directly instead of relying on state
+        // --- Coordinate Calculation for API ---
+        const displayedWidth = imageDimensions.width;
+        const displayedHeight = imageDimensions.height;
+        const originalWidth = originalImageDimensions.width;
+        const originalHeight = originalImageDimensions.height;
+
+        // Check for valid dimensions to prevent errors
+        if (!originalWidth || !originalHeight || !displayedWidth || !displayedHeight) {
+            console.error("Cannot calculate coordinates: Image dimensions not loaded or invalid.");
+            setErrorMessage("Error processing click: Image dimensions not available.");
+            setIsColorSelected(false); // Hide loading indicator
+            return; // Stop processing
+        }
+
+        // Calculate the scale factor used by 'resizeMode: contain'
+        // The image is scaled uniformly until one dimension fits the container.
+        const scaleX = displayedWidth / originalWidth;
+        const scaleY = displayedHeight / originalHeight;
+        const scale = Math.min(scaleX, scaleY); // This is the actual scale applied to the image content
+
+        // Calculate the size of the image *as rendered* within the Image component's view bounds
+        const renderedWidth = originalWidth * scale;
+        const renderedHeight = originalHeight * scale;
+
+        // Calculate the offset of the rendered image within the view bounds.
+        // This happens because 'contain' centers the image, leaving empty space (padding)
+        // if the aspect ratios of the view and the image don't match.
+        const offsetX = (displayedWidth - renderedWidth) / 2;
+        const offsetY = (displayedHeight - renderedHeight) / 2;
+
+        // Calculate the click coordinates relative to the top-left of the *rendered* image content,
+        // accounting for the padding/offset.
+        const clickXOnRendered = locationX - offsetX;
+        const clickYOnRendered = locationY - offsetY;
+
+        // Check if the click was outside the actual rendered image area (in the padding)
+        if (clickXOnRendered < 0 || clickXOnRendered > renderedWidth || clickYOnRendered < 0 || clickYOnRendered > renderedHeight) {
+            console.warn("Click was outside the rendered image bounds (in padding).");
+            setErrorMessage("Please click directly on the image.");
+            setIsColorSelected(false); // Hide loading indicator
+            // Optionally reset color data if a click in padding should clear previous results
+            // setColorData(null);
+            return; // Don't proceed if click is in padding
+        }
+
+        // Scale the click coordinates from the rendered image space back up to the original image space.
+        // The inverse of the 'scale' factor is used.
+        const finalX = clickXOnRendered / scale;
+        const finalY = clickYOnRendered / scale;
+
+        // Clamp coordinates to ensure they are within the bounds of the original image (0 to width-1, 0 to height-1)
+        // This handles potential floating point inaccuracies or edge cases.
+        const clampedX = Math.max(0, Math.min(originalWidth - 1, finalX));
+        const clampedY = Math.max(0, Math.min(originalHeight - 1, finalY));
+
+        // These are the coordinates to send to the API
+        const apiCoordinates = {
+            x: parseFloat(clampedX.toFixed(0)), // API likely expects integers
+            y: parseFloat(clampedY.toFixed(0)),
+        };
+
+        console.log(`Original Dims: ${originalWidth}x${originalHeight}`);
+        console.log(`Displayed Dims: ${displayedWidth}x${displayedHeight}`);
+        console.log(`Rendered Dims: ${renderedWidth.toFixed(2)}x${renderedHeight.toFixed(2)}`);
+        console.log(`Scale: ${scale.toFixed(4)}`);
+        console.log(`Offsets: ${offsetX.toFixed(2)}, ${offsetY.toFixed(2)}`);
+        console.log(`Clicked View Coords (visual): ${visualCoordinates.x}, ${visualCoordinates.y}`);
+        console.log(`Calculated API Coords: ${apiCoordinates.x}, ${apiCoordinates.y}`);
+
+        // Pass the correctly scaled coordinates to the API function
+        processImageColors(apiCoordinates);
     };
     
 
@@ -562,27 +628,27 @@ const styles = StyleSheet.create({
     ExColorName: {
         height: 50,
         width: '50%', 
-        borderWidth: 1,
+        borderWidth: 2,
         borderColor: '#000', 
         borderRadius: 8, 
         paddingHorizontal: 10, 
         fontSize: 16,
         color: '#000',
         marginBottom: 20,
-        marginHorizontal:20,
+        marginHorizontal:'auto',
         fontWeight: 'bold',
         },
     ExColorHex: {
         height: 50,
-        width: '50%', 
-        borderWidth: 1,
+        width: '60%', 
+        borderWidth: 2,
         borderColor: '#000', 
         borderRadius: 8, 
         paddingHorizontal: 10, 
         fontSize: 16,
         color: '#000',
         marginBottom: 200,
-        marginHorizontal:20,
+        marginHorizontal:'auto',
         fontWeight: 'bold',
         },
     
@@ -685,6 +751,10 @@ const styles = StyleSheet.create({
       cancelText: {
         fontSize: 16,
         color: '#000',
+        fontWeight:'bold',
+      },
+      infoText: {
+        marginBottom:10,
         fontWeight:'bold',
       }
       
