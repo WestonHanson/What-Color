@@ -33,7 +33,7 @@ export default function LoginScreen() {
         <View style={styles.warimg}>
           <Image source={uploadicon} style={styles.Wardrobe} />
           <Text style={styles.detect}>
-            <Text style={{ fontWeight: 'bold' }}>Color Detection:</Text> 
+            <Text style={{ fontWeight: 'bold' }}>Color Detection: </Text> 
             Upload a picture and let our AI detect the main color and color family for you.
           </Text>
         </View>
@@ -42,7 +42,7 @@ export default function LoginScreen() {
         <View style={styles.warimg}>
           <Image source={match} style={styles.Wardrobe} />
           <Text style={styles.build}>
-            <Text style={{ fontWeight: 'bold' }}>Build Your Outfits:</Text> 
+            <Text style={{ fontWeight: 'bold' }}>Build Your Outfits :</Text> 
             Compare outfit items and see what matches best. 
           </Text>
         </View>
@@ -50,21 +50,19 @@ export default function LoginScreen() {
 
         
         <View style={styles.warimg}>
-       
-            style={styles.SaveButton}
-          
-            <Text style={styles.SaveButtonText}>Save</Text>
-           
+               
+          <Text style={styles.SaveButtonText}>Save</Text>
       
-        <Text style={styles.save}>
-          Add your favorite outfits and detections to your wardrobe. 
-        </Text>
+          <Text style={styles.save}>
+            <Text style={{ fontWeight: 'bold' }}>Save: </Text>
+            Add your favorite outfits and detections to your wardrobe. 
+          </Text>
         </View>
      
         <View style={styles.warimg}>
           <Image source={Wardrobe} style={styles.Wardrobe} /> 
           <Text style={styles.wardrobe}>
-            <Text style={{ fontWeight: 'bold' }}>Wardrobe:</Text>
+            <Text style={{ fontWeight: 'bold' }}>Wardrobe: </Text>
            Customize and view everything you’ve saved in one place
           </Text>
         </View>

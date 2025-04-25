@@ -13,7 +13,7 @@ const FolderContentsScreen = ({ route }) => {
   // Calculate screen width for grid layout
   const screenWidth = Dimensions.get('window').width;
   const numColumns = 2;
-  const tileWidth = screenWidth / numColumns - 65;  // 24 for padding
+  const tileWidth = screenWidth / numColumns - 65;  // 65 for padding
 
   const Get_One_image_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-image"
   const Get_History_API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/history";
@@ -98,8 +98,6 @@ const FolderContentsScreen = ({ route }) => {
 
     } catch (err) {
       console.error('Error fetching color attributes:', err);
-      // setError(err.message);
-      // Alert.alert('Error', 'Failed to load color attributes. Please try again.');
     } finally {
       
     }
@@ -125,6 +123,15 @@ const FolderContentsScreen = ({ route }) => {
               const filename = segments.pop(); // "Shoes.jpg"
               const outfitName = segments.pop(); // "Outfits" or actual outfit name if using nested folders
               const folder = folderName;
+              let deleteFolder = null;
+
+              if(folder == "Outfits") {
+                deleteFolder = "yes";
+              } else {
+                deleteFolder = "no";
+              }
+
+              console.log("deleteFolder: ", deleteFolder);
   
               const response = await fetch("https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/delete-image", {
                 method: 'POST',
@@ -132,7 +139,7 @@ const FolderContentsScreen = ({ route }) => {
                 body: JSON.stringify({
                   email: userEmail,
                   folder: folder,
-                  delete_folder: "no",
+                  delete_folder: deleteFolder,
                   outfit_name: outfitName,
                   filename: filename,
                 }),
@@ -171,8 +178,8 @@ const FolderContentsScreen = ({ route }) => {
   
       {item.colorName && item.colorFamily && (
         <Text style={styles.dateText}>
-          <Text style={styles.NameLabel}>Name:</Text> {item.colorName} |{' '}
-          <Text style={styles.NameLabel}>Family:</Text>{item.colorFamily}
+          <Text style={styles.NameLabel}>Name: </Text>{item.colorName} |{' '}
+          <Text style={styles.NameLabel}>Family: </Text>{item.colorFamily}
         </Text>
       )}
   
@@ -279,7 +286,6 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
-
   },
   image: {
     borderRadius: 8,

@@ -111,7 +111,7 @@ export default function ColorDetectionPage() {
     formData.append('coordinates', JSON.stringify(coordinates)); // Coordinates as a JSON string
 
     try {
-      const response = await fetch(API_URL, {
+      const response = await fetch(Compare_Outfit_API_URL, {
         method: 'POST',
         body: formData, // Directly pass formData as the body
       });
