@@ -23,16 +23,32 @@ import functools
 logger = logging.getLogger()
 logger.setLevel(logging.DEBUG)
 
+# Precompile a regex to detect base64 strings (typical image binary)
+BASE64_REGEX = re.compile(r'^[A-Za-z0-9+/=]+\Z')
+
 def log_entry_exit(func):
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
         def mask_images(data):
             if isinstance(data, dict):
-                return {k: ("[IMAGE DATA OMITTED]" if k == "images" else ("[BODY DATA OMITTED]" if k == "body" else mask_images(v))) for k, v in data.items()}
+                masked = {}
+                for k, v in data.items():
+                    if k == "images":
+                        masked[k] = "[IMAGE DATA OMITTED]"
+                    elif k == "body":
+                        masked[k] = "[BODY DATA OMITTED]"
+                    else:
+                        masked[k] = mask_images(v)
+                return masked
             elif isinstance(data, list):
                 return [mask_images(item) for item in data]
             elif isinstance(data, tuple):
                 return tuple(mask_images(item) for item in data)
+            elif isinstance(data, str):
+                # If the string is long and looks like base64 data, mask it.
+                if len(data) > 200 and BASE64_REGEX.fullmatch(data.strip()):
+                    return "[BASE64 DATA OMITTED]"
+                return data
             else:
                 return data
 
@@ -172,13 +188,18 @@ def get_payload(event: Dict[str, Any]) -> Dict[str, Any]:
     for img_label, img_val in images.items():
         if not payload.get("is_file", {}).get(img_label, True) and img_val.strip():
             provided_key = payload.get("image_keys", {}).get(img_label, img_val)
-            full_s3_key = f"{user_email}/pictures/{provided_key}"
+            full_s3_key_cap = f"{user_email}/Pictures/{provided_key}"
+            full_s3_key_lower = f"{user_email}/pictures/{provided_key}"
             try:
-                image_content = load_image_from_s3(full_s3_key)
-                payload["images"][img_label] = base64.b64encode(image_content).decode("utf-8")
-                payload["image_keys"][img_label] = provided_key
-            except (ValueError, RuntimeError) as e:
-                image_errors[img_label] = f"S3 image with key '{provided_key}' could not be loaded: {e}"
+                image_content = load_image_from_s3(full_s3_key_cap)
+            except (ValueError, RuntimeError):
+                try:
+                    image_content = load_image_from_s3(full_s3_key_lower)
+                except (ValueError, RuntimeError) as e2:
+                    image_errors[img_label] = f"S3 image with key '{provided_key}' could not be loaded: {e2}"
+                    continue
+            payload["images"][img_label] = base64.b64encode(image_content).decode("utf-8")
+            payload["image_keys"][img_label] = provided_key
     for img_label, img_data in payload.get("images", {}).items():
         if payload.get("is_file", {}).get(img_label, False) and img_data.strip():
             try:
