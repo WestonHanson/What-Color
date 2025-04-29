@@ -170,7 +170,7 @@ export default function SignUpScreen() {
           
           {/* LOG IN Link */}
           <View style={styles.loginContainer}>
-              <Text style={styles.loginText}>Alread Have an Account?</Text>
+              <Text style={styles.loginText}>Already Have An Account?</Text>
               <TouchableOpacity onPress={() => navigation.navigate('Login')}>
                 <Text style={styles.loginLink}>Log In Now</Text>
               </TouchableOpacity>

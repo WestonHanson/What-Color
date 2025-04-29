@@ -104,7 +104,7 @@ export default function LoginScreen() {
           <TextInput 
             style={styles.email}
             placeholder="Email Address"
-            placeholderTextColor="#000"
+            placeholderTextColor="#808080"
             autoCapitalize="none"
             value={email}
             onChangeText={text => setEmail(text)}
@@ -115,7 +115,7 @@ export default function LoginScreen() {
             <TextInput 
               style={styles.password}
               placeholder="Password"
-              placeholderTextColor="#000"
+              placeholderTextColor="#808080"
               secureTextEntry={!passwordVisible}
               value={password}
               onChangeText={text => setPassword(text)}
