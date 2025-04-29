@@ -114,14 +114,14 @@ export default function SignUpScreen() {
           <TextInput 
             style={styles.name}
             placeholder="Full Name"
-            placeholderTextColor="#000"
+            placeholderTextColor="#808080"
             value={fullName}
             onChangeText={text => setFullName(text)}
           />
           <TextInput 
             style={styles.email}
-            placeholder="Sign Up Email Address"
-            placeholderTextColor="#000"
+            placeholder="Email Address"
+            placeholderTextColor="#808080"
             value={email}
             onChangeText={text => setEmail(text)}
           />
