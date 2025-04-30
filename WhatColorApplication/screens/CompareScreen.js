@@ -46,7 +46,7 @@ export default function ColorDetectionPage() {
 
   const Compare_Outfit_API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/compare";
   const Save_Outfit_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload";
-  const Color_Alorithm_API_URL = "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/color-algorithm";
+  const Color_Alorithm_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/color-algorithm";
 
   useEffect(() => {
     setCoordinates([]);
@@ -111,7 +111,7 @@ export default function ColorDetectionPage() {
     formData.append('coordinates', JSON.stringify(coordinates)); // Coordinates as a JSON string
 
     try {
-      const response = await fetch(Compare_Outfit_API_URL, {
+      const response = await fetch(Color_Alorithm_API_URL, {
         method: 'POST',
         body: formData, // Directly pass formData as the body
       });
