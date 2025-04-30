@@ -149,8 +149,12 @@ export default function LoginScreen() {
             >
               <View style={styles.errorMessageOverlay}>
                 <View style={styles.errorMessageContent}>
-                  <TouchableOpacity style={styles.button} onPress={() => setUserExists(true)}>
-                    <Text style={styles.errorMessageText}>{errorMessage}</Text>
+                  <Text style={styles.errorMessageText}>{errorMessage}</Text>
+                  <TouchableOpacity
+                    style={styles.closeButton}
+                    onPress={() => setUserExists(true)}
+                  >
+                  <Text style={styles.closeButtonText}>Try Again</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -237,37 +241,52 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   signupText: {
-    fontSize: 14,
+    fontSize: 16,
     color: '#000',
   },
   signupLink: {
-    fontSize: 14,
+    fontSize: 16,
     color: '#007BFF',
     fontWeight: 'bold',
     marginLeft: 5,
   },
   errorMessageOverlay: {
     flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.15)',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.15)',
   },
   errorMessageContent: {
-    margin: 20,
-    backgroundColor: 'white',
-    borderRadius: 20,
-    padding: 35,
+    width: '62%',               
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    paddingVertical: 26,        
+    paddingHorizontal: 32,      
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: {
-    width: 0,
-    height: 2, 
-    },
-    shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
     shadowRadius: 4,
     elevation: 5,
   },
   errorMessageText: {
+    fontSize: 20,               
+    fontWeight: '600',
+    color: '#333',
+    textAlign: 'center',
+    marginBottom: 16,           // space before the button
+  },
+  closeButton: {
+    backgroundColor: '#3465e9',
+    paddingVertical: 8,
+    paddingHorizontal: 24,
+    borderRadius: 20,
+    alignItems: 'center',
+    marginTop: 8,               // push it down from the text
+  },
+  closeButtonText: {
+    color: '#fff',
+    fontSize: 16,
     fontWeight: 'bold',
-  }
+  },
 });
