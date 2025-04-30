@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   errorMessageContent: {
-    width: '62%',               
+    width: '65%',               
     backgroundColor: '#fff',
     borderRadius: 12,
     paddingVertical: 26,        
@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   errorMessageText: {
-    fontSize: 20,               
+    fontSize: 17,               
     fontWeight: '600',
     color: '#333',
     textAlign: 'center',

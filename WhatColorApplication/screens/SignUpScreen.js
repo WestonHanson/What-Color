@@ -35,7 +35,7 @@ export default function SignUpScreen() {
     setIsButtonDisabled(true);
 
     if (email == '' || fullName == '' || password == ''){
-      setErrorMessage('Required feild is empty');
+      setErrorMessage('Required field is empty');
       setPasswordMatch(false);
       setIsButtonDisabled(false);
       return;
@@ -176,20 +176,23 @@ export default function SignUpScreen() {
               </TouchableOpacity>
           </View>
 
-          <Modal 
-            animationType = 'fade'
-            transparent = {true}
-            visible = {!passwordMatch}
-            onRequestClose={() => {setPasswordMatch(true);}}
-            >
-              <View style={styles.errorMessageOverlay}>
-                <View style={styles.errorMessageContent}>
-                  <TouchableOpacity style={styles.button} onPress={() => setPasswordMatch(true)}>
-                    <Text style={styles.errorMessageText}>{errorMessage}</Text>
-                  </TouchableOpacity>
-                </View>
-                
+          <Modal
+            animationType="fade"
+            transparent={true}
+            visible={!passwordMatch}
+            onRequestClose={() => setPasswordMatch(true)}
+          >
+            <View style={styles.errorMessageOverlay}>
+              <View style={styles.errorMessageContent}>
+                <Text style={styles.errorMessageText}>{errorMessage}</Text>
+                <TouchableOpacity
+                  style={styles.closeButton}
+                  onPress={() => setPasswordMatch(true)}
+                >
+                  <Text style={styles.closeButtonText}>Try Again</Text>
+                </TouchableOpacity>
               </View>
+            </View>
           </Modal>
           
         </ScrollView>
@@ -281,39 +284,53 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   loginText: {
-    fontSize: 14,
+    fontSize: 16,
     color: '#000',
   },
   loginLink: {
-    fontSize: 14,
+    fontSize: 16,
     color: '#007BFF',
     fontWeight: 'bold',
     marginLeft: 5,
   },
   errorMessageOverlay: {
     flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.15)',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.15)',
   },
   errorMessageContent: {
-    margin: 20,
-    backgroundColor: 'white',
-    borderRadius: 20,
-    padding: 35,
+    width: '65%',
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    paddingVertical: 26,
+    paddingHorizontal: 32,
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: {
-    width: 0,
-    height: 2, 
-    },
-    shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
     shadowRadius: 4,
     elevation: 5,
   },
   errorMessageText: {
-    fontWeight: 'bold',
+    fontSize: 17,
+    fontWeight: '600',
+    color: '#333',
     textAlign: 'center',
-  }
+    marginBottom: 16,
+  },
+  closeButton: {
+    backgroundColor: '#3465e9',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 20,
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  closeButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
 });
 
