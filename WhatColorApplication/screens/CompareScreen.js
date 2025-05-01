@@ -31,7 +31,7 @@ export default function ColorDetectionPage() {
   const [message, setMessage] = useState(''); // Error or success message from API
   const [coordinates, setCoordinates] = useState([]);
   const [imageLables, setImageLables] = useState([]); // Variable to set all the lables for each compared image
-  const [comparisonData, setComparisonData] = useState('');
+  const [comparisonData, setComparisonData] = useState(''); // Track state for color comparison response
 
   const [labelModalVisible, setLabelModalVisible] = useState(false);
   const [pendingImageUri, setPendingImageUri] = useState(null);
@@ -42,11 +42,15 @@ export default function ColorDetectionPage() {
   const [folders, setFolders] = useState([]);
   const [outfitName, setOutfitName] = useState('');
 
+  const [comparisonProcessing, setComparisonProcessing] = useState(false); // Set 'build' to 'building...' when using color algorithm
+  const [comparisonprocessingAlert, setComparisonprocessingAlert] = useState(false); // Tracks if processing of color algorithm failed or not
+  const [comparisonprocessingAlertMessage, setComparisonprocessingAlertMessage] = useState(''); // Sets error message of color algoithm alert
 
 
   const Compare_Outfit_API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/compare";
   const Save_Outfit_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload";
-  const Color_Alorithm_API_URL = "https://sw06mv9b6l.execute-api.us-east-1.amazonaws.com/prod/color-algorithm";
+  const Detect_color_API = 'https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/detect'; //AWS API URL for detecting colors
+  const Color_Alorithm_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/color-algorithm";
 
   useEffect(() => {
     setCoordinates([]);
@@ -57,6 +61,7 @@ export default function ColorDetectionPage() {
     setImageUriFifth(null);
     setImageES6Map(new Map());
     setComparisonData('');
+    setComparisonProcessing(false);
   }, []);
 
   // Function that gets the coordinates from where user clicks on uploaded image
@@ -82,38 +87,79 @@ export default function ColorDetectionPage() {
 
   // Function to process the selected image - sends image to API with coordinates and fetches the result
   const processImageColors = async () => {
-    if (!imageUriFirst && !imageUriFifth) {
-      setMessage('Please select an image first.');
-      return;
-    }
 
-    if (!coordinates || coordinates.length < 2) {
-      setMessage('Select colors to compare.');
-      return;
-    }
+    setComparisonProcessing(true);
 
-    const coordiatesFromMap = getFlattenedCoordinates();
-
+    const images = getAllImages();
     const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+    console.log("Images:", images);
 
-    const formData = new FormData();
+    const allHexColors = [];
 
-    // Convert image URI to a file format that fetch can accept
-    const file = {
-      uri: imageUriFirst,
-      name: 'uploaded_image.jpg', // Only define name once
-      type: 'image/jpeg', // Ensure the type is correct
-    };
+    // Detecting hex codes from each image
+    for (const [imageURI, coordinates] of images) {
+      console.log("Enter into for loop");
+  
+      const formData = new FormData();
+  
+      formData.append('image-1', {
+        uri: imageURI,
+        name: 'image.jpg',
+        type: 'image/jpeg',
+      });
+  
+      formData.append('user_email', userEmail);
+      formData.append('coordinates', JSON.stringify({
+        "image-1": coordinates
+      }));
+      console.log("Check2");
+      try {
+        console.log('Uploading for image:', imageURI);
+  
+        const response = await fetch(Detect_color_API, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'multipart/form-data',
+          },
+          body: formData,
+        });
+  
+        const data = await response.json();
+        console.log('Response for image:', imageURI, data);
+        const imageResults = data.results.images[0].detections[0];
+        console.log('Image results:', imageResults);
+        const colorName = imageResults.color_name;
+        console.log('color_name:', colorName);
+        const colorFamily = imageResults.roygbiv;
+        console.log('Color family:', colorFamily);
+  
+        const detections = data.results.images[0].detections;
+  
+        detections.forEach(det => {
+          allHexColors.push(det.hex);
+        });
+  
+      } catch (err) {
+        console.log('Error for image:', imageURI, err);
+        setComparisonprocessingAlertMessage("Some colors were not detected. Try again.");
+        setComparisonProcessing(false);
+        setComparisonprocessingAlert(true);
+      }
+    }
 
-    // Append the file, user_email, and coordinates to the form data
-    formData.append('image', file);
-    formData.append('user_email', userEmail);
-    formData.append('coordinates', JSON.stringify(coordinates)); // Coordinates as a JSON string
+    console.log("All Colors:", allHexColors);
+
+    // Using compare image algorithm
 
     try {
-      const response = await fetch(Compare_Outfit_API_URL, {
+      const response = await fetch(Color_Alorithm_API_URL, {
         method: 'POST',
-        body: formData, // Directly pass formData as the body
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          colors: allHexColors,
+        }),
       });
 
       // Check if the response is successful
@@ -121,14 +167,20 @@ export default function ColorDetectionPage() {
         const data = await response.json();
         console.log('Response:', data);
 
-        const responseData = data[0]; // Assuming the first object contains the relevant color data
-        console.log("Comparison: ", responseData.comparison);
-        setComparisonData(responseData); // Assuming you want to store comparison data in state
+        setComparisonData(data);
+        setComparisonProcessing(false);
+
       } else {
-        console.error('Error:', response.status); // Log response status for error checking
+        console.log('Error:', response.status); // Log response status for error checking
+        setComparisonprocessingAlertMessage('Something went wrong with building the outfit. Try again.');
+        setComparisonProcessing(false);
+        setComparisonprocessingAlert(true);
       }
     } catch (error) {
-      console.error('Error detecting colors:', error); // Log any error that occurs during the fetch request
+      console.log('Error detecting colors:', error); // Log any error that occurs during the fetch request
+      setComparisonprocessingAlertMessage('Something went wrong with building the outfit. Try again.');
+      setComparisonProcessing(false);
+      setComparisonprocessingAlert(true);
     }
   };
 
@@ -263,7 +315,7 @@ export default function ColorDetectionPage() {
       });
       return base64Data;
     } catch (error) {
-      console.error('Error converting image to base64:', error);
+      console.log('Error converting image to base64:', error);
     }
   };
 
@@ -586,7 +638,9 @@ export default function ColorDetectionPage() {
           <View style={styles.footer}>
             <TouchableOpacity style={styles.matchIcon} onPress={() => processImageColors()}>
               <Image source={match} style={styles.matchIcon} />
-              <Text style={styles.comparetext}>Build</Text>
+              <Text style={styles.comparetext}>
+                {comparisonProcessing ? 'Building...' : 'Build'}
+              </Text>
             </TouchableOpacity>
           </View>
 
@@ -594,15 +648,29 @@ export default function ColorDetectionPage() {
             <Text style={styles.resultsText}>RESULT</Text>
             {comparisonData && (
               <View style={styles.comparisonContainer}>
-                <Text>Analogous: {comparisonData.Analogous ? 'Yes' : 'No'}</Text>
-                <Text>Black: {comparisonData.Black ? 'Yes' : 'No'}</Text>
-                <Text>Complementary: {comparisonData.Complementary ? 'Yes' : 'No'}</Text>
-                <Text>Monochromatic: {comparisonData.Monochromatic ? 'Yes' : 'No'}</Text>
-                <Text>Triadic: {comparisonData.Triadic ? 'Yes' : 'No'}</Text>
-                <Text>White: {comparisonData.White ? 'Yes' : 'No'}</Text>
+                <Text>Color Scheme: {comparisonData.color_scheme}</Text>
+                <Text>Confidence: {Math.round(comparisonData.confidence * 100)}%</Text>
+                <Text>Matches: {comparisonData.matches ? 'Yes' : 'No'}</Text>
+                <Text>Reasons: {comparisonData.reasons}</Text>
               </View>
             )}
           </View>
+
+          {/* Color Algorithm Error Message */}
+          <Modal
+            animationType="fade"
+            transparent={true}
+            visible={comparisonprocessingAlert}
+            onRequestClose={() => setComparisonprocessingAlertMessage('')}
+          >
+            <View style={styles.modalOverlay}>
+              <View style={styles.modalView}>
+                <TouchableOpacity style={styles.button} onPress={() => setComparisonprocessingAlert(false)}>
+                  <Text>{comparisonprocessingAlertMessage}</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </Modal>
 
           <TouchableOpacity
             style={styles.SaveButton}
