@@ -37,7 +37,7 @@ export default function LoginScreen() {
 
     if (email == '' || password == '') {
       setUserExists(false);
-      setErrorMessage("Required fields empty!");
+      setErrorMessage("Required field is empty");
       setIsLoginButtonDisabled(false);
       return;
     }
