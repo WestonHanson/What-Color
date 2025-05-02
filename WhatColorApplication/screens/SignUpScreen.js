@@ -7,7 +7,7 @@ import axios from 'axios';
 //npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons react-native-async-storage/async-storage
 //npm install @react-navigation/stack
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import logo from '../assets/wclogo.png';
+import logo from '../assets/wc-icon.png';
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
 
 export default function SignUpScreen() {
@@ -109,6 +109,7 @@ export default function SignUpScreen() {
 
           {/* SIGNUP Heading */}
           <Text style={styles.heading}>Sign Up</Text>
+          <Text style={styles.subheading}>Enter your details below to get started</Text>
 
           {/* Email Input */}
           <TextInput 
@@ -210,22 +211,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   logo: {
-    width: 200, 
-    height: 200, 
-    marginBottom: 5,
+    width: 75, 
+    height: 75, 
+    marginBottom: 24,
   },
   heading: {
-    fontSize: 24,
+    fontSize: 32,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 30,
+    marginBottom: 10,
+  },
+  subheading: {
+    fontSize: 16,
+    color: '#808080',
+    marginBottom: 50,
   },
   name: {
     height: 50,
     width: '90%', 
     borderWidth: 1,
     borderColor: '#000', 
-    borderRadius: 8, 
+    borderRadius: 10, 
     paddingHorizontal: 10, 
     fontSize: 16,
     color: '#000',
@@ -236,7 +242,7 @@ const styles = StyleSheet.create({
     width: '90%', 
     borderWidth: 1,
     borderColor: '#000', 
-    borderRadius: 8, 
+    borderRadius: 10, 
     paddingHorizontal: 10, 
     fontSize: 16,
     color: '#000',
@@ -249,7 +255,7 @@ const styles = StyleSheet.create({
     width: '90%',
     borderWidth: 1,
     borderColor: '#000',
-    borderRadius: 8,
+    borderRadius: 10,
     paddingHorizontal: 10,
     marginBottom: 20,
   },
@@ -264,13 +270,14 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   signupbutton: {
-    width: '30%',
+    width: '90%',
     height: 50,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: '#000',
-    borderRadius: 5,
+    borderRadius: 10,
     marginBottom: 20,
+    marginTop: 10,
   },
   signupbuttonText: {
     color: '#fff',
@@ -293,6 +300,8 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginLeft: 5,
   },
+
+  // Error message modal styles
   errorMessageOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.15)',

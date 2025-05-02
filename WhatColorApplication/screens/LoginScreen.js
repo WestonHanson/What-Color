@@ -8,7 +8,7 @@ import * as SecureStore from 'expo-secure-store'; // For secure password and ema
 //npm install @react-navigation/native 
 //npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons react-native-async-storage/async-storage
 //npm install @react-navigation/stack
-import logo from '../assets/wclogo.png'; 
+import logo from '../assets/wc-icon.png'; 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 export default function LoginScreen() {
@@ -98,7 +98,8 @@ export default function LoginScreen() {
           <Image source={logo} style={styles.logo} />
 
           {/* Login Heading */}
-          <Text style={styles.heading}>Welcome to WhatColor!</Text>
+          <Text style={styles.heading}>Welcome Back!</Text>
+          <Text style={styles.subheading}>Login to your existent account </Text>
 
           {/* Email Input */}
           <TextInput 
@@ -126,7 +127,7 @@ export default function LoginScreen() {
           </View>
 
           {/* Login Button */}
-          <TouchableOpacity style={styles.button} onPress={getAPIFunction}>
+          <TouchableOpacity style={styles.loginbutton} onPress={getAPIFunction}>
             <Text style={styles.buttonText}>
               {isLoginButtonDisabled? 'LOGGING IN ...' : 'LOGIN'}</Text>
           </TouchableOpacity>
@@ -175,22 +176,28 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   logo: {
-    width: 200, 
-    height: 200, 
-    marginBottom: 40,
+    width: 75, 
+    height: 75, 
+    marginBottom: 24,
   },
   heading: {
-    fontSize: 24,
+    fontSize: 32,
     fontWeight: 'bold',
     color: '#000',
+    marginBottom: 10,
+  },
+  subheading: {
+    fontSize: 16,
+    color: '#808080',
     marginBottom: 50,
   },
+
   email: {
     height: 50,
     width: '90%', 
     borderWidth: 1,
     borderColor: '#000', 
-    borderRadius: 8, 
+    borderRadius: 10, 
     paddingHorizontal: 10, 
     fontSize: 16,
     color: '#000',
@@ -219,20 +226,24 @@ const styles = StyleSheet.create({
     width: '90%',
     borderWidth: 1,
     borderColor: '#000',
-    borderRadius: 8,
+    borderRadius: 10,
     paddingHorizontal: 10,
+    marginBottom: 24,
+  },
+  loginbutton: {
+    width: '90%',
+    height: 50,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#000',
+    borderRadius: 10,
     marginBottom: 20,
+    marginTop: 10,
   },
   buttonText: {
-    color: '#fff', 
+    color: '#fff',
     fontSize: 16,
     fontWeight: 'bold',
-    borderColor: '#000',
-    borderWidth: 8,
-    paddingHorizontal: 10,
-    borderRadius: 5,
-    backgroundColor: '#000',
-    marginBottom: 30,
   },
   signupContainer: {
     marginTop: 20,
@@ -246,7 +257,7 @@ const styles = StyleSheet.create({
   },
   signupLink: {
     fontSize: 16,
-    color: '#007BFF',
+    color: '#3465e9',
     fontWeight: 'bold',
     marginLeft: 5,
   },
@@ -259,7 +270,7 @@ const styles = StyleSheet.create({
   errorMessageContent: {
     width: '65%',               
     backgroundColor: '#fff',
-    borderRadius: 12,
+    borderRadius: 10,
     paddingVertical: 26,        
     paddingHorizontal: 32,      
     alignItems: 'center',
