@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
   },
   signupLink: {
     fontSize: 16,
-    color: '#3465e9',
+    color: '#007BFF',
     fontWeight: 'bold',
     marginLeft: 5,
   },
