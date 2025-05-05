@@ -1,3 +1,4 @@
+
 # File: color_detector/lambda/main.py
 
 import json

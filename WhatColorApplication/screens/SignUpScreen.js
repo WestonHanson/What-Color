@@ -7,7 +7,7 @@ import axios from 'axios';
 //npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons react-native-async-storage/async-storage
 //npm install @react-navigation/stack
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import logo from '../assets/wclogo.png';
+import logo from '../assets/wc-icon.png';
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
 
 export default function SignUpScreen() {
@@ -35,7 +35,7 @@ export default function SignUpScreen() {
     setIsButtonDisabled(true);
 
     if (email == '' || fullName == '' || password == ''){
-      setErrorMessage('Required feild is empty');
+      setErrorMessage('Required field is empty');
       setPasswordMatch(false);
       setIsButtonDisabled(false);
       return;
@@ -109,19 +109,20 @@ export default function SignUpScreen() {
 
           {/* SIGNUP Heading */}
           <Text style={styles.heading}>Sign Up</Text>
+          <Text style={styles.subheading}>Enter your details below to get started</Text>
 
           {/* Email Input */}
           <TextInput 
             style={styles.name}
             placeholder="Full Name"
-            placeholderTextColor="#000"
+            placeholderTextColor="#808080"
             value={fullName}
             onChangeText={text => setFullName(text)}
           />
           <TextInput 
             style={styles.email}
-            placeholder="Sign Up Email Address"
-            placeholderTextColor="#000"
+            placeholder="Email Address"
+            placeholderTextColor="#808080"
             value={email}
             onChangeText={text => setEmail(text)}
           />
@@ -170,26 +171,29 @@ export default function SignUpScreen() {
           
           {/* LOG IN Link */}
           <View style={styles.loginContainer}>
-              <Text style={styles.loginText}>Alread Have an Account?</Text>
+              <Text style={styles.loginText}>Already Have An Account?</Text>
               <TouchableOpacity onPress={() => navigation.navigate('Login')}>
                 <Text style={styles.loginLink}>Log In Now</Text>
               </TouchableOpacity>
           </View>
 
-          <Modal 
-            animationType = 'fade'
-            transparent = {true}
-            visible = {!passwordMatch}
-            onRequestClose={() => {setPasswordMatch(true);}}
-            >
-              <View style={styles.errorMessageOverlay}>
-                <View style={styles.errorMessageContent}>
-                  <TouchableOpacity style={styles.button} onPress={() => setPasswordMatch(true)}>
-                    <Text style={styles.errorMessageText}>{errorMessage}</Text>
-                  </TouchableOpacity>
-                </View>
-                
+          <Modal
+            animationType="fade"
+            transparent={true}
+            visible={!passwordMatch}
+            onRequestClose={() => setPasswordMatch(true)}
+          >
+            <View style={styles.errorMessageOverlay}>
+              <View style={styles.errorMessageContent}>
+                <Text style={styles.errorMessageText}>{errorMessage}</Text>
+                <TouchableOpacity
+                  style={styles.closeButton}
+                  onPress={() => setPasswordMatch(true)}
+                >
+                  <Text style={styles.closeButtonText}>Try Again</Text>
+                </TouchableOpacity>
               </View>
+            </View>
           </Modal>
           
         </ScrollView>
@@ -207,22 +211,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   logo: {
-    width: 200, 
-    height: 200, 
-    marginBottom: 5,
+    width: 75, 
+    height: 75, 
+    marginBottom: 24,
   },
   heading: {
-    fontSize: 24,
+    fontSize: 32,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 30,
+    marginBottom: 10,
+  },
+  subheading: {
+    fontSize: 16,
+    color: '#808080',
+    marginBottom: 50,
   },
   name: {
     height: 50,
     width: '90%', 
     borderWidth: 1,
     borderColor: '#000', 
-    borderRadius: 8, 
+    borderRadius: 10, 
     paddingHorizontal: 10, 
     fontSize: 16,
     color: '#000',
@@ -233,7 +242,7 @@ const styles = StyleSheet.create({
     width: '90%', 
     borderWidth: 1,
     borderColor: '#000', 
-    borderRadius: 8, 
+    borderRadius: 10, 
     paddingHorizontal: 10, 
     fontSize: 16,
     color: '#000',
@@ -246,7 +255,7 @@ const styles = StyleSheet.create({
     width: '90%',
     borderWidth: 1,
     borderColor: '#000',
-    borderRadius: 8,
+    borderRadius: 10,
     paddingHorizontal: 10,
     marginBottom: 20,
   },
@@ -261,13 +270,14 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   signupbutton: {
-    width: '30%',
+    width: '90%',
     height: 50,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: '#000',
-    borderRadius: 5,
+    borderRadius: 10,
     marginBottom: 20,
+    marginTop: 10,
   },
   signupbuttonText: {
     color: '#fff',
@@ -281,39 +291,55 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   loginText: {
-    fontSize: 14,
+    fontSize: 16,
     color: '#000',
   },
   loginLink: {
-    fontSize: 14,
+    fontSize: 16,
     color: '#007BFF',
     fontWeight: 'bold',
     marginLeft: 5,
   },
+
+  // Error message modal styles
   errorMessageOverlay: {
     flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.15)',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.15)',
   },
   errorMessageContent: {
-    margin: 20,
-    backgroundColor: 'white',
-    borderRadius: 20,
-    padding: 35,
+    width: '65%',
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    paddingVertical: 26,
+    paddingHorizontal: 32,
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: {
-    width: 0,
-    height: 2, 
-    },
-    shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
     shadowRadius: 4,
     elevation: 5,
   },
   errorMessageText: {
-    fontWeight: 'bold',
+    fontSize: 17,
+    fontWeight: '600',
+    color: '#333',
     textAlign: 'center',
-  }
+    marginBottom: 16,
+  },
+  closeButton: {
+    backgroundColor: '#3465e9',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 20,
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  closeButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
 });
 

@@ -9,6 +9,7 @@ const FolderContentsScreen = ({ route }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
+  // const [outfits]
 
   // Calculate screen width for grid layout
   const screenWidth = Dimensions.get('window').width;
@@ -48,20 +49,52 @@ const FolderContentsScreen = ({ route }) => {
       // setImages(data.files || []);
       // console.log("Images:", images);
 
-      const parsedImages = (data.files || []).map((img) => {
-        const fileName = img.key.split('/').pop(); // e.g. "rosybrown:Violet.jpg"
-        const baseName = fileName.replace(/\.(jpg|jpeg|png|gif)$/i, ''); // remove extension
-        const [colorName, colorFamily] = baseName.includes(':') ? baseName.split(':') : [null, null];
-  
-        return {
-          ...img,
-          colorName,
-          colorFamily,
-        };
-      });
+      if (folderName == "Outfits"){
+        const groupedByFolder = {};
 
-      setImages(parsedImages);
-      console.log("Parsed images:", parsedImages);
+        (data.files || []).forEach((img) => {
+          const segments = img.key.split('/');
+          const folderAboveFile = segments[segments.length - 2]; // One folder above filename
+          const fileName = segments[segments.length - 1];
+          const baseName = fileName.replace(/\.(jpg|jpeg|png|gif)$/i, '');
+          const [colorName, colorFamily] = baseName.includes(':') ? baseName.split(':') : [null, null];
+
+          const parsedImg = {
+            ...img,
+            colorName,
+            colorFamily,
+          };
+
+          if (!groupedByFolder[folderAboveFile]) {
+            groupedByFolder[folderAboveFile] = [];
+          }
+          groupedByFolder[folderAboveFile].push(parsedImg);
+        });
+
+        // Convert to an array of folder groups
+        const groupedImages = Object.entries(groupedByFolder).map(([folder, images]) => ({
+          folder,
+          images,
+        }));
+
+        setImages(groupedImages);
+        console.log("Grouped Images:", groupedImages);
+      } else {
+        const parsedImages = (data.files || []).map((img) => {
+          const fileName = img.key.split('/').pop(); // e.g. "rosybrown:Violet.jpg"
+          const baseName = fileName.replace(/\.(jpg|jpeg|png|gif)$/i, ''); // remove extension
+          const [colorName, colorFamily] = baseName.includes(':') ? baseName.split(':') : [null, null];
+    
+          return {
+            ...img,
+            colorName,
+            colorFamily,
+          };
+        });
+  
+        setImages(parsedImages);
+        console.log("Parsed images:", parsedImages);
+      }
 
       // const colorAttributes = await fetchColorAttributes();
       // console.log("Color attributes:", colorAttributes);
@@ -228,19 +261,42 @@ const FolderContentsScreen = ({ route }) => {
     <SafeAreaView style={styles.container}>
       <Text style={styles.header}><Image source={Wardrobe} style={styles.Wardrobe} /> My {folderName} </Text>
       
-      <FlatList
-        data={images}
-        renderItem={renderImageItem}
-        keyExtractor={(item) => item.key}
-        numColumns={numColumns}
-        contentContainerStyle={styles.list}
-        showsVerticalScrollIndicator={false}
-        initialNumToRender={6}
-        maxToRenderPerBatch={8}
-        windowSize={11}
-        onRefresh={fetchOutfitImages}
-        refreshing={loading}
-      />
+      {folderName === "Outfits" ? (
+        // FlatList if user is in Outfits folder (Adds outfit name before outfits)
+        <FlatList
+          data={images}
+          keyExtractor={(item) => item.folder}
+          renderItem={({ item }) => (
+            <View style={styles.groupContainer}>
+              <Text style={styles.groupHeader}>{item.folder}</Text>
+              <FlatList
+                data={item.images}
+                keyExtractor={(img) => img.key}
+                renderItem={renderImageItem}
+                horizontal
+                showsHorizontalScrollIndicator={false}
+              />
+            </View>
+          )}
+          contentContainerStyle={styles.list}
+          showsVerticalScrollIndicator={false}
+        />
+      ) : (
+        // FlatList if user is not in Outfits folder
+        <FlatList
+          data={images}
+          renderItem={renderImageItem}
+          keyExtractor={(item) => item.key}
+          numColumns={numColumns}
+          contentContainerStyle={styles.list}
+          showsVerticalScrollIndicator={false}
+          initialNumToRender={6}
+          maxToRenderPerBatch={8}
+          windowSize={11}
+          onRefresh={fetchOutfitImages}
+          refreshing={loading}
+        />
+      )}
 
       {selectedImage && (
         <View style={styles.modalContainer}>
@@ -286,6 +342,16 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
+  },
+  groupContainer: {
+    marginBottom: 20,
+  },
+  groupHeader: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginLeft: 12,
+    marginBottom: 8,
+    color: '#333',
   },
   image: {
     borderRadius: 8,

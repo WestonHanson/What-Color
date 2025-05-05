@@ -21,6 +21,7 @@ export default function ColorDetectionPage() {
     const [coordinates, setCoordinates] = useState({ x: 0, y: 0 }); // Coordinate variable that will be sent to API
     const [colorData, setColorData] = useState(null)
     const [imageDimensions, setImageDimensions] = useState({ width: 300, height: 300 })
+    const [originalImageDimensions, setOriginalImageDimensions] = useState({ width: 0, height: 0 }); // Dimensions of the ORIGINAL image file
     const [saveButtonDisabled, setSaveButtonDisabled] = useState(false); // Track state for clicking on image
     const [isColorSelected, setIsColorSelected] = useState(false);
     const [folderModalVisible, setFolderModalVisible] = useState(false);
@@ -322,20 +323,53 @@ export default function ColorDetectionPage() {
         }
     }, [colorData]);
 
-    useEffect(() => {
-        setColorData(null);
-        setCoordinates({ x: 0, y: 0 });
+    // useEffect(() => {
+    //     setColorData(null);
+    //     setCoordinates({ x: 0, y: 0 });
     
-        Image.getSize(imageURI, (width, height) => {
-            let new_width = 300;
-            let new_height = Math.round(height * (new_width / width));
-            console.log(new_width);
-            console.log(new_height);
-            setImageDimensions({ width: new_width, height: new_height });
-        }, (error) => {
-            console.error('Error getting image dimensions:', error);
-        });
-    }, [imageURI]); // Dependency array ensures it updates if the URI changes
+    //     Image.getSize(imageURI, (width, height) => {
+    //         let new_width = 300;
+    //         let new_height = Math.round(height * (new_width / width));
+    //         console.log(new_width);
+    //         console.log(new_height);
+    //         setImageDimensions({ width: new_width, height: new_height });
+    //     }, (error) => {
+    //         console.error('Error getting image dimensions:', error);
+    //     });
+    // }, [imageURI]); // Dependency array ensures it updates if the URI changes
+
+    useEffect(() => {
+        setColorData(null); // Reset color data when image changes
+        setCoordinates({ x: 0, y: 0 }); // Reset coordinates when image changes
+        setErrorMessage(''); // Clear errors when image changes
+
+        if (imageURI) {
+            Image.getSize(imageURI, (width, height) => {
+                console.log(`Original image dimensions: ${width}x${height}`);
+                setOriginalImageDimensions({ width, height }); // Store original dimensions
+
+                // Calculate display dimensions based on a fixed width (e.g., 300)
+                // while maintaining aspect ratio.
+                const displayWidth = 300; // Your desired display width
+                const aspectRatio = height / width;
+                const displayHeight = Math.round(displayWidth * aspectRatio);
+
+                console.log(`Calculated display dimensions: ${displayWidth}x${displayHeight}`);
+                setImageDimensions({ width: displayWidth, height: displayHeight }); // Set display dimensions
+
+            }, (error) => {
+                console.error('Error getting image dimensions:', error);
+                setErrorMessage('Could not load image dimensions.');
+                // Set fallback dimensions if getSize fails
+                setOriginalImageDimensions({ width: 0, height: 0 });
+                setImageDimensions({ width: 300, height: 300 });
+            });
+        } else {
+            // Reset dimensions if imageURI becomes null/undefined
+            setOriginalImageDimensions({ width: 0, height: 0 });
+            setImageDimensions({ width: 300, height: 300 }); // Reset to default display size
+        }
+    }, [imageURI]); // Dependency array ensures it runs when imageURI changes
 
     return (
         <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">

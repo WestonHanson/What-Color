@@ -4,8 +4,25 @@
     "slug": "WhatColorApplication",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "icon": "./assets/wc-splash-light.png",
+    "userInterfaceStyle": "automatic",
+    "plugins": [
+      "expo-system-ui",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/wc-splash-light.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff",
+          "dark": {
+            "backgroundColor": "#000000",
+            "image": "./assets/wc-icon-dark.png"
+          }
+          
+        }
+      ],
+      "expo-secure-store"
+      ],
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
@@ -16,17 +33,27 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.yourname.whatcolorapplication",
+      "package": "com.whatcolor.whatcolorapplication",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-secure-store"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "8b5cbfcc-33ac-4b9f-bdff-a0b38f0a451b"
+      }
+    }
   }
 }
