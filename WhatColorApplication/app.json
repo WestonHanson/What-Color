@@ -16,17 +16,27 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.yourname.whatcolorapplication",
+      "package": "com.whatcolor.whatcolorapplication",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-secure-store"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "8b5cbfcc-33ac-4b9f-bdff-a0b38f0a451b"
+      }
+    }
   }
 }
