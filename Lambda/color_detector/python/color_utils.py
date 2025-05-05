@@ -1,3 +1,4 @@
+
 # File: color_detector/python/color_utils.py
 
 import colorsys
@@ -5,7 +6,12 @@ from typing import Tuple, Dict, List, Any, Optional
 from PIL import Image
 import webcolors
 from itertools import combinations
+import math
 from collections import Counter
+
+BLACK_THRESHOLD = 50
+WHITE_THRESHOLD = 180
+GRAY_CHROMA_THRESHOLD = 10
 
 def get_exact_color_name(rgb_tuple: Tuple[int, int, int]) -> Optional[str]:
     try:
@@ -28,45 +34,67 @@ def get_closest_color_name(rgb_tuple: Tuple[int, int, int]) -> str:
 def rgb_to_hex(rgb_tuple: Tuple[int, int, int]) -> str:
     return webcolors.rgb_to_hex(rgb_tuple)
 
+def classify_basic_shade(rgb_tuple: Tuple[int, int, int]) -> Optional[str]:
+    r, g, b = rgb_tuple
+    max_c = max(r, g, b)
+    min_c = min(r, g, b)
+    chroma = max_c - min_c
+    brightness = (r + g + b) / 3
+
+    if chroma <= GRAY_CHROMA_THRESHOLD:
+        if brightness <= BLACK_THRESHOLD:
+            return "black"
+        elif brightness >= WHITE_THRESHOLD:
+            return "white"
+        else:
+            return "gray"
+    return None
+
+def perceptual_color_distance(c1: Tuple[int, int, int], c2: Tuple[int, int, int]) -> float:
+    rmean = (c1[0] + c2[0]) // 2
+    r = c1[0] - c2[0]
+    g = c1[1] - c2[1]
+    b = c1[2] - c2[2]
+    return math.sqrt(((512 + rmean) * r ** 2) >> 8 + 4 * g ** 2 + ((767 - rmean) * b ** 2) >> 8)
+
 def get_closest_roygbiv_color(rgb_tuple: Tuple[int, int, int]) -> str:
     r, g, b = rgb_tuple
-    # Define thresholds for leeway:
-    # black_threshold: maximum value for each channel to be considered black
-    # white_threshold: minimum value for each channel to be considered white
-    # gray_tolerance: maximum difference between channels to be considered gray
-    black_threshold = 30
-    white_threshold = 225
-    gray_tolerance = 15
+    h, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
 
-    if r <= black_threshold and g <= black_threshold and b <= black_threshold:
-        return "black"
-    elif r >= white_threshold and g >= white_threshold and b >= white_threshold:
-        return "white"
-    elif max(r, g, b) - min(r, g, b) <= gray_tolerance:
+    if s < 0.1 or v < 0.1:
         return "gray"
-    roygbiv_colors = {
-        "Red": (255, 0, 0),
-        "Orange": (255, 165, 0),
-        "Yellow": (255, 255, 0),
-        "Green": (0, 128, 0),
-        "Blue": (0, 0, 255),
-        "Indigo": (75, 0, 130),
-        "Violet": (238, 130, 238)
-    }
-    min_distance = float('inf')
-    closest_color = None
-    for color_name, ref_rgb in roygbiv_colors.items():
-        distance = sum((c1 - c2) ** 2 for c1, c2 in zip(rgb_tuple, ref_rgb))
-        if distance < min_distance:
-            min_distance = distance
-            closest_color = color_name
-    return closest_color
+
+    hue_deg = h * 360
+
+    if 345 <= hue_deg or hue_deg < 15:
+        return "Red"
+    elif 15 <= hue_deg < 45:
+        return "Orange"
+    elif 45 <= hue_deg < 70:
+        return "Yellow"
+    elif 70 <= hue_deg < 170:
+        return "Green"
+    elif 170 <= hue_deg < 255:
+        return "Blue"
+    elif 255 <= hue_deg < 290:
+        return "Indigo"
+    elif 290 <= hue_deg < 345:
+        return "Violet"
+    else:
+        return "gray"
 
 def get_palette_color_info(rgb_tuple: Tuple[int, int, int]) -> Dict[str, Any]:
-    exact_name = get_exact_color_name(rgb_tuple)
-    closest_name = get_closest_color_name(rgb_tuple)
-    color_name = exact_name if exact_name else closest_name
-    roygbiv_color = get_closest_roygbiv_color(rgb_tuple)
+    basic_shade = classify_basic_shade(rgb_tuple)
+
+    if basic_shade:
+        color_name = basic_shade
+        roygbiv_color = basic_shade
+    else:
+        exact_name = get_exact_color_name(rgb_tuple)
+        closest_name = get_closest_color_name(rgb_tuple)
+        color_name = exact_name if exact_name else closest_name
+        roygbiv_color = get_closest_roygbiv_color(rgb_tuple)
+
     return {
         "color_name": color_name,
         "roygbiv": roygbiv_color,
@@ -111,35 +139,38 @@ def get_monochromatic_palette(rgb_tuple: Tuple[int, int, int]) -> List[Dict[str,
     rgb_lighter = get_adjusted_value(rgb_tuple, 0.2)
     return [get_palette_color_info(rgb_darker), get_palette_color_info(rgb_tuple), get_palette_color_info(rgb_lighter)]
 
-def detect_color(image: Image.Image, x: int, y: int) -> Dict[str, Any]:
+# Detect the most frequent (dominant) color in a neighborhood of pixels
+def detect_color(image: Image.Image, x: float, y: float, radius: int = 10) -> Dict[str, Any]:
     width, height = image.size
+    x = int(round(x))
+    y = int(round(y))
+
     if x < 0 or x >= width or y < 0 or y >= height:
         raise ValueError(f"Coordinate ({x}, {y}) is out of image bounds.")
-    radius = 10
+
     pixels = []
     for i in range(max(0, x - radius), min(width, x + radius + 1)):
         for j in range(max(0, y - radius), min(height, y + radius + 1)):
-            if (i - x) ** 2 + (j - y) ** 2 <= radius * radius:
-                pixel = image.getpixel((i, j))
-                if isinstance(pixel, int):
-                    rgb_tuple = (pixel, pixel, pixel)
-                elif isinstance(pixel, tuple):
-                    rgb_tuple = pixel[:3]
-                else:
-                    rgb_tuple = (pixel, pixel, pixel)
-                pixels.append(rgb_tuple)
+            pixel = image.getpixel((i, j))
+            if isinstance(pixel, int):
+                rgb_tuple = (pixel, pixel, pixel)
+            elif isinstance(pixel, tuple):
+                rgb_tuple = pixel[:3]
+            else:
+                rgb_tuple = (pixel, pixel, pixel)
+            pixels.append(rgb_tuple)
+
     if not pixels:
         raise ValueError(f"No pixels found in the specified radius at coordinate ({x}, {y}).")
-    dominant_color = Counter(pixels).most_common(1)[0][0]
-    base_info = get_palette_color_info(dominant_color)
-    palettes = {
-        "triadic-palette": get_triadic_palette(dominant_color),
-        "analogous-palette": get_analogous_palette(dominant_color),
-        "complementary-palette": get_complementary_palette(dominant_color),
-        "monochromatic-palette": get_monochromatic_palette(dominant_color)
-    }
-    base_info.update(palettes)
-    return base_info
+
+    # Find the most frequent color (dominant color)
+    color_counts = Counter(pixels)
+    dominant_color = color_counts.most_common(1)[0][0]
+
+    # Get the name and family of the dominant color
+    color_info = get_palette_color_info(dominant_color)
+
+    return color_info
 
 def compare_colors(color1: Dict[str, Any], color2: Dict[str, Any]) -> Dict[str, Any]:
     rgb1 = color1['rgb']
@@ -154,26 +185,10 @@ def compare_colors(color1: Dict[str, Any], color2: Dict[str, Any]) -> Dict[str, 
     is_analogous = abs(hsv1[0] - hsv2[0]) < (30/360.0) or abs(hsv1[0] - hsv2[0] + 1) < (30/360.0)
     is_monochromatic = abs(hsv1[0] - hsv2[0]) < 0.01
     comparison = {}
-    if is_complementary:
-        comparison['complementary'] = True
-        comparison['complementary-palette'] = get_complementary_palette(tuple(rgb1))
-    else:
-        comparison['complementary'] = False
-    if is_triadic:
-        comparison['triadic'] = True
-        comparison['triadic-palette'] = get_triadic_palette(tuple(rgb1))
-    else:
-        comparison['triadic'] = False
-    if is_analogous:
-        comparison['analogous'] = True
-        comparison['analogous-palette'] = get_analogous_palette(tuple(rgb1))
-    else:
-        comparison['analogous'] = False
-    if is_monochromatic:
-        comparison['monochromatic'] = True
-        comparison['monochromatic-palette'] = get_monochromatic_palette(tuple(rgb1))
-    else:
-        comparison['monochromatic'] = False
+    comparison['complementary'] = is_complementary
+    comparison['triadic'] = is_triadic
+    comparison['analogous'] = is_analogous
+    comparison['monochromatic'] = is_monochromatic
     comparison['black'] = color1['hex'].lower() == "#000000" or color2['hex'].lower() == "#000000"
     comparison['white'] = color1['hex'].lower() == "#ffffff" or color2['hex'].lower() == "#ffffff"
     return comparison
