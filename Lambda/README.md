@@ -1,376 +1,159 @@
-## S3 IMAGE RETRIEVAL
+# Color Detector API
 
-When using S3 retrieval, the client sends a JSON payload containing a `user_email` (a string), an `s3_key` (a string referring to the image file stored in the S3 bucket under the "pictures" folder), and `coordinates` (an array of up to ten coordinate objects for detect colors, and up to five for compare colors, each with numeric x and y values). The output is a JSON object with a `statusCode` and a `body` containing the results.
+## Overview
 
-### Example for detecting colors (POST to `/detect-colors`):
+The Color Detector API is a serverless application that processes images either uploaded directly or referenced from S3. It offers three main endpoints:
 
-**Request:**
+- `/detect`: Detects the color(s) at one or more coordinates in an image.
+- `/compare`: Compares detected colors from multiple coordinates and determines color relationships.
+- `/history`: Retrieves a user's history of color detections and comparisons.
+
+The API is built using AWS Lambda (Python) and Amazon API Gateway. The Lambda functions use Pillow for image processing, and a suite of utility functions defined in `color_utils.py` for color detection and comparisons.
+
+## Prerequisites
+
+- AWS account with appropriate IAM permissions
+- Python 3.13
+- AWS CDK installed and bootstrapped
+- Required packages: `Pillow`, `webcolors`
+- An existing S3 bucket (referenced using the `S3_BUCKET` environment variable)
+- Postman
+
+## Endpoints
+
+### 1. POST `/detect`
+
+Detects color information (RGB, HEX, name, palettes) at specified coordinates.
+
+**URL**:  
+`https://s7165uehng.execute-api.us-east-1.amazonaws.com/prod/detect`
+
+**Request Format**:  
+`multipart/form-data`
+
+- `user_email`: Email address (required)
+- `coordinates`: JSON object mapping image keys to arrays of coordinates  
+  e.g. `{ "image-1": [{ "x": 100, "y": 150 }] }`
+- `image-1`, `image-2`, etc.: Either a file upload or a string representing an S3 key
+
+**Response Example**:
 
 ```json
 {
-  "user_email": "user@example.com",
-  "s3_key": "sample.jpg",
-  "coordinates": [
-    {
-      "x": 200,
-      "y": 600
-    },
-    {
-      "x": 400,
-      "y": 600
-    },
-    {
-      "x": 700,
-      "y": 600
-    }
-  ]
+  "action": "detect",
+  "user_email": "example@example.com",
+  "request_id": "...",
+  "timestamp": "...",
+  "results": {
+    "images": [
+      {
+        "image_label": "image-1",
+        "image_key": "shirts.jpg",
+        "detections": [
+          {
+            "color-label": "image-1-color-1",
+            "coordinate": { "x": 100, "y": 150 },
+            "rgb": [123, 45, 67],
+            "hex": "#7b2d43",
+            "color_name": "dark red",
+            "roygbiv": "Red",
+            "triadic-palette": [...],
+            "analogous-palette": [...],
+            "complementary-palette": [...],
+            "monochromatic-palette": [...]
+          }
+        ]
+      }
+    ]
+  }
 }
 ```
 
-**Response:**
+### 2. POST `/compare`
+
+Compares detected colors across coordinates and optionally across multiple images.
+
+**URL**:  
+`https://s7165uehng.execute-api.us-east-1.amazonaws.com/prod/compare`
+
+**Request Format**:  
+Same as `/detect`
+
+**Response Example**:
 
 ```json
 {
-  "statusCode": 200,
-  "body": [
-    {
-      "label": "Color-1",
-      "coordinate": {
-        "x": 200,
-        "y": 600
-      },
-      "rgb": [
-        28,
-        35,
-        63
-      ],
-      "hex": "#1c233f",
-      "color_name": "midnightblue"
-    },
-    {
-      "label": "Color-2",
-      "coordinate": {
-        "x": 400,
-        "y": 600
-      },
-      "rgb": [
-        223,
-        236,
-        253
-      ],
-      "hex": "#dfecfd",
-      "color_name": "lavender"
-    },
-    {
-      "label": "Color-3",
-      "coordinate": {
-        "x": 700,
-        "y": 600
-      },
-      "rgb": [
-        165,
-        179,
-        206
-      ],
-      "hex": "#a5b3ce",
-      "color_name": "lightsteelblue"
-    }
-  ]
-}
-```
-
-### Example for comparing colors (POST to `/compare-colors`):
-
-**Request:**
-
-```json
-{
-  "user_email": "user@example.com",
-  "s3_key": "sample.jpg",
-  "coordinates": [
-    {
-      "x": 200,
-      "y": 600
-    },
-    {
-      "x": 400,
-      "y": 600
-    },
-    {
-      "x": 700,
-      "y": 600
-    }
-  ]
-}
-```
-
-**Response:**
-
-```json
-{
-  "statusCode": 200,
-  "body": [
-    {
-      "detected_colors": [
-        {
-          "label": "Color-1",
-          "coordinate": {
-            "x": 200,
-            "y": 600
-          },
-          "rgb": [
-            28,
-            35,
-            63
-          ],
-          "hex": "#1c233f",
-          "color_name": "midnightblue"
-        },
-        {
-          "label": "Color-2",
-          "coordinate": {
-            "x": 400,
-            "y": 600
-          },
-          "rgb": [
-            223,
-            236,
-            253
-          ],
-          "hex": "#dfecfd",
-          "color_name": "lavender"
-        },
-        {
-          "label": "Color-3",
-          "coordinate": {
-            "x": 700,
-            "y": 600
-          },
-          "rgb": [
-            165,
-            179,
-            206
-          ],
-          "hex": "#a5b3ce",
-          "color_name": "lightsteelblue"
-        }
-      ],
-      "comparisons": {
-        "color1-color2": {
-          "Complementary": false,
-          "Triadic": false,
-          "Analogous": true,
-          "Monochromatic": false,
-          "Black": false,
-          "White": false
-        },
-        "color1-color3": {
-          "Complementary": false,
-          "Triadic": false,
-          "Analogous": true,
-          "Monochromatic": false,
-          "Black": false,
-          "White": false
-        },
-        "color2-color3": {
-          "Complementary": false,
-          "Triadic": false,
-          "Analogous": true,
-          "Monochromatic": false,
-          "Black": false,
-          "White": false
+  "action": "compare",
+  "user_email": "example@example.com",
+  "request_id": "...",
+  "timestamp": "...",
+  "results": {
+    "images": [...],
+    "comparisons": [
+      {
+        "pair": "image-1-color-1-image-2-color-1",
+        "first_color": { ... },
+        "second_color": { ... },
+        "comparison": {
+          "complementary": true,
+          "triadic": false,
+          "analogous": false,
+          "monochromatic": false,
+          "black": false,
+          "white": false
         }
       }
-    }
-  ]
+    ]
+  }
 }
 ```
 
----
+### 3. POST `/history`
 
-## IMAGE UPLOAD (MULTIPART/FORM-DATA)
+Retrieves all color detection and comparison entries for a given user.
 
-When uploading an image, the client submits a multipart/form-data POST request with two parts. The `coordinates` field is a JSON string containing an array of up to ten coordinate objects for detect colors and up to five coordinate objects for compare colors (each with numeric x and y values), and the `image` field contains the binary data of the image (for example, the raw contents of `sample.jpg`). The response is the same as for S3 retrieval.
+**URL**:  
+`https://s7165uehng.execute-api.us-east-1.amazonaws.com/prod/history`
 
-### Example for detecting colors (POST to `/detect-colors`):
+**Request Format**:  
+`multipart/form-data`
 
-**Request (multipart/form-data represented as JSON for clarity):**
+- `user_email`: Email address
 
-```json
-{
-  "coordinates": [
-    {
-      "x": 10,
-      "y": 20
-    },
-    {
-      "x": 30,
-      "y": 40
-    },
-    {
-      "x": 50,
-      "y": 60
-    }
-  ],
-  "image": "binary contents of sample.jpg"
-}
-```
-
-**Response:**
+**Response Example**:
 
 ```json
 {
-  "statusCode": 200,
-  "body": [
-    {
-      "label": "Color-1",
-      "coordinate": {
-        "x": 10,
-        "y": 20
-      },
-      "rgb": [
-        255,
-        0,
-        0
-      ],
-      "hex": "#ff0000",
-      "color_name": "red"
-    },
-    {
-      "label": "Color-2",
-      "coordinate": {
-        "x": 30,
-        "y": 40
-      },
-      "rgb": [
-        0,
-        255,
-        0
-      ],
-      "hex": "#00ff00",
-      "color_name": "green"
-    },
-    {
-      "label": "Color-3",
-      "coordinate": {
-        "x": 50,
-        "y": 60
-      },
-      "rgb": [
-        0,
-        0,
-        255
-      ],
-      "hex": "#0000ff",
-      "color_name": "blue"
-    }
-  ]
-}
-```
-
-### Example for comparing colors (POST to `/compare-colors`):
-
-**Request (multipart/form-data represented as JSON for clarity):**
-
-```json
-{
-  "coordinates": [
-    {
-      "x": 10,
-      "y": 20
-    },
-    {
-      "x": 30,
-      "y": 40
-    },
-    {
-      "x": 50,
-      "y": 60
-    }
-  ],
-  "image": "binary contents of sample.jpg"
-}
-```
-
-
-**Response:**
-
-```json
-{
-  "statusCode": 200,
-  "body": [
-    {
-      "detected_colors": [
-        {
-          "label": "Color-1",
-          "coordinate": {
-            "x": 10,
-            "y": 20
-          },
-          "rgb": [
-            255,
-            0,
-            0
-          ],
-          "hex": "#ff0000",
-          "color_name": "red"
-        },
-        {
-          "label": "Color-2",
-          "coordinate": {
-            "x": 30,
-            "y": 40
-          },
-          "rgb": [
-            0,
-            255,
-            0
-          ],
-          "hex": "#00ff00",
-          "color_name": "green"
-        },
-        {
-          "label": "Color-3",
-          "coordinate": {
-            "x": 50,
-            "y": 60
-          },
-          "rgb": [
-            0,
-            0,
-            255
-          ],
-          "hex": "#0000ff",
-          "color_name": "blue"
-        }
-      ],
-      "comparisons": {
-        "color1-color2": {
-          "Complementary": false,
-          "Triadic": true,
-          "Analogous": false,
-          "Monochromatic": false,
-          "Black": false,
-          "White": false
-        },
-        "color1-color3": {
-          "Complementary": true,
-          "Triadic": false,
-          "Analogous": false,
-          "Monochromatic": false,
-          "Black": false,
-          "White": false
-        },
-        "color2-color3": {
-          "Complementary": false,
-          "Triadic": false,
-          "Analogous": true,
-          "Monochromatic": false,
-          "Black": false,
-          "White": false
-        }
+  "action": "history",
+  "user_email": "example@example.com",
+  "request_id": "...",
+  "timestamp": "...",
+  "results": {
+    "history": [
+      {
+        "user_email": "example@example.com",
+        "color_id": "...",
+        "request_id": "...",
+        "timestamp": "...",
+        "image_key": "shirts.jpg",
+        ...
       }
-    }
-  ]
+    ]
+  }
 }
 ```
+
+## Features
+
+- Accepts mixed uploads (file + S3 key)
+- Image validation and error handling
+- Color naming (CSS3-based), HEX, RGB
+- Color harmony classification: complementary, triadic, analogous, monochromatic
+- ROYGBIV classification
+- DynamoDB storage and history retrieval
+
+## Testing
+
+Postman collection: `Postman/test-5/Color Detector API Tests.postman_collection.json`  
+Run the tests with a valid `user_email` and image files.
+
