@@ -83,9 +83,9 @@ export default function DrawerContent({ navigation }) {
 
       <TouchableOpacity
         style={styles.menuItem}
-        onPress={() => navigation.navigate('Welcome')} // Navigate to Folder
+        onPress={() => navigation.navigate('Pin')} // Navigate to Folder
       >
-        <Text style={styles.menuText}>Welcome</Text>
+        <Text style={styles.menuText}>Pin</Text>
       </TouchableOpacity>
 
 {/* Just a sec I am working on the welcome page.*/}

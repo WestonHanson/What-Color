@@ -143,7 +143,7 @@ const FolderContentsScreen = ({ route }) => {
   const handleDelete = (key) => {
     Alert.alert(
       'Delete',
-      'Are you sure you want to delete this image?',
+      'Are you sure you want to delete this image? This will remove it from every Wardrobe.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -224,10 +224,49 @@ const FolderContentsScreen = ({ route }) => {
         <Text style={styles.deleteButtonText}>Delete</Text>
       </TouchableOpacity>
     </View>
-
+  
   
 
   );
+
+
+      {/* Render Outfits new code */}
+      const renderOutfitItem = ({ item }) => (
+        <View style={styles.outfitContainer}>
+          <Text style={styles.outfitTitle}>{item.outfitName}</Text>
+      
+          <View style={styles.imageRow}>
+            {item.images.map((img, index) => (
+              <View key={index} style={styles.imageSlot}>
+                <Image
+                  source={{ uri: img.url }}
+                  style={styles.outfitImage}
+                  resizeMode="cover"
+                />
+                <Text style={styles.imageLabel}>Image {index + 1}</Text>
+              </View>
+            ))}
+          </View>
+      
+          <View style={styles.resultRow}>
+            <Text style={styles.matchLabel}>Match:</Text>
+            <Text style={styles.matchResult}>
+              {item.comparison?.matches ? '✔️' : '❌'}
+            </Text>
+          </View>
+      
+          <TouchableOpacity
+            onPress={() => handleDelete(item.outfitName)}
+            style={styles.deleteButton}
+          >
+            <Text style={styles.deleteButtonText}>Delete</Text>
+          </TouchableOpacity>
+        </View>
+      );
+      
+
+
+   {/* Render Outfits new code */}
 
   if (loading) {
     return (
