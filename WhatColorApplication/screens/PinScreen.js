@@ -9,6 +9,34 @@ export default function PinScreen() {
 
     const [pin, setpin] = useState(''); // Initialize email variable
 
+    const PIN_API = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/pin";
+
+    const sendPin = async () => {
+      console.log("pin:", pin);
+      try {
+        const requestData = {
+          pin: pin
+        };
+        console.log('body: ', requestData);
+        const response = await fetch(PIN_API, {
+            method: 'POST',
+            headers: {
+            'Content-Type': 'multipart/form-data',
+            },
+            body: JSON.stringify(requestData),
+        });
+        const text = await response.text();
+        console.log('Data:', text);
+        if (text == "yes"){
+          navigation.navigate("Login");
+        } else {
+          console.log('Pin is incorrect');
+        }
+      } catch (error) {
+        console.error('Error detecting colors:', error);
+      }
+    };
+
     return (
         <View style={styles.container}>
         {/* LOGO */}
@@ -23,7 +51,9 @@ export default function PinScreen() {
             onChangeText={text => setpin(text)}
           />
 
-    <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+    <TouchableOpacity onPress={() => {
+                                sendPin();
+                            }}>
         <Text style={styles.EnterText}>Enter</Text>
           </TouchableOpacity>
 
