@@ -11,6 +11,7 @@ import DrawerContent from './components/DrawerContent'; // Custom drawer content
 import FolderScreen from './screens/FolderScreen';
 import ColorDetectionScreen from './screens/ColorDetectionScreen';
 import FolderContentsScreen from './screens/FolderContentsScreen';
+import PinScreen from './screens/PinScreen';
 
 
 const Stack = createStackNavigator();
@@ -33,10 +34,12 @@ export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator>
+        <Stack.Screen name="Pin" component={PinScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Sign Up" component={SignUpScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: true }} />
+        <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }} />
         <Stack.Screen name="FolderContents" component={FolderContentsScreen} />
+
         {/* Replace HomepageScreen with DrawerNavigator */}
         <Stack.Screen
           name="Main"

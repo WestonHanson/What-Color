@@ -648,10 +648,29 @@ export default function ColorDetectionPage() {
             <Text style={styles.resultsText}>RESULT</Text>
             {comparisonData && (
               <View style={styles.comparisonContainer}>
-                <Text>Color Scheme: {comparisonData.color_scheme}</Text>
-                <Text>Confidence: {Math.round(comparisonData.confidence * 100)}%</Text>
-                <Text>Matches: {comparisonData.matches ? 'Yes' : 'No'}</Text>
-                <Text>Reasons: {comparisonData.reasons}</Text>
+                <Text>
+  <Text style={{ fontWeight: 'bold' }}>Color Scheme: </Text>
+  {comparisonData.color_scheme}
+</Text>
+<Text>
+  <Text style={{ fontWeight: 'bold' }}>Confidence: </Text>
+  {Math.round(comparisonData.confidence * 100)}%
+</Text>
+<Text>
+  <Text style={{ fontWeight: 'bold' }}>Matches: </Text>
+  {comparisonData.matches ? 'Yes' : 'No'}
+</Text>
+<Text>
+  <Text style={{ fontWeight: 'bold' }}>Reasons: </Text>
+  {comparisonData.reasons}
+</Text>
+<Text>
+<Text style={{ fontWeight: 'bold' }}>Verdict: </Text>
+  {comparisonData.verdict}
+</Text>
+
+
+
               </View>
             )}
           </View>
@@ -881,31 +900,34 @@ resetButtonContainer: {
       marginVertical: 5,
   },
   resultBox: {
-      backgroundColor: '#f1f1f1',
-      justifyContent: 'center',
-      alignItems: 'center',
-      borderRadius: 15,
-      borderWidth: 1,
-      borderColor: '#ccc',
-      position: 'relative',
-      top: -10,
-      width: 300,
-      minHeight: 150,
-      alignSelf: 'center', 
-      marginTop:50,
-      padding: 10,
-      marginBottom: 30,
+    backgroundColor: '#f1f1f1',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    position: 'relative',
+    top: -10,
+    width: 300,
+    minHeight: 150,
+    alignSelf: 'center', 
+    marginTop:50,
+    padding: 10,
+    marginBottom: 30,
+    borderColor: '#000',
+    borderRadius: 8,
+    borderWidth: 1,
   },
   comparisonContainer: {
       justifyContent: 'center',
       
   },
   resultsText: {
-      fontSize: 16,
-      color: '#000',
-      textAlign: 'center',
-      marginBottom: 110,
-      fontWeight:'bold',
+    fontSize: 16,
+    color: '#000',
+    textAlign: 'center',
+    marginBottom: 10,
+    fontWeight:'bold',
       
   },
   footer: {
