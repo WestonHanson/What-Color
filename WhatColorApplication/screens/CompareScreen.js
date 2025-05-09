@@ -9,6 +9,9 @@ import logo from '../assets/wclogo.png';
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
 import * as FileSystem from 'expo-file-system';
 
+import { useIsFocused } from '@react-navigation/native';
+
+
 import match from '../assets/match.jpg'; // Path to match icon
 
 export default function ColorDetectionPage() {
@@ -41,28 +44,50 @@ export default function ColorDetectionPage() {
   const [folderModalVisible, setFolderModalVisible] = useState(false);
   const [folders, setFolders] = useState([]);
   const [outfitName, setOutfitName] = useState('');
+  const [savingOutfit, setSavingOutfit] = useState(false); // Track state for saving button
+  const [savingOutfitsAlert, setSavingOutfitsAlert] = useState(false); // Track state for saving button alert in case the saving outfit fails
+  const [imageSavedMessage, setImageSavedMessage] = useState(''); // Track error message for saving button alert
 
   const [comparisonProcessing, setComparisonProcessing] = useState(false); // Set 'build' to 'building...' when using color algorithm
   const [comparisonprocessingAlert, setComparisonprocessingAlert] = useState(false); // Tracks if processing of color algorithm failed or not
   const [comparisonprocessingAlertMessage, setComparisonprocessingAlertMessage] = useState(''); // Sets error message of color algoithm alert
-
 
   const Compare_Outfit_API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/compare";
   const Save_Outfit_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload";
   const Detect_color_API = 'https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/detect'; //AWS API URL for detecting colors
   const Color_Alorithm_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/color-algorithm";
 
+  const isFocused = useIsFocused();
+
   useEffect(() => {
-    setCoordinates([]);
-    // setImageUriFirst(null);
-    // setImageUriSecond(null);
-    setImageUriThird(null);
-    setImageUriFourth(null);
-    setImageUriFifth(null);
-    setImageES6Map(new Map());
-    setComparisonData('');
-    setComparisonProcessing(false);
-  }, []);
+    if (isFocused) {
+      // Reset states when screen comes into focus
+      setCoordinates([]);
+      setImageUriFirst(null);
+      setImageUriSecond(null);
+      setImageUriThird(null);
+      setImageUriFourth(null);
+      setImageUriFifth(null);
+      setImageES6Map(new Map());
+      setComparisonData('');
+      setComparisonProcessing(false);
+      setSavingOutfit(false);
+      setImageLabelMap(new Map());
+    }
+  }, [isFocused]);
+
+  // useEffect(() => {
+  //   setCoordinates([]);
+  //   setImageUriFirst(null);
+  //   setImageUriSecond(null);
+  //   setImageUriThird(null);
+  //   setImageUriFourth(null);
+  //   setImageUriFifth(null);
+  //   setImageES6Map(new Map());
+  //   setComparisonData('');
+  //   setComparisonProcessing(false);
+  //   setSavingOutfit(false);
+  // }, []);
 
   // Function that gets the coordinates from where user clicks on uploaded image
   const getClickCoordinate = (event, imageURL) => {
@@ -294,17 +319,22 @@ export default function ColorDetectionPage() {
       if (response.ok) {
         console.log(`Upload successful! File saved as ${responseData.filename}`);
         setImageSavedMessage('Image saved correctly!');
-        setSaveImageModal(true);
+        // setSavingOutfitsAlert(true);
         setIsButtonDisabled(false);
       } else {
         console.log(`Upload failed: ${responseData.message || responseData.error}`);
         setImageSavedMessage('Image did not save. Please try again or use a differnt image!');
         setIsButtonDisabled(false);
+        // setSavingOutfitsAlert(true);
       }
     } catch (error) {
-      setImageSavedMessage('Image did not save. Did you click on the image?');
+      setImageSavedMessage('Image did not save. Try and build the outfit first and try again.');
       setIsButtonDisabled(false);
       console.log(`Error: ${error.message}`);
+      // setSavingOutfitsAlert(true);
+    } finally {
+      setSavingOutfit(false);
+      setSavingOutfitsAlert(true);
     }
   };
 
@@ -648,10 +678,29 @@ export default function ColorDetectionPage() {
             <Text style={styles.resultsText}>RESULT</Text>
             {comparisonData && (
               <View style={styles.comparisonContainer}>
-                <Text>Color Scheme: {comparisonData.color_scheme}</Text>
-                <Text>Confidence: {Math.round(comparisonData.confidence * 100)}%</Text>
-                <Text>Matches: {comparisonData.matches ? 'Yes' : 'No'}</Text>
-                <Text>Reasons: {comparisonData.reasons}</Text>
+                <Text>
+                <Text style={{ fontWeight: 'bold' }}>Color Scheme: </Text>
+                {comparisonData.color_scheme}
+              </Text>
+              <Text>
+                <Text style={{ fontWeight: 'bold' }}>Confidence: </Text>
+                {Math.round(comparisonData.confidence * 100)}%
+              </Text>
+              <Text>
+                <Text style={{ fontWeight: 'bold' }}>Matches: </Text>
+                {comparisonData.matches ? 'Yes' : 'No'}
+              </Text>
+              <Text>
+                <Text style={{ fontWeight: 'bold' }}>Reasons: </Text>
+                {comparisonData.reasons}
+              </Text>
+              <Text>
+              <Text style={{ fontWeight: 'bold' }}>Verdict: </Text>
+                {comparisonData.verdict}
+              </Text>
+
+
+
               </View>
             )}
           </View>
@@ -674,10 +723,32 @@ export default function ColorDetectionPage() {
 
           <TouchableOpacity
             style={styles.SaveButton}
-            onPress={() => setFolderModalVisible(true)}
+            onPress={() => {
+              setFolderModalVisible(true); 
+              setSavingOutfit(true);
+              }
+            }
           >
-            <Text style={styles.SaveButtonText}>Save</Text>
+            <Text style={styles.SaveButtonText}>
+              {savingOutfit ? 'Saving...' : 'Save'}
+            </Text>
           </TouchableOpacity>
+
+          {/* Saving Button Error Message */}
+          <Modal
+            animationType="fade"
+            transparent={true}
+            visible={savingOutfitsAlert}
+            onRequestClose={() => setImageSavedMessage('')}
+          >
+            <View style={styles.modalOverlay}>
+              <View style={styles.modalView}>
+                <TouchableOpacity style={styles.button} onPress={() => setSavingOutfitsAlert(false)}>
+                  <Text>{imageSavedMessage}</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </Modal>
 
           <Modal visible={folderModalVisible} transparent animationType="slide">
             <View style={styles.modalOverlay}>
@@ -881,31 +952,34 @@ resetButtonContainer: {
       marginVertical: 5,
   },
   resultBox: {
-      backgroundColor: '#f1f1f1',
-      justifyContent: 'center',
-      alignItems: 'center',
-      borderRadius: 15,
-      borderWidth: 1,
-      borderColor: '#ccc',
-      position: 'relative',
-      top: -10,
-      width: 300,
-      minHeight: 150,
-      alignSelf: 'center', 
-      marginTop:50,
-      padding: 10,
-      marginBottom: 30,
+    backgroundColor: '#f1f1f1',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    position: 'relative',
+    top: -10,
+    width: 300,
+    minHeight: 150,
+    alignSelf: 'center', 
+    marginTop:50,
+    padding: 10,
+    marginBottom: 30,
+    borderColor: '#000',
+    borderRadius: 8,
+    borderWidth: 1,
   },
   comparisonContainer: {
       justifyContent: 'center',
       
   },
   resultsText: {
-      fontSize: 16,
-      color: '#000',
-      textAlign: 'center',
-      marginBottom: 110,
-      fontWeight:'bold',
+    fontSize: 16,
+    color: '#000',
+    textAlign: 'center',
+    marginBottom: 10,
+    fontWeight:'bold',
       
   },
   footer: {

@@ -4,11 +4,12 @@ import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Modal, Keyb
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 import axios from 'axios';
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
+
 // Download using this:
 //npm install @react-navigation/native 
 //npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons react-native-async-storage/async-storage
 //npm install @react-navigation/stack
-import logo from '../assets/wc-icon.png'; 
+import logo from '../assets/wclogo.png'; 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 export default function LoginScreen() {
@@ -98,8 +99,8 @@ export default function LoginScreen() {
           <Image source={logo} style={styles.logo} />
 
           {/* Login Heading */}
-          <Text style={styles.heading}>Welcome Back!</Text>
-          <Text style={styles.subheading}>Login to your existent account </Text>
+          <Text style={styles.heading}>Welcome To WhatColor!</Text>
+          
 
           {/* Email Input */}
           <TextInput 
@@ -113,14 +114,17 @@ export default function LoginScreen() {
 
           {/* Password Input */}
           <View style={styles.inputContainer}>
-            <TextInput 
-              style={styles.password}
-              placeholder="Password"
-              placeholderTextColor="#808080"
-              secureTextEntry={!passwordVisible}
-              value={password}
-              onChangeText={text => setPassword(text)}
-            />
+          <TextInput 
+            style={styles.password}
+            placeholder="Password"
+            placeholderTextColor="#808080"
+            secureTextEntry={!passwordVisible}
+            value={password}
+            onChangeText={text => setPassword(text)}
+            returnKeyType="done"
+            onSubmitEditing={getAPIFunction}
+          />
+
             <TouchableOpacity onPress={() => setPasswordVisible(!passwordVisible)}>
               <Icon name={passwordVisible ? 'eye-off' : 'eye'} size={24} color="#808080" />
             </TouchableOpacity>
@@ -176,20 +180,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   logo: {
-    width: 75, 
-    height: 75, 
-    marginBottom: 24,
+    width: 200, 
+    height: 200, 
+    marginBottom: 40,
   },
   heading: {
-    fontSize: 32,
+    fontSize: 22,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 10,
-  },
-  subheading: {
-    fontSize: 16,
-    color: '#808080',
-    marginBottom: 50,
+    marginBottom: 30,
   },
 
   email: {
