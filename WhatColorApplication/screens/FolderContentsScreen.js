@@ -11,7 +11,6 @@ const FolderContentsScreen = ({ route }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
-  const [reloadPage, setReloadPage] = useState(false); // State to reload page
   // const [outfits]
 
   // Calculate screen width for grid layout
@@ -143,10 +142,14 @@ const FolderContentsScreen = ({ route }) => {
     return new Date(dateString).toLocaleDateString();
   };
 
-  const handleDelete = (key) => {
+  const handleDelete = (key, isOutfitFolder) => {
+    const deleteMessage = isOutfitFolder
+      ? 'Are you sure you want to delete this entire outfit? This will remove all images in this outfit.'
+      : 'Are you sure you want to delete this image? This will remove it from the whole Wardrobe.';
+
     Alert.alert(
       'Delete',
-      'Are you sure you want to delete this image? This will remove it from every Wardrobe.',
+      deleteMessage,
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -155,19 +158,28 @@ const FolderContentsScreen = ({ route }) => {
           onPress: async () => {
             try {
               const userEmail = await SecureStore.getItemAsync('mySecretKey1');
-              const segments = key.split('/'); // ["demo@gmail.com", "Outfits", "Shoes.jpg"]
-              const filename = segments.pop(); // "Shoes.jpg"
-              const outfitName = segments.pop(); // "Outfits" or actual outfit name if using nested folders
-              const folder = folderName;
+              let filename = null;
+              let outfitName = null;
+              let folder = null;
+              let segments = null;
               let deleteFolder = null;
 
-              console.log("Outfit Name: ", outfitName);
+              console.log("Key:", key);
 
-              if(folder == "Outfits") {
+              if(folderName == "Outfits") {
+                filename = '';
+                outfitName = key; // "Outfits" or actual outfit name if using nested folders
+                folder = folderName;
                 deleteFolder = "yes";
               } else {
+                segments = key.split('/'); // ["demo@gmail.com", "Outfits", "Shoes.jpg"]
+                filename = segments.pop(); // "Shoes.jpg"
+                outfitName = segments.pop(); // "Outfits" or actual outfit name if using nested folders
+                folder = folderName;
                 deleteFolder = "no";
               }
+
+              console.log("Outfit Name: ", outfitName);
 
               console.log("deleteFolder: ", deleteFolder);
   
@@ -201,12 +213,7 @@ const FolderContentsScreen = ({ route }) => {
     );
   };
 
-  // useEffect(() => {
-  //   setReloadPage(!reloadPage);
-  // }, [reloadPage]);
-  
-
-  const renderImageItem = ({ item }) => (
+  const renderImageItem = (item, isOutfitFolder) => (
     <View style={styles.imageContainer}>
       <TouchableOpacity onPress={() => setSelectedImage(item)}>
         <Image
@@ -228,56 +235,51 @@ const FolderContentsScreen = ({ route }) => {
       )}
   
       {/* Delete Button */}
-      <TouchableOpacity
-        onPress={() => handleDelete(item.key)}
-        style={styles.deleteButton}
-      >
-        <Text style={styles.deleteButtonText}>Delete</Text>
-      </TouchableOpacity>
+      {!isOutfitFolder && (
+        <TouchableOpacity
+          onPress={() => handleDelete(item.key, false)}
+          style={styles.deleteButton}
+        >
+          <Text style={styles.deleteButtonText}>Delete</Text>
+        </TouchableOpacity>
+      )}
     </View>
-  
-  
 
   );
 
 
-      {/* Render Outfits new code */}
-      const renderOutfitItem = ({ item }) => (
-        <View style={styles.outfitContainer}>
-          <Text style={styles.outfitTitle}>{item.outfitName}</Text>
-      
-          <View style={styles.imageRow}>
-            {item.images.map((img, index) => (
-              <View key={index} style={styles.imageSlot}>
-                <Image
-                  source={{ uri: img.url }}
-                  style={styles.outfitImage}
-                  resizeMode="cover"
-                />
-                <Text style={styles.imageLabel}>Image {index + 1}</Text>
-              </View>
-            ))}
-          </View>
-      
-          <View style={styles.resultRow}>
-            <Text style={styles.matchLabel}>Match:</Text>
-            <Text style={styles.matchResult}>
-              {item.comparison?.matches ? '✔️' : '❌'}
-            </Text>
-          </View>
-      
-          <TouchableOpacity
-            onPress={() => handleDelete(item.outfitName)}
-            style={styles.deleteButton}
-          >
-            <Text style={styles.deleteButtonText}>Delete</Text>
-          </TouchableOpacity>
-        </View>
-      );
-      
+  {/* Render Outfits new code */}
+  const renderOutfitItem = (item) => (
+    <View style={styles.imageContainer}>
+      <TouchableOpacity onPress={() => setSelectedImage(item)}>
+        <Image
+          source={{ uri: item.images[0].url }} // Display the first image as the preview of the outfit
+          style={[styles.image, { width: tileWidth * 1.3, height: tileWidth * 1.3 }]}
+          resizeMode="cover"
+        />
+      </TouchableOpacity>
+  
+      <Text style={styles.dateText}>
+        {formatDate(item.images[0].lastModified)}
+      </Text>
+  
+      {item.images[0].colorName && item.images[0].colorFamily && (
+        <Text style={styles.dateText}>
+          <Text style={styles.NameLabel}>Name: </Text>{item.images[0].colorName} |{' '}
+          <Text style={styles.NameLabel}>Family: </Text>{item.images[0].colorFamily}
+        </Text>
+      )}
+  
+      {/* Delete Button for entire outfit */}
+      <TouchableOpacity
+        onPress={() => handleDelete(item.images[0], true)} // Pass the outfit name (folder) to delete
+        style={styles.deleteButton}
+      >
+        <Text style={styles.deleteButtonText}>Delete Outfit</Text>
+      </TouchableOpacity>
+    </View>
+  );
 
-
-   {/* Render Outfits new code */}
 
   if (loading) {
     return (
@@ -322,10 +324,16 @@ const FolderContentsScreen = ({ route }) => {
               <FlatList
                 data={item.images}
                 keyExtractor={(img) => img.key}
-                renderItem={renderImageItem}
+                renderItem={({ item }) => renderImageItem(item, true)}
                 horizontal
                 showsHorizontalScrollIndicator={false}
               />
+              <TouchableOpacity
+                onPress={() => handleDelete(item.folder, true)}
+                style={styles.deleteButton}
+              >
+                <Text style={styles.deleteButtonText}>Delete</Text>
+              </TouchableOpacity>
             </View>
           )}
           contentContainerStyle={styles.list}
@@ -335,7 +343,7 @@ const FolderContentsScreen = ({ route }) => {
         // FlatList if user is not in Outfits folder
         <FlatList
           data={images}
-          renderItem={renderImageItem}
+          renderItem={({ item }) => renderImageItem(item, false)}
           keyExtractor={(item) => item.key}
           numColumns={numColumns}
           contentContainerStyle={styles.list}
