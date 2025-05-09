@@ -228,11 +228,18 @@ const FolderContentsScreen = ({ route }) => {
       </Text>
   
       {item.colorName && item.colorFamily && (
-        <Text style={styles.dateText}>
-          <Text style={styles.NameLabel}>Name: </Text>{item.colorName} |{' '}
-          <Text style={styles.NameLabel}>Family: </Text>{item.colorFamily}
-        </Text>
+        <View style={{ maxWidth: tileWidth * 1.4 }}>
+          <Text style={styles.dateText}>
+            <Text style={styles.NameLabel}>Name: </Text>
+            {item.colorName || 'N/A'}
+          </Text>
+          <Text style={styles.dateText}>
+            <Text style={styles.FamilyLabel}>Family: </Text>
+            {item.colorFamily || 'N/A'}
+          </Text>
+        </View>
       )}
+
   
       {/* Delete Button */}
       {!isOutfitFolder && (
@@ -482,19 +489,25 @@ const styles = StyleSheet.create({
     color: "#000",
     fontWeight:"bold",
   },
+  FamilyLabel: {
+    width: 20,
+    height: 20,
+    color: "#000",
+    fontWeight:"bold",
+    marginBottom: 50,
+  },
   deleteButton: {
     backgroundColor: '#000',
     padding: 6,
     borderRadius: 6,
     marginHorizontal: 8,
-    marginBottom: 8,
+    marginBottom: 10,
     alignItems: 'center',
   },
   deleteButtonText: {
     color: '#fff',
     fontWeight: '600',
   },
- 
 });
 
 export default FolderContentsScreen;

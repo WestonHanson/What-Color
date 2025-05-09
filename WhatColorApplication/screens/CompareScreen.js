@@ -9,6 +9,9 @@ import logo from '../assets/wclogo.png';
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
 import * as FileSystem from 'expo-file-system';
 
+import { useIsFocused } from '@react-navigation/native';
+
+
 import match from '../assets/match.jpg'; // Path to match icon
 
 export default function ColorDetectionPage() {
@@ -54,18 +57,37 @@ export default function ColorDetectionPage() {
   const Detect_color_API = 'https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/detect'; //AWS API URL for detecting colors
   const Color_Alorithm_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/color-algorithm";
 
+  const isFocused = useIsFocused();
+
   useEffect(() => {
-    setCoordinates([]);
-    setImageUriFirst(null);
-    setImageUriSecond(null);
-    setImageUriThird(null);
-    setImageUriFourth(null);
-    setImageUriFifth(null);
-    setImageES6Map(new Map());
-    setComparisonData('');
-    setComparisonProcessing(false);
-    setSavingOutfit(false);
-  }, []);
+    if (isFocused) {
+      // Reset states when screen comes into focus
+      setCoordinates([]);
+      setImageUriFirst(null);
+      setImageUriSecond(null);
+      setImageUriThird(null);
+      setImageUriFourth(null);
+      setImageUriFifth(null);
+      setImageES6Map(new Map());
+      setComparisonData('');
+      setComparisonProcessing(false);
+      setSavingOutfit(false);
+      setImageLabelMap(new Map());
+    }
+  }, [isFocused]);
+
+  // useEffect(() => {
+  //   setCoordinates([]);
+  //   setImageUriFirst(null);
+  //   setImageUriSecond(null);
+  //   setImageUriThird(null);
+  //   setImageUriFourth(null);
+  //   setImageUriFifth(null);
+  //   setImageES6Map(new Map());
+  //   setComparisonData('');
+  //   setComparisonProcessing(false);
+  //   setSavingOutfit(false);
+  // }, []);
 
   // Function that gets the coordinates from where user clicks on uploaded image
   const getClickCoordinate = (event, imageURL) => {

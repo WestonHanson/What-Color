@@ -38,7 +38,7 @@ export default function PinScreen() {
     };
 
     return (
-        <View style={styles.container}>
+      <View style={styles.container}>
         {/* LOGO */}
         <Image source={logo} style={styles.logo} />
 
@@ -51,28 +51,13 @@ export default function PinScreen() {
             onChangeText={text => setpin(text)}
           />
 
-    <TouchableOpacity onPress={() => {
-                                sendPin();
-                            }}>
-        <Text style={styles.EnterText}>Enter</Text>
-          </TouchableOpacity>
+        <TouchableOpacity onPress={() => {sendPin();}}>
+          <Text style={styles.EnterText}>Enter</Text>
+        </TouchableOpacity>
 
-
-
-        <View style={styles.PinContainer}>
-            <Text style={styles.LoginText}>Already have an account?</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-              <Text style={styles.LoginLink}>Login In Now</Text>
-            </TouchableOpacity>
-          </View>
-            </View>
-            
-
-
-            
+      </View>       
 );
 }
-
 
 const styles = StyleSheet.create({
     container: {
