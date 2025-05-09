@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image, FlatList, StyleSheet, Dimensions, ActivityIndicator, TouchableOpacity, SafeAreaView, Alert } from 'react-native';
 import Wardrobe from '../assets/Wardrobe.png'; // Path to folder icon
+import { useNavigation } from "@react-navigation/native";
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
 
 const FolderContentsScreen = ({ route }) => {
   const { folderName } = route.params;
+  const navigation = useNavigation();
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -191,7 +193,7 @@ const FolderContentsScreen = ({ route }) => {
               console.error('Error deleting image:', err);
               Alert.alert('Error', 'Failed to delete image. Please try again.');
             } finally {
-              navigation.replace("FolderContents", { folderName: folderName });
+              navigation.replace("FolderContents", { folderName });
             }
           },
         },
