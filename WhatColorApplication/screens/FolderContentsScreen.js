@@ -9,6 +9,7 @@ const FolderContentsScreen = ({ route }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [reloadPage, setReloadPage] = useState(false); // State to reload page
   // const [outfits]
 
   // Calculate screen width for grid layout
@@ -158,6 +159,8 @@ const FolderContentsScreen = ({ route }) => {
               const folder = folderName;
               let deleteFolder = null;
 
+              console.log("Outfit Name: ", outfitName);
+
               if(folder == "Outfits") {
                 deleteFolder = "yes";
               } else {
@@ -173,7 +176,7 @@ const FolderContentsScreen = ({ route }) => {
                   email: userEmail,
                   folder: folder,
                   delete_folder: deleteFolder,
-                  outfit_name: outfitName,
+                  outfit_name: outfitName, // Only need this for outfits folder 
                   filename: filename,
                 }),
               });
@@ -184,15 +187,21 @@ const FolderContentsScreen = ({ route }) => {
             // We still need this to delete locally.
             setImages((prevImages) => prevImages.filter((img) => img.key !== key));
 
-          } catch (err) {
-            console.error('Error deleting image:', err);
-            Alert.alert('Error', 'Failed to delete image. Please try again.');
-          }
+            } catch (err) {
+              console.error('Error deleting image:', err);
+              Alert.alert('Error', 'Failed to delete image. Please try again.');
+            } finally {
+              navigation.replace("FolderContents", { folderName: folderName });
+            }
+          },
         },
-      },
-    ]
-  );
-};
+      ]
+    );
+  };
+
+  // useEffect(() => {
+  //   setReloadPage(!reloadPage);
+  // }, [reloadPage]);
   
 
   const renderImageItem = ({ item }) => (
