@@ -66,8 +66,8 @@ export default function ColorDetectionPage() {
     if (isFocused) {
       // Reset states when screen comes into focus
       setCoordinates([]);
-      // setImageUriFirst(null);
-      // setImageUriSecond(null);
+      setImageUriFirst(null);
+      setImageUriSecond(null);
       setImageUriThird(null);
       setImageUriFourth(null);
       setImageUriFifth(null);
