@@ -52,6 +52,11 @@ const ImageButton = ({ detectColors, setImageUri  }) => {
         setCameraDecisionButtonVisible(false);
     };
 
+    const liveColorDetection = async () => {
+        setCameraDecisionButtonVisible(false);
+        navigation.navigate("Live Color Detection");
+    };
+
     const cameraDecisionButton = () => {
         setCameraDecisionButtonVisible(true);
     };
@@ -88,6 +93,9 @@ const ImageButton = ({ detectColors, setImageUri  }) => {
                     <View style={styles.modalView}>
                         <TouchableOpacity style={styles.button} onPress={openCamera}>
                             <Text>Open Camera</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity style={styles.buttonLiveColor} onPress={liveColorDetection}>
+                            <Text>Live Camera Detection</Text>
                         </TouchableOpacity>
                         <TouchableOpacity style={styles.button} onPress={pickImage}>
                             <Text>Open Camera Roll</Text>
@@ -134,6 +142,14 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         alignItems: 'center',
         backgroundColor: '#f1f1f1', // Light gray background for buttons
+        marginVertical: 5,
+    },
+    buttonLiveColor: {
+        width: '100%', 
+        padding: 12,
+        borderRadius: 10,
+        alignItems: 'center',
+        backgroundColor: '#C6373C',
         marginVertical: 5,
     },
     buttonText: {

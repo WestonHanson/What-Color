@@ -48,6 +48,9 @@ export default function ColorDetectionPage() {
   const [savingOutfitsAlert, setSavingOutfitsAlert] = useState(false); // Track state for saving button alert in case the saving outfit fails
   const [imageSavedMessage, setImageSavedMessage] = useState(''); // Track error message for saving button alert
 
+  const [imageDimensions, setImageDimensions] = useState({ width: 300, height: 300 })
+  const [originalImageDimensions, setOriginalImageDimensions] = useState({ width: 0, height: 0 }); // Dimensions of the ORIGINAL image file
+
   const [comparisonProcessing, setComparisonProcessing] = useState(false); // Set 'build' to 'building...' when using color algorithm
   const [comparisonprocessingAlert, setComparisonprocessingAlert] = useState(false); // Tracks if processing of color algorithm failed or not
   const [comparisonprocessingAlertMessage, setComparisonprocessingAlertMessage] = useState(''); // Sets error message of color algoithm alert
@@ -90,13 +93,78 @@ export default function ColorDetectionPage() {
   // }, []);
 
   // Function that gets the coordinates from where user clicks on uploaded image
+  // const getClickCoordinate = (event, imageURL) => {
+  //   const { locationX, locationY } = event.nativeEvent;
+  //   const newCoordinate = { x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) };
+  //   console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
+  //   setCoordinates(prevCoordinates => [...prevCoordinates, newCoordinate]);
+  //   handleAddCoordinates(imageURL, newCoordinate);
+  // };
+
   const getClickCoordinate = (event, imageURL) => {
     const { locationX, locationY } = event.nativeEvent;
-    const newCoordinate = { x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) };
-    console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
-    setCoordinates(prevCoordinates => [...prevCoordinates, newCoordinate]);
-    handleAddCoordinates(imageURL, newCoordinate);
-  };
+
+    const visualCoordinates = {
+        x: parseFloat(locationX.toFixed(0)),
+        y: parseFloat(locationY.toFixed(0)),
+    };
+
+    // Store visual coordinates (for circle, feedback, etc.)
+    setCoordinates(prev => [...(Array.isArray(prev) ? prev : []), visualCoordinates]);
+
+    // --- Dimension Data Check ---
+    const displayedWidth = imageDimensions?.width;
+    const displayedHeight = imageDimensions?.height;
+    const originalWidth = originalImageDimensions?.width;
+    const originalHeight = originalImageDimensions?.height;
+
+    if (!originalWidth || !originalHeight || !displayedWidth || !displayedHeight) {
+        console.error("Cannot calculate coordinates: Image dimensions not loaded or invalid.");
+        return;
+    }
+
+    // --- Scaling Calculation ---
+    const scaleX = displayedWidth / originalWidth;
+    const scaleY = displayedHeight / originalHeight;
+    const scale = Math.min(scaleX, scaleY);
+
+    const renderedWidth = originalWidth * scale;
+    const renderedHeight = originalHeight * scale;
+
+    const offsetX = (displayedWidth - renderedWidth) / 2;
+    const offsetY = (displayedHeight - renderedHeight) / 2;
+
+    const clickXOnRendered = locationX - offsetX;
+    const clickYOnRendered = locationY - offsetY;
+
+    if (clickXOnRendered < 0 || clickXOnRendered > renderedWidth ||
+        clickYOnRendered < 0 || clickYOnRendered > renderedHeight) {
+        console.warn("Click was outside the rendered image bounds (in padding).");
+        return;
+    }
+
+    const finalX = clickXOnRendered / scale;
+    const finalY = clickYOnRendered / scale;
+
+    const clampedX = Math.max(0, Math.min(originalWidth - 1, finalX));
+    const clampedY = Math.max(0, Math.min(originalHeight - 1, finalY));
+
+    const apiCoordinates = {
+        x: parseFloat(clampedX.toFixed(0)),
+        y: parseFloat(clampedY.toFixed(0)),
+    };
+
+    console.log(`Original Dims: ${originalWidth}x${originalHeight}`);
+    console.log(`Displayed Dims: ${displayedWidth}x${displayedHeight}`);
+    console.log(`Rendered Dims: ${renderedWidth.toFixed(2)}x${renderedHeight.toFixed(2)}`);
+    console.log(`Scale: ${scale.toFixed(4)}`);
+    console.log(`Offsets: ${offsetX.toFixed(2)}, ${offsetY.toFixed(2)}`);
+    console.log(`Clicked View Coords: ${visualCoordinates.x}, ${visualCoordinates.y}`);
+    console.log(`Calculated API Coords: ${apiCoordinates.x}, ${apiCoordinates.y}`);
+
+    // Call both functions if needed
+    handleAddCoordinates(imageURL, apiCoordinates);  // Optional chaining in case it's not needed
+};
 
   const getFlattenedCoordinates = () => {
     let flattenedCoordinates = [];
@@ -177,13 +245,14 @@ export default function ColorDetectionPage() {
     // Using compare image algorithm
 
     try {
+
       const response = await fetch(Color_Alorithm_API_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          colors: allHexColors,
+          hex: allHexColors,
         }),
       });
 
@@ -304,8 +373,10 @@ export default function ColorDetectionPage() {
         list: generatedList,
         folder: "Outfits",
         outfit_name: outfitName,
+        comparison_results: comparisonData,
       };
       console.log("request: ", request);
+      console.log(filename);
       // Make the API request
       const response = await fetch(Save_Outfit_API_URL, {
         method: 'POST',
@@ -372,6 +443,162 @@ export default function ColorDetectionPage() {
   useEffect(() => {
     setMapContainsImage(!mapContainsImage);
   }, [imageES6Map]);
+
+  // Use effects to set the image dimensions of all images 
+  useEffect(() => {
+    setCoordinates({ x: 0, y: 0 }); // Reset coordinates when image changes
+
+    if (imageUriFirst) {
+        Image.getSize(imageUriFirst, (width, height) => {
+            console.log(`Original image dimensions: ${width}x${height}`);
+            setOriginalImageDimensions({ width, height }); // Store original dimensions
+
+            // Calculate display dimensions based on a fixed width (e.g., 300)
+            // while maintaining aspect ratio.
+            const displayWidth = 300; // Your desired display width
+            const aspectRatio = height / width;
+            const displayHeight = Math.round(displayWidth * aspectRatio);
+
+            console.log(`Calculated display dimensions: ${displayWidth}x${displayHeight}`);
+            setImageDimensions({ width: displayWidth, height: displayHeight }); // Set display dimensions
+
+        }, (error) => {
+            console.error('Error getting image dimensions:', error);
+            setErrorMessage('Could not load image dimensions.');
+            // Set fallback dimensions if getSize fails
+            setOriginalImageDimensions({ width: 0, height: 0 });
+            setImageDimensions({ width: 300, height: 300 });
+        });
+    } else {
+        // Reset dimensions if imageURI becomes null/undefined
+        setOriginalImageDimensions({ width: 0, height: 0 });
+        setImageDimensions({ width: 300, height: 300 }); // Reset to default display size
+    }
+  }, [imageUriFirst]); // Dependency array ensures it runs when imageURI changes
+
+  useEffect(() => {
+      setCoordinates({ x: 0, y: 0 }); // Reset coordinates when image changes
+
+      if (imageUriSecond) {
+          Image.getSize(imageUriSecond, (width, height) => {
+              console.log(`Original image dimensions: ${width}x${height}`);
+              setOriginalImageDimensions({ width, height }); // Store original dimensions
+
+              // Calculate display dimensions based on a fixed width (e.g., 300)
+              // while maintaining aspect ratio.
+              const displayWidth = 300; // Your desired display width
+              const aspectRatio = height / width;
+              const displayHeight = Math.round(displayWidth * aspectRatio);
+
+              console.log(`Calculated display dimensions: ${displayWidth}x${displayHeight}`);
+              setImageDimensions({ width: displayWidth, height: displayHeight }); // Set display dimensions
+
+          }, (error) => {
+              console.error('Error getting image dimensions:', error);
+              setErrorMessage('Could not load image dimensions.');
+              // Set fallback dimensions if getSize fails
+              setOriginalImageDimensions({ width: 0, height: 0 });
+              setImageDimensions({ width: 300, height: 300 });
+          });
+      } else {
+          // Reset dimensions if imageURI becomes null/undefined
+          setOriginalImageDimensions({ width: 0, height: 0 });
+          setImageDimensions({ width: 300, height: 300 }); // Reset to default display size
+      }
+  }, [imageUriSecond]); // Dependency array ensures it runs when imageURI changes
+
+  useEffect(() => {
+      setCoordinates({ x: 0, y: 0 }); // Reset coordinates when image changes
+
+      if (imageUriThird) {
+          Image.getSize(imageUriSecond, (width, height) => {
+              console.log(`Original image dimensions: ${width}x${height}`);
+              setOriginalImageDimensions({ width, height }); // Store original dimensions
+
+              // Calculate display dimensions based on a fixed width (e.g., 300)
+              // while maintaining aspect ratio.
+              const displayWidth = 300; // Your desired display width
+              const aspectRatio = height / width;
+              const displayHeight = Math.round(displayWidth * aspectRatio);
+
+              console.log(`Calculated display dimensions: ${displayWidth}x${displayHeight}`);
+              setImageDimensions({ width: displayWidth, height: displayHeight }); // Set display dimensions
+
+          }, (error) => {
+              console.error('Error getting image dimensions:', error);
+              setErrorMessage('Could not load image dimensions.');
+              // Set fallback dimensions if getSize fails
+              setOriginalImageDimensions({ width: 0, height: 0 });
+              setImageDimensions({ width: 300, height: 300 });
+          });
+      } else {
+          // Reset dimensions if imageURI becomes null/undefined
+          setOriginalImageDimensions({ width: 0, height: 0 });
+          setImageDimensions({ width: 300, height: 300 }); // Reset to default display size
+      }
+  }, [imageUriSecond]); // Dependency array ensures it runs when imageURI changes
+
+  useEffect(() => {
+      setCoordinates({ x: 0, y: 0 }); // Reset coordinates when image changes
+
+      if (imageUriFourth) {
+          Image.getSize(imageUriFourth, (width, height) => {
+              console.log(`Original image dimensions: ${width}x${height}`);
+              setOriginalImageDimensions({ width, height }); // Store original dimensions
+
+              // Calculate display dimensions based on a fixed width (e.g., 300)
+              // while maintaining aspect ratio.
+              const displayWidth = 300; // Your desired display width
+              const aspectRatio = height / width;
+              const displayHeight = Math.round(displayWidth * aspectRatio);
+
+              console.log(`Calculated display dimensions: ${displayWidth}x${displayHeight}`);
+              setImageDimensions({ width: displayWidth, height: displayHeight }); // Set display dimensions
+
+          }, (error) => {
+              console.error('Error getting image dimensions:', error);
+              setErrorMessage('Could not load image dimensions.');
+              // Set fallback dimensions if getSize fails
+              setOriginalImageDimensions({ width: 0, height: 0 });
+              setImageDimensions({ width: 300, height: 300 });
+          });
+      } else {
+          // Reset dimensions if imageURI becomes null/undefined
+          setOriginalImageDimensions({ width: 0, height: 0 });
+          setImageDimensions({ width: 300, height: 300 }); // Reset to default display size
+      }
+  }, [imageUriFourth]); // Dependency array ensures it runs when imageURI changes
+
+  useEffect(() => {
+      setCoordinates({ x: 0, y: 0 }); // Reset coordinates when image changes
+
+      if (imageUriFifth) {
+          Image.getSize(imageUriFifth, (width, height) => {
+              console.log(`Original image dimensions: ${width}x${height}`);
+              setOriginalImageDimensions({ width, height }); // Store original dimensions
+
+              // Calculate display dimensions based on a fixed width (e.g., 300)
+              // while maintaining aspect ratio.
+              const displayWidth = 300; // Your desired display width
+              const aspectRatio = height / width;
+              const displayHeight = Math.round(displayWidth * aspectRatio);
+
+              console.log(`Calculated display dimensions: ${displayWidth}x${displayHeight}`);
+              setImageDimensions({ width: displayWidth, height: displayHeight }); // Set display dimensions
+
+          }, (error) => {
+              console.error('Error getting image dimensions:', error);
+              setErrorMessage('Could not load image dimensions.');
+              // Set fallback dimensions if getSize fails
+              setOriginalImageDimensions({ width: 0, height: 0 });
+              setImageDimensions({ width: 300, height: 300 });
+          });
+      } else {
+          // Reset dimensions if imageURI becomes null/undefined
+          setOriginalImageDimensions({ width: 0, height: 0 });
+          setImageDimensions({ width: 300, height: 300 }); // Reset to default display size
+      }
+  }, [imageUriFifth]); // Dependency array ensures it runs when imageURI changes
 
 
     return (
@@ -669,7 +896,7 @@ export default function ColorDetectionPage() {
             <TouchableOpacity style={styles.matchIcon} onPress={() => processImageColors()}>
               <Image source={match} style={styles.matchIcon} />
               <Text style={styles.comparetext}>
-                {comparisonProcessing ? 'Building...' : 'Build'}
+                {comparisonProcessing ? 'Building...' : 'Build with AI'}
               </Text>
             </TouchableOpacity>
           </View>
@@ -678,30 +905,15 @@ export default function ColorDetectionPage() {
             <Text style={styles.resultsText}>RESULT</Text>
             {comparisonData && (
               <View style={styles.comparisonContainer}>
-                <Text>
-                <Text style={{ fontWeight: 'bold' }}>Color Scheme: </Text>
-                {comparisonData.color_scheme}
-              </Text>
               <Text>
-                <Text style={{ fontWeight: 'bold' }}>Confidence: </Text>
-                {Math.round(comparisonData.confidence * 100)}%
-              </Text>
-              <Text>
-                <Text style={{ fontWeight: 'bold' }}>Matches: </Text>
-                {comparisonData.matches ? 'Yes' : 'No'}
+                <Text style={{ fontWeight: 'bold' }}>Match: </Text>
+                {comparisonData.match ? 'Yes' : 'No'}
               </Text>
               <Text>
                 <Text style={{ fontWeight: 'bold' }}>Reasons: </Text>
-                {comparisonData.reasons}
+                {comparisonData.reason}
               </Text>
-              <Text>
-              <Text style={{ fontWeight: 'bold' }}>Verdict: </Text>
-                {comparisonData.verdict}
-              </Text>
-
-
-
-              </View>
+              </View> 
             )}
           </View>
 
@@ -994,11 +1206,13 @@ resetButtonContainer: {
       justifyContent: 'center',
       alignItems: 'center',
   },
-
   comparetext: {
       fontWeight: 'bold',
-      marginHorizontal:-8,
-      
+      marginHorizontal: -15,
+      textAlign: 'center', // Ensure text stays centered
+      flexWrap: 'nowrap',  // Prevent text from wrapping to a new line
+      width: 'auto',       // Allow the text to take only as much space as needed
+      alignSelf: 'center', // Center the text within its container
   },
   labelText: {
       fontSize: 18,
