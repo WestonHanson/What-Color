@@ -11,7 +11,7 @@ const FolderContentsScreen = ({ route }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
-  // const [outfits]
+  const [comparisonResult, setComparisonResult] = useState(null);
 
   // Calculate screen width for grid layout
   const screenWidth = Dimensions.get('window').width;
@@ -26,90 +26,109 @@ const FolderContentsScreen = ({ route }) => {
   }, []);
 
   const fetchOutfitImages = async () => {
-    try {
-      setLoading(true);
+  try {
+    setLoading(true);
+    const userEmail = await SecureStore.getItemAsync('mySecretKey1');
 
-      const userEmail = await SecureStore.getItemAsync('mySecretKey1');
+    const response = await fetch(Get_One_image_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email: userEmail,
+        folder: folderName,
+      }),
+    });
 
-      const response = await fetch(Get_One_image_API_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: userEmail,
-          folder: folderName,
-        }),
-      });
+    if (!response.ok) throw new Error('Failed to fetch images');
 
-      if (!response.ok) {
-        throw new Error('Failed to fetch images');
-      }
+    const data = await response.json();
+    console.log("data:", data);
 
-      const data = await response.json();
-      console.log("data:", data);
-      // setImages(data.files || []);
-      // console.log("Images:", images);
+    if (folderName === "Outfits") {
+      const groupedByFolder = {};
 
-      if (folderName == "Outfits"){
-        const groupedByFolder = {};
+      for (const file of data.files || []) {
+        const segments = file.key.split('/');
+        const folderAboveFile = segments[segments.length - 2];
+        const fileName = segments[segments.length - 1];
 
-        (data.files || []).forEach((img) => {
-          const segments = img.key.split('/');
-          const folderAboveFile = segments[segments.length - 2]; // One folder above filename
-          const fileName = segments[segments.length - 1];
+        if (!groupedByFolder[folderAboveFile]) {
+          groupedByFolder[folderAboveFile] = {
+            images: [],
+            txtUrl: null,
+            txtContent: null,
+          };
+        }
+
+        if (fileName.toLowerCase().endsWith('.txt')) {
+          groupedByFolder[folderAboveFile].txtUrl = file.url;
+        } else {
           const baseName = fileName.replace(/\.(jpg|jpeg|png|gif)$/i, '');
           const [colorName, colorFamily] = baseName.includes(':') ? baseName.split(':') : [null, null];
 
-          const parsedImg = {
-            ...img,
+          groupedByFolder[folderAboveFile].images.push({
+            ...file,
             colorName,
             colorFamily,
-          };
-
-          if (!groupedByFolder[folderAboveFile]) {
-            groupedByFolder[folderAboveFile] = [];
-          }
-          groupedByFolder[folderAboveFile].push(parsedImg);
-        });
-
-        // Convert to an array of folder groups
-        const groupedImages = Object.entries(groupedByFolder).map(([folder, images]) => ({
-          folder,
-          images,
-        }));
-
-        setImages(groupedImages);
-        console.log("Grouped Images:", groupedImages);
-      } else {
-        const parsedImages = (data.files || []).map((img) => {
-          const fileName = img.key.split('/').pop(); // e.g. "rosybrown:Violet.jpg"
-          const baseName = fileName.replace(/\.(jpg|jpeg|png|gif)$/i, ''); // remove extension
-          const [colorName, colorFamily] = baseName.includes(':') ? baseName.split(':') : [null, null];
-    
-          return {
-            ...img,
-            colorName,
-            colorFamily,
-          };
-        });
-  
-        setImages(parsedImages);
-        console.log("Parsed images:", parsedImages);
+          });
+        }
       }
 
-      // const colorAttributes = await fetchColorAttributes();
-      // console.log("Color attributes:", colorAttributes);
-      
-    } catch (err) {
-      console.error('Error fetching images:', err);
-      setError(err.message);
-      Alert.alert('Error', 'Failed to load images. Please try again.');
+      // Fetch .txt file content for each folder
+      const groupedImages = await Promise.all(
+        Object.entries(groupedByFolder).map(async ([folder, { images, txtUrl }]) => {
+          let txtContent = '';
+          if (txtUrl) {
+            try {
+              const res = await fetch(txtUrl);
+              const txtRaw = await res.text();
+              try {
+                txtContent = JSON.parse(txtRaw);
+              } catch (e) {
+                txtContent = { raw: txtRaw }; // fallback if it's not valid JSON
+              }
+            } catch (e) {
+              console.warn(`Failed to fetch .txt for ${folder}:`, e);
+            }
+          }
 
-    } finally {
-      setLoading(false);
+          return {
+            folder,
+            images,
+            description: txtContent,
+          };
+        })
+      );
+
+      setImages(groupedImages);
+      console.log("Grouped Images with Descriptions:", groupedImages);
+
+    } else {
+      // For non-Outfits
+      const parsedImages = (data.files || []).map((img) => {
+        const fileName = img.key.split('/').pop();
+        const baseName = fileName.replace(/\.(jpg|jpeg|png|gif)$/i, '');
+        const [colorName, colorFamily] = baseName.includes(':') ? baseName.split(':') : [null, null];
+
+        return {
+          ...img,
+          colorName,
+          colorFamily,
+        };
+      });
+
+      setImages(parsedImages);
     }
-  };
+  } catch (err) {
+    console.error('Error fetching images:', err);
+    setError(err.message);
+    Alert.alert('Error', 'Failed to load images. Please try again.');
+  } finally {
+    setLoading(false);
+  }
+};
 
   const fetchColorAttributes = async () => {
     try {
@@ -335,6 +354,20 @@ const FolderContentsScreen = ({ route }) => {
                 horizontal
                 showsHorizontalScrollIndicator={false}
               />
+
+              {item.description && (
+                <View style={styles.descriptionBox}>
+                  <Text style={styles.descriptionLabel}>Match:</Text>
+                  <Text style={styles.descriptionText}>
+                    {item.description.match || "N/A"}
+                  </Text>
+                  <Text style={styles.descriptionLabel}>Reason:</Text>
+                  <Text style={styles.descriptionText}>
+                    {item.description.reason || "No explanation provided."}
+                  </Text>
+                </View>
+              )}
+              
               <TouchableOpacity
                 onPress={() => handleDelete(item.folder, true)}
                 style={styles.deleteButton}
@@ -496,6 +529,14 @@ const styles = StyleSheet.create({
     fontWeight:"bold",
     marginBottom: 50,
   },
+  descriptionText: {
+    fontSize: 14,
+    color: '#444',
+    marginTop: 8,
+    marginBottom: 8,
+    paddingHorizontal: 8,
+    fontStyle: 'italic',
+  },
   deleteButton: {
     backgroundColor: '#000',
     padding: 6,
@@ -511,217 +552,4 @@ const styles = StyleSheet.create({
 });
 
 export default FolderContentsScreen;
-
-
-// import React, { useState, useEffect } from "react";
-// import { View, Text, FlatList, Image, ActivityIndicator, StyleSheet } from "react-native";
-// import Wardrobe from '../assets/Wardrobe.png'; // Path to folder icon
-// import * as SecureStore from 'expo-secure-store'; // For secure password and email
-// import FastImage from 'react-native-fast-image';
-
-// const FolderContentsScreen = ({ route }) => {
-//   const { folderName } = route.params;
-//   const [images, setImages] = useState([]);
-//   const [loading, setLoading] = useState(true);
-//   const [error, setError] = useState(null);
-//   // const [imageDataList, setIamgeDataList] = useState([]);
-
-//   const Get_One_image_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-image"
-//   const Get_All_images_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/get-all-images"
-
-//   useEffect(() => {
-//     // fetchAllImages();
-//     fetchOneImage("Outfits");
-//     // setLoading(false);
-//   }, [folderName]);
-
-//   // Function for getting all images
-//   const fetchAllImages = async () => {
-//     console.log("Trying to get all images");
-//     try {
-//       const userEmail = await SecureStore.getItemAsync('mySecretKey1');
-//       const form_data = {
-//         'email': userEmail,
-//         'folder_path': folderName,
-//       };
-//       const response = await fetch(Get_All_images_API_URL, {
-//         method: 'POST',
-//         'headers': {
-//           "Content-Type": "application/json"
-//         },
-//         body: JSON.stringify(form_data)
-//       });
-//       const data = await response.json();
-//       console.log("API Response for all images:", data);
-
-//       // Extract filenames from the response
-//       if (data && data.files) {
-//         const filenames = data.files
-//           .filter(file => file.name.endsWith('.jpg') || file.name.endsWith('.jpeg') || file.name.endsWith('.PNG')) // Filter for jpg and jpeg files
-//           .map(file => file.name);
-
-//         console.log("Filename:", filenames);
-          
-//         // Fetch each image data by filename
-//         const imagePromises = filenames.map(filename => fetchOneImage(filename));
-//         const imagesData = await Promise.all(imagePromises);
-
-//         console.log("imagesData:", imagesData);
-        
-//         console.log("Filename:", filenames);
-
-//         setImages(imagesData); // Set all images after fetching them
-//       } else {
-//         setError("No files found in the folder.");
-//       }
-
-//     } catch (error) {
-//       setError("Failed to load image");
-//       console.log('Error for all images: ', err);
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   // This is for getting one image called 'filename'
-//   const fetchOneImage = async (filename) => {
-//     console.log("Trying to fetch one image");
-//     console.log("filename:", filename);
-//     console.log("Foldername:", folderName);
-//     try {
-//       const userEmail = await SecureStore.getItemAsync('mySecretKey1');
-//       const form_data = {
-//         'email': userEmail,
-//         'folder': folderName,
-//         'filename': filename,  // Add the filename to the request body
-//       };
-//       const response = await fetch(Get_One_image_API_URL, {
-//         method: 'POST',
-//         headers: {
-//           "Content-Type": "application/json"
-//         },
-//         body: JSON.stringify(form_data)
-//       });
-//       const data = await response.json();
-//       console.log("files:", data.files);
-//       if (data.files && data.files.length > 0) {
-//         console.log("Files found");
-//         setImages(prevImages => [...prevImages, data.files[0].url]); // Append new image to the images array
-//         console.log("images:", images);
-//       } else {
-//         console.log("No files found for this image.");
-//       }
-//     } catch (err) {
-//       console.log("Error fetching image:", err);
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-// //   const fetchOneImage = async (filename) => {
-// //     console.log("Trying to fetch one image");
-// //     console.log("filename:", filename);
-// //     console.log("Foldername:", folderName);
-// //     try {
-// //       const userEmail = await SecureStore.getItemAsync('mySecretKey1');
-// //       const form_data = {
-// //         'email': userEmail,
-// //         'folder': folderName,
-// //       };
-// //       const response = await fetch(Get_One_image_API_URL, {
-// //         method: 'POST',
-// //         'headers': {
-// //           "Content-Type": "application/json"
-// //         },
-// //         body: JSON.stringify(form_data)
-// //       });
-// //       console.log("Response:", response);
-// //       const data = await response.json();
-// //       console.log("files:", data.files);
-// //       setImages(data.files[0].url);
-// //       console.log("images:", images);
-// //       // console.log("API Response:", filename, ":", da);
-// //       // // If imageData exists, return the image with a URI format
-// //       // if (data && data.imageData) {
-// //       //   return {
-// //       //     uri: `data:${data.contentType};base64,${data.imageData}`, // Return image data as URI
-// //       //   };
-// //       // } else {
-// //       //   return null; // Return null if image data is not found
-// //       // }
-// //     } catch (err) {
-// //       console.log("Error fetching image:", err);
-// //       return null; // Return null if there's an error fetching the image
-// //     }finally {
-// //       setLoading(false);
-// //     }
-// // };
-
-  
-//   return (
-//     <View style={styles.container}>
-//      <Text style={styles.title}>
-
-//       <Image source={Wardrobe} style={styles.Wardrobe} />{folderName}</Text>
-
-//       {loading ? (
-//         <ActivityIndicator size="large" color="#0000ff" />
-//       ) : error ? (
-//         <Text style={styles.errorText}>{error}</Text>
-//       ) : (
-//         <FlatList
-//           data={images}
-//           keyExtractor={(item, index) => item?.key || item?.filename || index.toString()}
-//           renderItem={({ item }) => item ? (
-//             <View style={styles.imageContainer}>
-//               <Image
-//                 source={{ uri: item.url }}
-//                 style={styles.image}
-//                 resizeMode="cover"
-//                 // Add an error handler for broken images
-//                 onError={() => console.log(`Failed to load image: ${item.filename}`)}
-//               />
-//               <Text style={styles.imageName}>{item.filename}</Text>
-//             </View>
-//           ) : (
-//             <Text>No image found</Text>
-//           )}
-//           // Add some styling props for better display
-//           numColumns={2}
-//           // contentContainerStyle={images.length === 0 ? styles.emptyList : null}
-//           ListEmptyComponent={<Text style={styles.emptyText}>No images in this folder</Text>}
-//         />
-//       )}
-//     </View>
-//   );
-// };
-
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//     padding: 20,
-//     backgroundColor: "#fff",
-//   },
-//   title: {
-//     fontSize: 22,
-//     fontWeight: "bold",
-//     marginBottom: 10,
-//   },
-//   image: {
-//     width: "100%",
-//     height: 200,
-//     marginBottom: 10,
-//     borderRadius: 10,
-//   },
-//   errorText: {
-//     color: "red",
-//     fontSize: 16,
-//   },
-//   Wardrobe: {
-//     width: 20,
-//     height: 20,
-//     marginRight:225,
-// },
-// });
-
-// export default FolderContentsScreen;
 

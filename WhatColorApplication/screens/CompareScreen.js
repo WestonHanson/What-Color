@@ -373,8 +373,10 @@ export default function ColorDetectionPage() {
         list: generatedList,
         folder: "Outfits",
         outfit_name: outfitName,
+        comparison_results: comparisonData,
       };
       console.log("request: ", request);
+      console.log(filename);
       // Make the API request
       const response = await fetch(Save_Outfit_API_URL, {
         method: 'POST',

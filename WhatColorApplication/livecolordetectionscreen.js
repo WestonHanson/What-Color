@@ -37,7 +37,6 @@ const LiveColorDetection = () =>{
           microphonePermission.status === "granted"
         ) {
           setHasPermission(true);
-          setIsCapturing(true); // start capturing
           return;
         }
  
@@ -102,7 +101,7 @@ const LiveColorDetection = () =>{
         const resized = await ImageManipulator.manipulateAsync(
           photo.uri,
           [{ resize: { width: 300, height: 300 } }], // or height
-          { compress: 0.7, format: ImageManipulator.SaveFormat.JPEG }
+          { compress: 0.5, format: ImageManipulator.SaveFormat.JPEG }
         );
 
         console.log("Resized image URI:", resized.uri);
