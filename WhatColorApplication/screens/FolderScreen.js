@@ -8,13 +8,19 @@ import {
     Image, 
     Modal, 
     TextInput, 
-    Alert 
+    Alert,
+    SafeAreaView
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import * as SecureStore from 'expo-secure-store'; // For secure password and email
+import * as SecureStore from 'expo-secure-store';
 import logo from "../assets/wclogo.png";
 import Wardrobe from '../assets/Wardrobe.png';
+import NavBar from './NavBar';
+import WardrobeIcon from '../assets/Wardrobe.png';
+import HomeIcon from '../assets/wc-icon.png';
+import MatchIcon from '../assets/match.png';
+import CustomHeader from './CustomHeader';
 
 const FolderScreen = () => {
     const navigation = useNavigation();
@@ -195,38 +201,33 @@ const FolderScreen = () => {
     };
 
     return (
-        <View style={styles.container}>
-            {/* Logo Section */}
-            <TouchableOpacity onPress={() => navigation.navigate('Home')}>
-            <View style={styles.logoContainer}>
-                <Image source={logo} style={styles.logo} />
-                <View style={styles.logoLine}></View>
-            </View>
-                </TouchableOpacity>
-            
+        <SafeAreaView style={styles.safeArea}>
+            <CustomHeader title="Wardrobe" showLogo={false} showMenuIcon={true} />
+            <View style={styles.content}>
 
-            {/* Folder List */}
-            <FlatList
-                data={folders}
-                keyExtractor={(item, index) => index.toString()}
-                renderItem={({ item }) => (
-                    <TouchableOpacity 
-                        style={styles.folderItem} 
-                        onPress={() => navigation.navigate("FolderContents", { folderName: item.name })}
-                    >
-                        <Image source={Wardrobe} style={styles.Wardrobe} />
-                        <Text style={styles.folderText}>{item.name}</Text>
-                        <TouchableOpacity onPress={() => confirmDeleteFolder(item.name)}>
-                            <Text style={styles.deleteText}>-</Text>
+                {/* Folder List */}
+                <FlatList
+                    data={folders}
+                    keyExtractor={(item, index) => index.toString()}
+                    renderItem={({ item }) => (
+                        <TouchableOpacity 
+                            style={styles.folderItem} 
+                            onPress={() => navigation.navigate("FolderContents", { folderName: item.name })}
+                        >
+                            <Image source={Wardrobe} style={styles.Wardrobe} />
+                            <Text style={styles.folderText}>{item.name}</Text>
+                            <TouchableOpacity onPress={() => confirmDeleteFolder(item.name)}>
+                                <Text style={styles.deleteText}>-</Text>
+                            </TouchableOpacity>
                         </TouchableOpacity>
-                    </TouchableOpacity>
-                )}
-            />
+                    )}
+                />
 
-            {/* Add New Folder Button */}
-            <TouchableOpacity style={styles.addButton} onPress={() => setModalVisible(true)}>
-                <Text style={styles.addText}>+ Add To Wardrobe</Text>
-            </TouchableOpacity>
+                {/* Add New Folder Button */}
+                <TouchableOpacity style={styles.addButton} onPress={() => setModalVisible(true)}>
+                    <Text style={styles.addText}>+ Add To Wardrobe</Text>
+                </TouchableOpacity>
+            </View>
 
             {/* Modal for Adding Folder */}
             <Modal
@@ -277,15 +278,24 @@ const FolderScreen = () => {
                     </View>
                 </View>
             </Modal>
-        </View>
+
+            {/* NavBar at the bottom */}
+            <NavBar />
+        </SafeAreaView>
     );
 };
 
 const styles = StyleSheet.create({
-    container: {
+    safeArea: {
         flex: 1,
         backgroundColor: "#fff",
-        padding: 20,
+    },
+    content: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: 20,
+        marginTop: 10,
     },
     logoContainer: {
         alignItems: "center",
@@ -309,6 +319,7 @@ const styles = StyleSheet.create({
         borderBottomWidth: 1,
         borderBottomColor: "#ccc",
         justifyContent: "space-between",
+        width: '100%',
     },
     Wardrobe: {
         width: 24,
@@ -321,7 +332,7 @@ const styles = StyleSheet.create({
     },
     deleteText: {
         fontSize: 25,
-        color: "000",
+        color: "#000",
         marginLeft: 10,
     },
     addButton: {
@@ -331,6 +342,7 @@ const styles = StyleSheet.create({
         borderRadius: 5,
         alignItems: "center",
         marginBottom: 25,
+        width: '100%',
     },
     addText: {
         color: "#fff",
@@ -380,7 +392,6 @@ const styles = StyleSheet.create({
     cancelButton: {
         backgroundColor: "#777",
     },
-    
 });
 
 export default FolderScreen;
