@@ -30,7 +30,6 @@ export default function FooterNav() {
     <View style={[styles.footer, { paddingBottom: insets.bottom || 12 }]}>
       {navButtons.map(({ label, icon, screen }) => {
         const isActive = route.name === screen;
-        // For Home button, use the appropriate icon without tinting.
         const imageSource =
           label === 'Home'
             ? (isActive ? HomeIconActive : HomeIcon)
@@ -46,7 +45,6 @@ export default function FooterNav() {
                 source={imageSource}
                 style={[
                     styles.footerIcon,
-                    // For Home button, override tintColor to allow the custom image colors.
                     label === 'Home'
                     ? {} 
                     : isActive ? { tintColor: '#000'} : { tintColor: '#666666' },
