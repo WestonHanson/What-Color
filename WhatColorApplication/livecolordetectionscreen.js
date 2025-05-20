@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Image, SafeAreaView } from 'react-native';
 import { Camera, CameraView } from 'expo-camera';
+import { useNavigation } from "@react-navigation/native";
 
 import * as ImageManipulator from 'expo-image-manipulator';
 
 
 const LiveColorDetection = () =>{
+  const navigation = useNavigation();
   const [isCapturing, setIsCapturing] = useState(false);
   const [isColorSelected, setIsColorSelected] = useState(false);  
   const [colorData, setColorData] = useState(null);
@@ -190,19 +192,28 @@ const LiveColorDetection = () =>{
 
   return (
     <SafeAreaView style={styles.container}>
+      
+
       <CameraView
         ref={cameraRef}
         style={styles.camera}
         facing={cameraType}
         mode="picture" // Ensure mode is set to video
+        
       >
+        <TouchableOpacity style={styles.topBar} onPress={() => navigation.goBack()}>
+  <Text style={styles.backText}>← Back</Text>
+</TouchableOpacity>
+
         <View style={styles.controlLayout}>
+        
+
           <View style={styles.recordButtonContainer}>
             <TouchableOpacity
-              style={styles.recordButton}
+              style={styles.controlButton}
               onPress={() => setIsCapturing(prev => !prev)}
             >
-              <Text>{isCapturing ? 'Stop' : 'Start'}</Text>
+              <Text style={styles.buttonText}>{isCapturing ? 'Stop' : 'Start'}</Text>
             </TouchableOpacity>
           </View>
  
@@ -212,20 +223,19 @@ const LiveColorDetection = () =>{
         </View>
       </CameraView>
       {colorData && (
-        <View style={{ padding: 10, alignItems: 'center' }}>
-          <Text>Detected Color: {colorData.color_name}</Text>
-          <Text>Family: {colorData.color_family}</Text>
-        </View>
-      )}
-      {photo && (
-        <View style={styles.videoContainer}>
-          <Image
-            source={{ uri: photo }}
-            style={styles.videoPreview}
-            resizeMode="contain"
-          />
-        </View>
-      )}
+  <View style={styles.colorInfo}>
+    <View style={styles.colorBox}>
+      <Text style={styles.boxLabel}>Name:</Text>
+      <Text style={styles.boxValue}>{colorData.color_name}</Text>
+    </View>
+
+    <View style={styles.colorBox}>
+      <Text style={styles.boxLabel}>Color Family:</Text>
+      <Text style={styles.boxValue}>{colorData.color_family}</Text>
+    </View>
+  </View>
+)}
+     
     </SafeAreaView>
   );
 }
@@ -261,17 +271,12 @@ const styles = StyleSheet.create({
   flipButton: {
     paddingHorizontal: "5%",
   },
-  backButtonContainer: {
-    flex: 1, // Top section for back button
-    justifyContent: "flex-start",
-    alignItems: "flex-start",
-    flexDirection: "row",
-    padding: "4%",
-  },
+
   controlLayout: {
     flexDirection: "row",
     alignItems: "center",
     width: "100%",
+    marginBottom:'10',
   },
   recordButtonContainer: {
     flex: 1,
@@ -303,6 +308,68 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     color: "#333",
   },
+  topBar: {
+    position: 'absolute',
+    top: 40,
+    left: 20,
+    zIndex: 10,
+  },
+  backText: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: 'black',
+  },
+  colorInfo: {
+    backgroundColor: '#717171',
+    marginHorizontal: 20,
+    marginTop: 20,
+    marginBottom: 30,
+    padding: 1,
+    borderRadius: 12,
+    alignItems: 'center',
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    color: '#fff',
+  },
+  
+  controlButton: {
+  backgroundColor: '#000',
+  paddingVertical: 12,
+  paddingHorizontal: 24,
+  borderRadius: 8,
+  alignSelf: 'center',
+  marginTop: 16,
+},
+colorBox: {
+  borderWidth: 2,
+  borderColor: '#000',
+  borderRadius: 10,
+  paddingVertical: 8,
+  paddingHorizontal: 16,
+  marginVertical: 8,
+  backgroundColor: '#fff',
+  alignItems: 'center',
+  minWidth: '80%',
+},
+  buttonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  boxLabel: {
+    color: 'Black',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  boxValue: {
+    color: 'Black',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  
 });
  
 export default LiveColorDetection;

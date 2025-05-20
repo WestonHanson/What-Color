@@ -338,7 +338,6 @@ const FolderContentsScreen = ({ route }) => {
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.header}><Image source={Wardrobe} style={styles.Wardrobe} /> My {folderName} </Text>
-      
       {folderName === "Outfits" ? (
         // FlatList if user is in Outfits folder (Adds outfit name before outfits)
         <FlatList
@@ -347,6 +346,8 @@ const FolderContentsScreen = ({ route }) => {
           renderItem={({ item }) => (
             <View style={styles.groupContainer}>
               <Text style={styles.groupHeader}>{item.folder}</Text>
+              <Text style={styles.horizontalScrollHint}>⇠ Swipe to see more ⇢</Text>
+
               <FlatList
                 data={item.images}
                 keyExtractor={(img) => img.key}
@@ -354,6 +355,8 @@ const FolderContentsScreen = ({ route }) => {
                 horizontal
                 showsHorizontalScrollIndicator={false}
               />
+
+              
 
               {item.description && (
                 <View style={styles.descriptionBox}>
@@ -529,6 +532,19 @@ const styles = StyleSheet.create({
     fontWeight:"bold",
     marginBottom: 50,
   },
+  descriptionBox: {
+    backgroundColor: '#D3D3D3',
+    borderRadius: 12,
+    padding: 12,
+    marginHorizontal: 12,
+    marginTop: 10,
+    marginBottom: 8,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+  },
   descriptionText: {
     fontSize: 14,
     color: '#444',
@@ -539,15 +555,38 @@ const styles = StyleSheet.create({
   },
   deleteButton: {
     backgroundColor: '#000',
-    padding: 6,
-    borderRadius: 6,
-    marginHorizontal: 8,
-    marginBottom: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    marginHorizontal: 12,
+    marginBottom: 16,
     alignItems: 'center',
   },
+  
   deleteButtonText: {
     color: '#fff',
     fontWeight: '600',
+  },
+  descriptionLabel: {
+    fontWeight: 'bold',
+    fontSize: 14,
+    color: '#333',
+    marginBottom: 4,
+  },
+  descriptionText: {
+    fontSize: 14,
+    color: '#000',
+    lineHeight: 18,
+    marginBottom: 8,
+    
+  },
+  horizontalScrollHint: {
+    textAlign: 'center',
+    fontSize: 12,
+    color: '#000',
+    marginTop: 4,
+    marginBottom: 4,
+    fontWeight: 'bold',
   },
 });
 

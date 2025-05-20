@@ -12,7 +12,7 @@ import * as FileSystem from 'expo-file-system';
 import { useIsFocused } from '@react-navigation/native';
 
 
-import match from '../assets/match.jpg'; // Path to match icon
+import match from '../assets/match.png'; // Path to match icon
 
 export default function ColorDetectionPage() {
   // Page after uploading an image from home page
