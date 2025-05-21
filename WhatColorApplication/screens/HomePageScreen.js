@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal } from 'react-native';
+import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal, SafeAreaView } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 // import * as ImagePicker from 'expo-image-picker';
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
@@ -11,147 +11,60 @@ import match from '../assets/match.png'; // Path to match icon
 import axios from 'axios';
 import Wardrobe from '../assets/Wardrobe.png';
 
+import CustomHeader  from './CustomHeader';
+import NavBar from './NavBar';
+
+import HomeIcon from '../assets/wc-icon.png';
+import HomeInactiveIcon from '../assets/wc-inactive-icon.png';
+import WardrobeIcon from '../assets/Wardrobe.png';
+import MatchIcon from '../assets/match.png';
+
 export default function HomePageScreen() {
-    const navigation = useNavigation(); // Initialize navigation
-    const [selectedImage, setSelectedImage] = useState(null);
-    const [globalEmail, setGlobalEmail] = useState('') // User password state
-    const [globalPassword, setGlobalPassword] = useState('') // User email state
+  const [selectedImage, setSelectedImage] = useState(null);
 
-    // On load the app with fetch the secure email and password
-    useEffect(() => {
-    const fetchEmailPassword = async () => {
-        try {
-            const email = await SecureStore.getItemAsync('mySecretKey1');
-            const password = await SecureStore.getItemAsync('mySecretKey2');
-            setGlobalEmail(email);
-            setGlobalPassword(password);
-        }catch (error) {
-            console.error('Error retrieving secret:', error);
-            }
-    };
-    fetchEmailPassword();
-    }, []);
+  useEffect(() => {
+    (async () => {
+      try {
+        await SecureStore.getItemAsync('mySecretKey1');
+        await SecureStore.getItemAsync('mySecretKey2');
+      } catch (e) {
+        console.error('SecureStore error', e);
+      }
+    })();
+  }, []);
 
-    const handleImageSelected = (uri) => {
-        setSelectedImage(uri);
-        // Handle the selected image URI as needed
-    };
 
-    return (
-        <View style={styles.container}>
-            {/* Header */}
-            <View style={styles.header}>
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <CustomHeader showLogo showMenuIcon={true} showHelp={true} />
 
-                {/* Logo */}
-                <TouchableOpacity onPress={() => navigation.navigate('Home')}>
-            <View style={styles.logoContainer}>
-                <Image source={logo} style={styles.logo} />
-                <View style={styles.logoLine}></View>
-            </View>
-                </TouchableOpacity>
-            </View>
+      <View style={styles.content}>
+        <ImageButton
+          detectColors
+          onImageSelected={(uri) => setSelectedImage(uri)}
+        />
+        <Text style={styles.uploadText}>Upload Image</Text>
+      </View>
 
-            {/* Upload Button */}
-            <View style={styles.uploadContainer}>
-                <ImageButton detectColors={true} onImageSelected={handleImageSelected} />
-                <Text style={styles.uploadtesxt}>Upload Image</Text>
-            </View>
-
-            {/* Footer */}
-            <View style={styles.footer}>
-                <TouchableOpacity 
-                    onPress={() => navigation.navigate('Wardrobe')}
-                    style={styles.footerItem}
-                    >
-                    <Image source={Wardrobe} style={styles.Wardrobe} />
-                    <Text style={styles.uploadtesxt}>Wardrobe</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity 
-                    onPress={() => navigation.navigate('Build Outfit')}
-                    style={styles.footerItem}
-                    >
-                    <Image source={match} style={styles.matchIcon} />
-                    <Text style={styles.uploadtesxt}>Build Outfit</Text>
-                </TouchableOpacity>
-            </View>
-        </View>
-    );
-    
+      <NavBar />
+    </SafeAreaView>
+  );
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#fff',
-        justifyContent: 'space-between',
-    },
-    logoContainer: {
-        flex: 1,
-        alignItems: 'center',
-    },
-    logo: {
-    width: 90,
-    height: 90,
-    resizeMode: 'contain',
-    },
-    logoLine: {
-        marginTop: 5,
-        borderBottomWidth: 1,
-        borderBottomColor: '#000',
-        width: '80%',
-      },
-    hamburger: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        color: '#000',
-    },
-    uploadContainer: {
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
-    uploadButton: {
-       //backgroundColor: '#000',
-        padding: 10,
-        borderRadius:8,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    uploadIcon: {
-        width: 44,
-        height: 44,
-    },
-    uploadText: {
-        marginTop: 10,
-        fontSize: 16,
-        color: '#555',
-    },
-    footer: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        paddingHorizontal: 30,
-        paddingVertical: 10,
-    },
-    footerItem: {
-        alignItems: 'center', // Centers the icon and text within each item
-        justifyContent: 'center', // Centers the content vertically
-        // flex: 1, // Ensures the footer items take up equal space
-    },
-    Wardrobe: {
-        width: 44,
-        height: 44,
-        // marginRight: 225,
-        marginBottom: 5,
-    },
-    matchIcon: {
-        width: 44,
-        height: 44,
-        marginBottom: 5,
-    },
-    uploadtesxt: {
-        fontWeight: 'bold',
-        // flex:'center',
-        textAlign: 'center',
-    },
+  safeArea: {
+    flex: 1, backgroundColor: '#fff',
+  },
+  content: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+  },
+  uploadText: {
+    marginTop: 12,
+    fontSize: 16,
+    color: '#555',
+    fontWeight: '600',
+  },
 });
