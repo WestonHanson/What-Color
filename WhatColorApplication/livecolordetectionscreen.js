@@ -202,12 +202,28 @@ const LiveColorDetection = () =>{
         
       >
         <TouchableOpacity style={styles.topBar} onPress={() => navigation.goBack()}>
-  <Text style={styles.backText}>← Back</Text>
-</TouchableOpacity>
+          <Text style={styles.backText}>← Back</Text>
+        </TouchableOpacity>
+
+        {colorData && (
+          <View style={styles.colorInfo}>
+            <View style={styles.colorBox}>
+              <Text style={styles.boxLabel}>Name:</Text>
+              <Text style={styles.boxValue}>{colorData.color_name}</Text>
+            </View>
+
+            <View style={styles.colorBox}>
+              <Text style={styles.boxLabel}>Color Family:</Text>
+              <Text style={styles.boxValue}>{colorData.color_family}</Text>
+            </View>
+          </View>
+        )}
+
+        <View style={styles.plusOverlay}>
+          <Text style={styles.plusText}>+</Text>
+        </View>
 
         <View style={styles.controlLayout}>
-        
-
           <View style={styles.recordButtonContainer}>
             <TouchableOpacity
               style={styles.controlButton}
@@ -222,19 +238,6 @@ const LiveColorDetection = () =>{
           </View>
         </View>
       </CameraView>
-      {colorData && (
-  <View style={styles.colorInfo}>
-    <View style={styles.colorBox}>
-      <Text style={styles.boxLabel}>Name:</Text>
-      <Text style={styles.boxValue}>{colorData.color_name}</Text>
-    </View>
-
-    <View style={styles.colorBox}>
-      <Text style={styles.boxLabel}>Color Family:</Text>
-      <Text style={styles.boxValue}>{colorData.color_family}</Text>
-    </View>
-  </View>
-)}
      
     </SafeAreaView>
   );
@@ -271,7 +274,6 @@ const styles = StyleSheet.create({
   flipButton: {
     paddingHorizontal: "5%",
   },
-
   controlLayout: {
     flexDirection: "row",
     alignItems: "center",
@@ -296,6 +298,19 @@ const styles = StyleSheet.create({
   },
   recordingButton: {
     backgroundColor: "red", 
+  },
+  plusOverlay: {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: [{ translateX: -24 }, { translateY: -24 }], // half of icon size
+    zIndex: 10,
+  },
+  plusText: {
+    fontSize: 48,
+    color: 'rgba(255, 255, 255, 0.6)',
+    textAlign: 'center',
+    lineHeight: 48, // to center the text vertically
   },
   loadingContainer: {
     flex: 1,

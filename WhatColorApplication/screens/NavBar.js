@@ -47,7 +47,7 @@ export default function FooterNav() {
                     styles.footerIcon,
                     label === 'Home'
                     ? {} 
-                    : isActive ? { tintColor: '#000'} : { tintColor: '#666666' },
+                    : isActive ? null : null,
                 ]}
             />
             <Text style={[styles.footerText, isActive && styles.footerTextActive]}>

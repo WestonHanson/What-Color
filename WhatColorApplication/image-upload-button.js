@@ -64,23 +64,10 @@ const ImageButton = ({ detectColors, setImageUri  }) => {
     return(
         <View style={{ alignItems: 'center'}}>
             
-            {/* "+" button code
-                <TouchableOpacity 
-                onPress={cameraDecisionButton}
-                style={styles.uploadButton}
-                >
-                <Text style={styles.iconStyle}>+</Text>
-            </TouchableOpacity> */}
-
             {/* Replace the round "+" button with the upload icon */}
             <TouchableOpacity onPress={cameraDecisionButton} style={styles.uploadButton}>
                 <Image source={uploadIcon} style={styles.uploadIcon} />
             </TouchableOpacity>
-
-            {/* <View style={styles.uploadContainer}>
-                <ImageButton detectColors={true} onImageSelected={handleImageSelected} />
-                <Text style={styles.uploadtesxt}>Upload Image</Text>
-            </View> */}
 
             {/* Modal for Camera Selection */}
             <Modal
@@ -91,11 +78,11 @@ const ImageButton = ({ detectColors, setImageUri  }) => {
             >
                 <View style={styles.modalOverlay}>
                     <View style={styles.modalView}>
+                        <TouchableOpacity style={styles.buttonLiveColor} onPress={liveColorDetection}>
+                            <Text style={styles.buttonLiveColorText}>Live Camera Detection</Text>
+                        </TouchableOpacity>
                         <TouchableOpacity style={styles.button} onPress={openCamera}>
                             <Text>Open Camera</Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity style={styles.buttonLiveColor} onPress={liveColorDetection}>
-                            <Text>Live Camera Detection</Text>
                         </TouchableOpacity>
                         <TouchableOpacity style={styles.button} onPress={pickImage}>
                             <Text>Open Camera Roll</Text>
@@ -149,8 +136,14 @@ const styles = StyleSheet.create({
         padding: 12,
         borderRadius: 10,
         alignItems: 'center',
-        backgroundColor: '#C6373C',
+        backgroundColor: '#f1f1f1',
         marginVertical: 5,
+    },
+    buttonLiveColorText: {
+        fontStyle: 'italic',
+        fontWeight: '400', // optional if you want some boldness
+        color: '#000',     // or any desired text color
+        fontSize: 14,
     },
     buttonText: {
         fontSize: 16,
