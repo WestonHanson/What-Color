@@ -7,7 +7,7 @@ import * as SecureStore from 'expo-secure-store'; // For secure password and ema
 import ImageButton from '../image-upload-button';
 import logo from '../assets/wclogo.png';
 import folderIcon from '../assets/foldericon.png'; // Path to folder icon
-import match from '../assets/match.jpg'; // Path to match icon
+import match from '../assets/match.png'; // Path to match icon
 import axios from 'axios';
 import Wardrobe from '../assets/Wardrobe.png';
 
