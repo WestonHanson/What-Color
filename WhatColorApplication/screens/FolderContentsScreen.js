@@ -359,7 +359,7 @@ const FolderContentsScreen = ({ route }) => {
                 <View style={styles.descriptionBox}>
                   <Text style={styles.descriptionLabel}>Match:</Text>
                   <Text style={styles.descriptionText}>
-                    {item.description.match || "N/A"}
+                    {item.description.match ? 'Yes' : 'No' || "N/A"}
                   </Text>
                   <Text style={styles.descriptionLabel}>Reason:</Text>
                   <Text style={styles.descriptionText}>
