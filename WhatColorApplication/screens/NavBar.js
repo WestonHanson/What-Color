@@ -10,15 +10,14 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Import icons
-import HomeIcon from '../assets/wc-inactive-icon.png';
-import HomeIconActive from '../assets/wc-icon.png'; // Active version for Home
-import WardrobeIcon from '../assets/Wardrobe.png';
+import HomeIcon from '../assets/home.png';
+import WardrobeIcon from '../assets/wardrobe.png';
 import MatchIcon from '../assets/match.png';
 
 const navButtons = [
-  { label: 'Wardrobe', icon: WardrobeIcon, screen: 'Wardrobe' },
   { label: 'Home', icon: HomeIcon, screen: 'Home' },
   { label: 'Build Outfit', icon: MatchIcon, screen: 'Build Outfit' },
+  { label: 'Wardrobe', icon: WardrobeIcon, screen: 'Wardrobe' },
 ];
 
 export default function FooterNav() {
@@ -26,14 +25,10 @@ export default function FooterNav() {
   const route = useRoute();
   const insets = useSafeAreaInsets();
 
-  return (
+   return (
     <View style={[styles.footer, { paddingBottom: insets.bottom || 12 }]}>
       {navButtons.map(({ label, icon, screen }) => {
         const isActive = route.name === screen;
-        const imageSource =
-          label === 'Home'
-            ? (isActive ? HomeIconActive : HomeIcon)
-            : icon;
         return (
           <TouchableOpacity
             key={label}
@@ -42,6 +37,7 @@ export default function FooterNav() {
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
             <Image
+<<<<<<< Updated upstream
                 source={imageSource}
                 style={[
                     styles.footerIcon,
@@ -49,10 +45,19 @@ export default function FooterNav() {
                     ? {} 
                     : isActive ? { tintColor: '#000'} : { tintColor: '#666666' },
                 ]}
+=======
+              source={icon}
+              style={[
+                styles.footerIcon,
+                isActive ? styles.footerIconActive : { tintColor: '#666666' },
+              ]}
+>>>>>>> Stashed changes
             />
             <Text style={[styles.footerText, isActive && styles.footerTextActive]}>
               {label}
             </Text>
+            {/* little dot under active tab */}
+            {isActive && <View style={styles.activeDot} />}
           </TouchableOpacity>
         );
       })}
@@ -89,6 +94,13 @@ const styles = StyleSheet.create({
   },
   footerTextActive: {
     color: '#000',
-    fontWeight: '600',
+    fontWeight: '700',
+  },
+  activeDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#000',
+    marginTop: 4,
   },
 });

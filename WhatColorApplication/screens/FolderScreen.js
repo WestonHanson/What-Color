@@ -15,11 +15,9 @@ import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from 'expo-secure-store';
 import logo from "../assets/wclogo.png";
-import Wardrobe from '../assets/Wardrobe.png';
+import Wardrobe from '../assets/wardrobe.png';
 import NavBar from './NavBar';
-import WardrobeIcon from '../assets/Wardrobe.png';
-import HomeIcon from '../assets/wc-icon.png';
-import MatchIcon from '../assets/match.png';
+
 import CustomHeader from './CustomHeader';
 
 const FolderScreen = () => {

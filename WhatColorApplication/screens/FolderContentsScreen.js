@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image, FlatList, StyleSheet, Dimensions, ActivityIndicator, TouchableOpacity, SafeAreaView, Alert } from 'react-native';
-import Wardrobe from '../assets/Wardrobe.png'; // Path to folder icon
+import Wardrobe from '../assets/wardrobe.png'; // Path to folder icon
 import { useNavigation } from "@react-navigation/native";
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
 

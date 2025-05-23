@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import logo from '../assets/wclogo.png';
-import WardrobeIcon from '../assets/Wardrobe.png';
+import WardrobeIcon from '../assets/wardrobe.png';
 import UploadIcon from '../assets/upload-icon.png';
 import MatchIcon from '../assets/match.png';
 import SaveIcon from '../assets/Savebutton.png';
