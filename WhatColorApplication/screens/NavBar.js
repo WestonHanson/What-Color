@@ -37,21 +37,13 @@ export default function FooterNav() {
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
             <Image
-<<<<<<< Updated upstream
-                source={imageSource}
+                source={icon}
                 style={[
                     styles.footerIcon,
                     label === 'Home'
                     ? {} 
-                    : isActive ? { tintColor: '#000'} : { tintColor: '#666666' },
+                    : isActive ? null : null,
                 ]}
-=======
-              source={icon}
-              style={[
-                styles.footerIcon,
-                isActive ? styles.footerIconActive : { tintColor: '#666666' },
-              ]}
->>>>>>> Stashed changes
             />
             <Text style={[styles.footerText, isActive && styles.footerTextActive]}>
               {label}
