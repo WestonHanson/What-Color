@@ -54,7 +54,6 @@ export default function ColorDetectionPage() {
   const [comparisonprocessingAlert, setComparisonprocessingAlert] = useState(false); // Tracks if processing of color algorithm failed or not
   const [comparisonprocessingAlertMessage, setComparisonprocessingAlertMessage] = useState(''); // Sets error message of color algoithm alert
 
-  const Compare_Outfit_API_URL = "https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/compare";
   const Save_Outfit_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/upload";
   const Detect_color_API = 'https://61qxaz5014.execute-api.us-east-1.amazonaws.com/prod/detect'; //AWS API URL for detecting colors
   const Color_Alorithm_API_URL = "https://sxm5qaamv3.execute-api.us-east-1.amazonaws.com/test/color-algorithm";
@@ -78,27 +77,6 @@ export default function ColorDetectionPage() {
     }
   }, [isFocused]);
 
-  // useEffect(() => {
-  //   setCoordinates([]);
-  //   setImageUriFirst(null);
-  //   setImageUriSecond(null);
-  //   setImageUriThird(null);
-  //   setImageUriFourth(null);
-  //   setImageUriFifth(null);
-  //   setImageES6Map(new Map());
-  //   setComparisonData('');
-  //   setComparisonProcessing(false);
-  //   setSavingOutfit(false);
-  // }, []);
-
-  // Function that gets the coordinates from where user clicks on uploaded image
-  // const getClickCoordinate = (event, imageURL) => {
-  //   const { locationX, locationY } = event.nativeEvent;
-  //   const newCoordinate = { x: parseFloat(locationX.toFixed(0)), y: parseFloat(locationY.toFixed(0)) };
-  //   console.log(`Clicked at: (${locationX.toFixed(0)}, ${locationY.toFixed(0)})`);
-  //   setCoordinates(prevCoordinates => [...prevCoordinates, newCoordinate]);
-  //   handleAddCoordinates(imageURL, newCoordinate);
-  // };
 
   const getClickCoordinate = (event, imageURL) => {
     const { locationX, locationY } = event.nativeEvent;
@@ -290,6 +268,7 @@ export default function ColorDetectionPage() {
   };
 
   const handleAddCoordinates = (imageURL, newCoordinates) => {
+    console.log("Adding coordinates for image:", imageURL, "Coordinates:", newCoordinates);
     setImageES6Map((previousMap) => {
       // Copy the previous map to avoid mutation
       const newMap = new Map(previousMap);
@@ -657,13 +636,58 @@ export default function ColorDetectionPage() {
                 <View style={styles.imageOneContainer}>
                   {imageUriFirst ? (
                     <>
-                      <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriFirst)}>
-                        <Image
-                          source={{ uri: imageUriFirst }}
-                          style={styles.imageOne}
-                          onLoad={() => handleAddImage(imageUriFirst)}
-                        />
-                      </TouchableOpacity>
+                      <View style={{ position: 'relative' }}>
+                        <TouchableOpacity onPress={(event) => {
+                          // Clear previous coordinates for this image so only the latest is shown
+                          setImageES6Map(prevMap => {
+                            const newMap = new Map(prevMap);
+                            newMap.set(imageUriFirst, []); // Clear previous
+                            return newMap;
+                          });
+                          getClickCoordinate(event, imageUriFirst);
+                        }}>
+                          <Image
+                            source={{ uri: imageUriFirst }}
+                            style={styles.imageOne}
+                            onLoad={() => handleAddImage(imageUriFirst)}
+                          />
+                        </TouchableOpacity>
+
+                        {/* Show highlight circle at the correct position */}
+                        {imageES6Map && imageES6Map.has(imageUriFirst) && (() => {
+                          const coords = imageES6Map.get(imageUriFirst);
+                          // Always use the last coordinate (most recent click)
+                          const last = coords && coords.length > 0 ? coords[coords.length - 1] : null;
+                          if (last && (last.x !== 0 || last.y !== 0)) {
+                            // Calculate scale between original and displayed image
+                            const displayWidth = styles.imageOne.width;
+                            const displayHeight = styles.imageOne.height;
+                            const origWidth = originalImageDimensions.width;
+                            const origHeight = originalImageDimensions.height;
+                            let scaleX = 1, scaleY = 1;
+                            if (origWidth && origHeight) {
+                              scaleX = displayWidth / origWidth;
+                              scaleY = displayHeight / origHeight;
+                            }
+                            // Position the circle using scaled coordinates
+                            const left = last.x * scaleX - 15;
+                            const top = last.y * scaleY + 30;
+                            return (
+                              <View
+                                style={[
+                                  styles.highlightCircle,
+                                  {
+                                    top,
+                                    left,
+                                  },
+                                ]}
+                              />
+                            );
+                          }
+                          return null;
+                        })()}
+                      </View>
+
                       {imageLabelMap.has(imageUriFirst) && (
                         <Text style={styles.labelText}>{imageLabelMap.get(imageUriFirst)}</Text>
                       )}
@@ -702,13 +726,56 @@ export default function ColorDetectionPage() {
               <View>
                 {imageUriSecond ? (
                   <>
-                    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriSecond)}>
-                      <Image
-                        source={{ uri: imageUriSecond }}
-                        style={styles.imageOne}
-                        onLoad={() => handleAddImage(imageUriSecond)}
-                      />
-                    </TouchableOpacity>
+                    <View style={{ position: 'relative' }}>
+                      <TouchableOpacity onPress={(event) => {
+                        setImageES6Map(prevMap => {
+                          const newMap = new Map(prevMap);
+                          newMap.set(imageUriSecond, []); // Clear previous
+                          return newMap;
+                        });
+                        getClickCoordinate(event, imageUriSecond);
+                      }}>
+                        <Image
+                          source={{ uri: imageUriSecond }}
+                          style={styles.imageOne}
+                          onLoad={() => handleAddImage(imageUriSecond)}
+                        />
+                      </TouchableOpacity>
+
+                      {/* Show highlight circle at the correct position */}
+                      {imageES6Map && imageES6Map.has(imageUriSecond) && (() => {
+                        const coords = imageES6Map.get(imageUriSecond);
+                        const last = coords && coords.length > 0 ? coords[coords.length - 1] : null;
+                        if (last && (last.x !== 0 || last.y !== 0)) {
+                          // Calculate scale between original and displayed image
+                          const displayWidth = styles.imageOne.width;
+                          const displayHeight = styles.imageOne.height;
+                          const origWidth = originalImageDimensions.width;
+                          const origHeight = originalImageDimensions.height;
+                          let scaleX = 1, scaleY = 1;
+                          if (origWidth && origHeight) {
+                            scaleX = displayWidth / origWidth;
+                            scaleY = displayHeight / origHeight;
+                          }
+                          // Position the circle using scaled coordinates
+                          const left = last.x * scaleX - 15;
+                          const top = last.y * scaleY + 30; // <-- Fix: remove "+ 30"
+                          return (
+                            <View
+                              style={[
+                                styles.highlightCircle,
+                                {
+                                  top,
+                                  left,
+                                },
+                              ]}
+                            />
+                          );
+                        }
+                        return null;
+                      })()}
+                    </View>
+
                     {imageLabelMap.has(imageUriSecond) && (
                       <Text style={styles.labelText}>{imageLabelMap.get(imageUriSecond)}</Text>
                     )}
@@ -746,13 +813,52 @@ export default function ColorDetectionPage() {
               <View>
                 {imageUriThird ? (
                   <>
-                    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriThird)}>
-                      <Image
-                        source={{ uri: imageUriThird }}
-                        style={styles.imageOne}
-                        onLoad={() => handleAddImage(imageUriThird)}
-                      />
-                    </TouchableOpacity>
+                    <View style={{ position: 'relative' }}>
+                      <TouchableOpacity onPress={(event) => {
+                        setImageES6Map(prevMap => {
+                          const newMap = new Map(prevMap);
+                          newMap.set(imageUriThird, []);
+                          return newMap;
+                        });
+                        getClickCoordinate(event, imageUriThird);
+                      }}>
+                        <Image
+                          source={{ uri: imageUriThird }}
+                          style={styles.imageOne}
+                          onLoad={() => handleAddImage(imageUriThird)}
+                        />
+                      </TouchableOpacity>
+                      {imageES6Map && imageES6Map.has(imageUriThird) && (() => {
+                        const coords = imageES6Map.get(imageUriThird);
+                        const last = coords && coords.length > 0 ? coords[coords.length - 1] : null;
+                        if (last && (last.x !== 0 || last.y !== 0)) {
+                          const displayWidth = styles.imageOne.width;
+                          const displayHeight = styles.imageOne.height;
+                          const origWidth = originalImageDimensions.width;
+                          const origHeight = originalImageDimensions.height;
+                          let scaleX = 1, scaleY = 1;
+                          if (origWidth && origHeight) {
+                            scaleX = displayWidth / origWidth;
+                            scaleY = displayHeight / origHeight;
+                          }
+                          const left = last.x * scaleX - 15;
+                          const top = last.y * scaleY + 30;
+                          return (
+                            <View
+                              style={[
+                                styles.highlightCircle,
+                                {
+                                  top,
+                                  left,
+                                },
+                              ]}
+                            />
+                          );
+                        }
+                        return null;
+                      })()}
+                    </View>
+
                     {imageLabelMap.has(imageUriThird) && (
                       <Text style={styles.labelText}>{imageLabelMap.get(imageUriThird)}</Text>
                     )}
@@ -790,13 +896,52 @@ export default function ColorDetectionPage() {
               <View>
                 {imageUriFourth ? (
                   <>
-                    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriFourth)}>
-                      <Image
-                        source={{ uri: imageUriFourth }}
-                        style={styles.imageOne}
-                        onLoad={() => handleAddImage(imageUriFourth)}
-                      />
-                    </TouchableOpacity>
+                    <View style={{ position: 'relative' }}>
+                      <TouchableOpacity onPress={(event) => {
+                        setImageES6Map(prevMap => {
+                          const newMap = new Map(prevMap);
+                          newMap.set(imageUriFourth, []);
+                          return newMap;
+                        });
+                        getClickCoordinate(event, imageUriFourth);
+                      }}>
+                        <Image
+                          source={{ uri: imageUriFourth }}
+                          style={styles.imageOne}
+                          onLoad={() => handleAddImage(imageUriFourth)}
+                        />
+                      </TouchableOpacity>
+                      {imageES6Map && imageES6Map.has(imageUriFourth) && (() => {
+                        const coords = imageES6Map.get(imageUriFourth);
+                        const last = coords && coords.length > 0 ? coords[coords.length - 1] : null;
+                        if (last && (last.x !== 0 || last.y !== 0)) {
+                          const displayWidth = styles.imageOne.width;
+                          const displayHeight = styles.imageOne.height;
+                          const origWidth = originalImageDimensions.width;
+                          const origHeight = originalImageDimensions.height;
+                          let scaleX = 1, scaleY = 1;
+                          if (origWidth && origHeight) {
+                            scaleX = displayWidth / origWidth;
+                            scaleY = displayHeight / origHeight;
+                          }
+                          const left = last.x * scaleX - 15;
+                          const top = last.y * scaleY + 30;
+                          return (
+                            <View
+                              style={[
+                                styles.highlightCircle,
+                                {
+                                  top,
+                                  left,
+                                },
+                              ]}
+                            />
+                          );
+                        }
+                        return null;
+                      })()}
+                    </View>
+
                     {imageLabelMap.has(imageUriFourth) && (
                       <Text style={styles.labelText}>{imageLabelMap.get(imageUriFourth)}</Text>
                     )}
@@ -834,13 +979,52 @@ export default function ColorDetectionPage() {
               <View>
                 {imageUriFifth ? (
                   <>
-                    <TouchableOpacity onPress={(event) => getClickCoordinate(event, imageUriFifth)}>
-                      <Image
-                        source={{ uri: imageUriFifth }}
-                        style={styles.imageOne}
-                        onLoad={() => handleAddImage(imageUriFifth)}
-                      />
-                    </TouchableOpacity>
+                    <View style={{ position: 'relative' }}>
+                      <TouchableOpacity onPress={(event) => {
+                        setImageES6Map(prevMap => {
+                          const newMap = new Map(prevMap);
+                          newMap.set(imageUriFifth, []);
+                          return newMap;
+                        });
+                        getClickCoordinate(event, imageUriFifth);
+                      }}>
+                        <Image
+                          source={{ uri: imageUriFifth }}
+                          style={styles.imageOne}
+                          onLoad={() => handleAddImage(imageUriFifth)}
+                        />
+                      </TouchableOpacity>
+                      {imageES6Map && imageES6Map.has(imageUriFifth) && (() => {
+                        const coords = imageES6Map.get(imageUriFifth);
+                        const last = coords && coords.length > 0 ? coords[coords.length - 1] : null;
+                        if (last && (last.x !== 0 || last.y !== 0)) {
+                          const displayWidth = styles.imageOne.width;
+                          const displayHeight = styles.imageOne.height;
+                          const origWidth = originalImageDimensions.width;
+                          const origHeight = originalImageDimensions.height;
+                          let scaleX = 1, scaleY = 1;
+                          if (origWidth && origHeight) {
+                            scaleX = displayWidth / origWidth;
+                            scaleY = displayHeight / origHeight;
+                          }
+                          const left = last.x * scaleX - 15;
+                          const top = last.y * scaleY + 30;
+                          return (
+                            <View
+                              style={[
+                                styles.highlightCircle,
+                                {
+                                  top,
+                                  left,
+                                },
+                              ]}
+                            />
+                          );
+                        }
+                        return null;
+                      })()}
+                    </View>
+                    
                     {imageLabelMap.has(imageUriFifth) && (
                       <Text style={styles.labelText}>{imageLabelMap.get(imageUriFifth)}</Text>
                     )}
@@ -1124,9 +1308,10 @@ resetButtonContainer: {
       width: 30,
       height: 30,
       borderRadius: 15, 
-      backgroundColor: 'rgba(0, 0, 0, 0.5)', 
+      backgroundColor: 'rgba(0, 255, 0, 0.5)', 
       borderWidth: 2,
       borderColor: 'green',
+      zIndex: 10,
   },
   greenDot: {
       position: 'absolute',
@@ -1248,5 +1433,4 @@ resetButtonContainer: {
       fontSize: 26,
       fontWeight: 'bold',
   },
-    
 });
