@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#000',
+    backgroundColor: '#D55E00',
     marginTop: 4,
   },
 });

@@ -4,11 +4,13 @@ import { DrawerToggleButton } from '@react-navigation/drawer';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import logo from '../assets/wc-splash-light.png';
+import { Ionicons } from '@expo/vector-icons'; 
 
 export default function CustomHeader({
   title = '',
   showLogo = false,
   showMenuIcon = true,
+  showBackButton = false, // optional prop to show back button
   showHelp = false, // optional prop to show help button
 }) {
   const navigation = useNavigation();
@@ -16,7 +18,11 @@ export default function CustomHeader({
   return (
     <SafeAreaView edges={['top']} style={styles.safeArea}>
       <View style={styles.header}>
-        {showMenuIcon ? (
+        {showBackButton ? (
+          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.icon}>
+            <Ionicons name="arrow-back" size={28} color="#333" />
+          </TouchableOpacity>
+        ) : showMenuIcon ? (
           <DrawerToggleButton tintColor="#333" style={styles.icon} />
         ) : (
           <View style={styles.icon} />

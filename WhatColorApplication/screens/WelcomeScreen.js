@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   getStartedButton: {
     width: '80%',
     height: 50,
-    backgroundColor: '#000',
+    backgroundColor: '#009E73',
     borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
