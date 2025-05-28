@@ -30,7 +30,7 @@ export default function HomePageScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <CustomHeader showLogo showMenuIcon={true} showHelp={true} />
+      <CustomHeader showLogo showMenuIcon={true} showHelp={true} helpScreen="Welcome" />
 
       <View style={styles.content}>
         <ImageButton

@@ -236,7 +236,7 @@ export default function BuildOutfitPage() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <CustomHeader title="Build Outfit" showBackButton showHelp={true} />
+      <CustomHeader title="Build Outfit" showMenuIcon showHelp helpScreen="Build Outfit Guide" />
       <ScrollView contentContainerStyle={styles.scroll}>
 
         {/* IMAGE GRID */}
@@ -401,16 +401,23 @@ export default function BuildOutfitPage() {
         </View>
       </Modal>
 
-      {/* ALERT MODAL */}
-      <Modal transparent visible={alertVisible} animationType="fade">
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalBox}>
-            <Text style={styles.modalText}>{saveMessage}</Text>
+      {/* ERROR MODAL */}
+      <Modal
+        transparent
+        visible={alertVisible}
+        animationType="fade"
+        onRequestClose={() => setAlertVisible(false)}
+      >
+        <View style={styles.errorOverlay}>
+          <View style={styles.errorContainer}>
+            <Ionicons name="alert-circle-outline" size={48} color="#D32F2F" />
+            <Text style={styles.errorTitle}>Oops!</Text>
+            <Text style={styles.errorMessage}>{saveMessage}</Text>
             <TouchableOpacity
-              style={[styles.modalBtn, { marginTop: 12 }]}
+              style={styles.errorButton}
               onPress={() => setAlertVisible(false)}
             >
-              <Text>OK</Text>
+              <Text style={styles.errorButtonText}>OK</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -551,4 +558,49 @@ const styles = StyleSheet.create({
   },
 
   modalText:  { fontSize:16, textAlign:'center' },
+   errorOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  errorContainer: {
+    width: '85%',
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    paddingVertical: 24,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+    elevation: 6,              // Android shadow
+    shadowColor: '#000',       // iOS shadow
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+  },
+  errorTitle: {
+    marginTop: 12,
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#D32F2F',
+  },
+  errorMessage: {
+    marginTop: 8,
+    fontSize: 16,
+    textAlign: 'center',
+    color: '#333',
+    lineHeight: 22,
+  },
+  errorButton: {
+    marginTop: 20,
+    backgroundColor: '#D32F2F',
+    borderRadius: 8,
+    width: '100%',
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  errorButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
 });

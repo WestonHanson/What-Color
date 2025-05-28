@@ -12,6 +12,7 @@ export default function CustomHeader({
   showMenuIcon = true,
   showBackButton = false, // optional prop to show back button
   showHelp = false, // optional prop to show help button
+  helpScreen = 'WelcomeScreen',
 }) {
   const navigation = useNavigation();
 
@@ -37,7 +38,7 @@ export default function CustomHeader({
         {showHelp ? (
           <TouchableOpacity
             style={styles.helpButton}
-            onPress={() => navigation.navigate('Welcome')}
+            onPress={() => navigation.navigate(helpScreen)} // <-- use prop here
           >
             <Text style={styles.helpText}>?</Text>
           </TouchableOpacity>
