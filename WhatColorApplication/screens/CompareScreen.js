@@ -392,7 +392,7 @@ export default function BuildOutfitPage() {
               ))}
             </ScrollView>
             <TouchableOpacity
-              style={[styles.modalBtn, { marginTop: 8 }]}
+              style={[styles.modalBtn, { marginTop: 8, width: 120, backgroundColor: '#eee' }]}
               onPress={() => setFolderModalVisible(false)}
             >
               <Text>Cancel</Text>
@@ -534,11 +534,12 @@ const styles = StyleSheet.create({
   },
   modalBtns:   { 
     flexDirection:'row', 
-    justifyContent:'space-between', 
+    justifyContent:'center', 
     width:'100%' 
   },
   modalBtn:    {
-    flex:1,
+    //flex:1,
+    minWidth:80,
     marginHorizontal:4,
     padding:12,
     borderRadius:8,
@@ -581,7 +582,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     fontSize: 20,
     fontWeight: '700',
-    color: '#D32F2F',
+    color: '#D55E00',
   },
   errorMessage: {
     marginTop: 8,
@@ -592,7 +593,7 @@ const styles = StyleSheet.create({
   },
   errorButton: {
     marginTop: 20,
-    backgroundColor: '#D32F2F',
+    backgroundColor: '#D55E00',
     borderRadius: 8,
     width: '100%',
     paddingVertical: 12,
