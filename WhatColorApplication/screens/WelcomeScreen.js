@@ -1,163 +1,138 @@
 import React from 'react';
-// import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity,ScrollView } from 'react-native';
-import { useNavigation } from '@react-navigation/native'; // Import useNavigation
-// Download using this:
-//npm install @react-navigation/native 
-//npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons react-native-async-storage/async-storage
-//npm install @react-navigation/stack
-import logo from '../assets/wclogo.png'; 
-import Wardrobe from '../assets/Wardrobe.png';
-import uploadicon from '../assets/upload-icon.png';
-import match from '../assets/match.jpg';
-import savebutton from '../assets/Savebutton.png';
+import { StyleSheet, Text, View, Image, TouchableOpacity, ScrollView } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
+import logo from '../assets/wclogo.png';
+import WardrobeIcon from '../assets/Wardrobe.png';
+import UploadIcon from '../assets/upload-icon.png';
+import MatchIcon from '../assets/match.png';
+import SaveIcon from '../assets/Savebutton.png';
+
+const features = [
+  {
+    key: 'detect',
+    icon: UploadIcon,
+    title: 'Color Detection',
+    description:
+      'Upload a picture and let our AI detect the main color and color family for you.',
+  },
+  {
+    key: 'build',
+    icon: MatchIcon,
+    title: 'Build Your Outfits',
+    description: 'Compare outfit items and see what matches best.',
+  },
+  {
+    key: 'save',
+    icon: SaveIcon,
+    title: 'Save',
+    description: 'Add your favorite outfits and detections to your wardrobe.',
+  },
+  {
+    key: 'wardrobe',
+    icon: WardrobeIcon,
+    title: 'Wardrobe',
+    description: 'Customize and view everything you’ve saved in one place.',
+  },
+];
+
+function FeatureItem({ icon, title, description }) {
+  return (
+    <View style={styles.featureItem}>
+      <Image source={icon} style={styles.featureIcon} resizeMode="contain" />
+      <View style={styles.featureTextContainer}>
+        <Text style={styles.featureTitle}>{title}</Text>
+        <Text style={styles.featureDescription}>{description}</Text>
+      </View>
+    </View>
+  );
+}
 
 export default function LoginScreen() {
-  const navigation = useNavigation(); // Initialize navigation
+  const navigation = useNavigation();
 
   return (
-
-    <ScrollView style={{ backgroundColor: '#fff' }}>
-    
-      <View style={styles.container}>
-        {/* LOGO */}
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.container}>
         <Image source={logo} style={styles.logo} />
+        <Text style={styles.heading}>Quick Start Guide</Text>
 
-        {/* Welcome Heading */}
-        <Text style={styles.heading}>Welcome to WhatColor!</Text>
-        <Text style={styles.subheading}>Discover Your Colors!</Text>
-        <Text style={styles.guide}>Here is Your Guide Book!</Text>
+        {features.map((item) => (
+          <FeatureItem
+            key={item.key}
+            icon={item.icon}
+            title={item.title}
+            description={item.description}
+          />
+        ))}
 
-      
-        <View style={styles.warimg}>
-          <Image source={uploadicon} style={styles.Wardrobe} />
-          <Text style={styles.detect}>
-            <Text style={{ fontWeight: 'bold' }}>Color Detection: </Text> 
-            Upload a picture and let our AI detect the main color and color family for you.
-          </Text>
-        </View>
-            
-        
-        <View style={styles.warimg}>
-          <Image source={match} style={styles.Wardrobe} />
-          <Text style={styles.build}>
-            <Text style={{ fontWeight: 'bold' }}>Build Your Outfits :</Text> 
-            Compare outfit items and see what matches best. 
-          </Text>
-        </View>
-        
-
-        
-        <View style={styles.warimg}>
-               
-          <Text style={styles.SaveButtonText}>Save</Text>
-      
-          <Text style={styles.save}>
-            <Text style={{ fontWeight: 'bold' }}>Save: </Text>
-            Add your favorite outfits and detections to your wardrobe. 
-          </Text>
-        </View>
-     
-        <View style={styles.warimg}>
-          <Image source={Wardrobe} style={styles.Wardrobe} /> 
-          <Text style={styles.wardrobe}>
-            <Text style={{ fontWeight: 'bold' }}>Wardrobe: </Text>
-           Customize and view everything you’ve saved in one place
-          </Text>
-        </View>
-
-
-      {/* Get Started Button */}
-      <TouchableOpacity style={styles.GetStartedbutton} onPress={() => navigation.navigate('Main')}>
-        <Text style={styles.GetStartedbuttonText}>GET STARTED</Text>
-      </TouchableOpacity>
-
-      </View>
-    </ScrollView>
-      
+        <TouchableOpacity
+          style={styles.getStartedButton}
+          onPress={() => navigation.navigate('Main')}
+        >
+          <Text style={styles.getStartedText}>GET STARTED</Text>
+        </TouchableOpacity>
+      </ScrollView>
+    </SafeAreaView>
   );
-}    
+}
 
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
-    backgroundColor: '#ffff',
+    backgroundColor: '#fff',
+  },
+  container: {
     alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 20,
+    paddingHorizontal: 30,
+    paddingTop: 50,
+    paddingBottom: 30,
   },
   logo: {
-    width: 200, 
-    height: 200, 
-    marginBottom:5,
+    width: 180,
+    height: 180,
+    marginBottom: 15,
   },
   heading: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#000',
+    marginBottom: 25,
   },
-  subheading: {
-    fontSize: 18,
-    color: '#000',
-    marginBottom:20,
-  },
-  warimg: {
+  featureItem: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     marginBottom: 20,
-    gap: 10,
   },
-  guide:{
-    fontSize: 18,
-    color: '#000',
-    marginBottom:20,
-    color:'#000',
-    textDecorationLine:'underline',
+  featureIcon: {
+    width: 40,
+    height: 40,
+    marginRight: 15,
   },
-  detect:{
-    fontSize: 15,
-    color: '#000',
-    marginBottom:20,
+  featureTextContainer: {
+    flex: 1,
   },
-  build:{
-    fontSize: 15,
-    color: '#000',
-    marginBottom:20,  
+  featureTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 4,
   },
-  save:{
-    fontSize: 15,
-    color: '#000',
-    marginBottom:20,
-    marginHorizontal:3,
+  featureDescription: {
+    fontSize: 14,
+    color: '#333',
   },
-  wardrobe:{
-    fontSize: 15,
-    color: '#000',
-    marginBottom:20,
-    marginHorizontal:1,
-  },
-  GetStartedbutton: {
+  getStartedButton: {
     width: '80%',
-    height: 80,
+    height: 50,
+    backgroundColor: '#009E73',
+    borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#000',
-    marginBottom: 20,
+    marginTop: 30,
   },
-  GetStartedbuttonText: {
+  getStartedText: {
     color: '#fff',
     fontSize: 16,
     fontWeight: 'bold',
-  },
-  Wardrobe: {
-    width: 30,
-    height: 30,
-    marginBottom: 5,
-  },
-  savebutton: {
-    width: '20%',
-    height: 40,
-    marginBottom: 5,
   },
 });
