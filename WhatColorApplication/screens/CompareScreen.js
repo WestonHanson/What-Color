@@ -497,24 +497,24 @@ export default function BuildOutfitPage() {
             <View style={styles.modalBox}>
               <Text style={styles.modalTitle}>Choose Image Source</Text>
               <TouchableOpacity
-                style={styles.modalBtn}
+                style={styles.button}
                 onPress={() => {
                   openCamera(cameraSelectionVisible);
                 }}
               >
-                <Text style={styles.modalBtnText}>Take Photo</Text>
+                <Text>Take Photo</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                style={styles.modalBtn}
+                style={styles.button}
                 onPress={() => {
                   pickImageCameraRoll(cameraSelectionVisible);
                   setCameraSelectionVisible(false);
                 }}
               >
-                <Text style={styles.modalBtnText}>Choose from Gallery</Text>
+                <Text>Choose from Gallery</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                style={[styles.modalBtn, { backgroundColor: '#eee' }]}
+                style={[styles.modalBtn, { marginTop: 10, backgroundColor: '#eee' }]}
                 onPress={() => setCameraSelectionVisible(false)}
               >
                 <Text>Cancel</Text>
@@ -662,23 +662,31 @@ export default function BuildOutfitPage() {
 }
 
 const styles = StyleSheet.create({
-  safe:        { flex: 1, backgroundColor: '#fff' },
-  scroll:      { paddingBottom: 24 },
-  grid:        {
+  safe: { 
+    flex: 1, 
+    backgroundColor: '#fff' 
+  },
+  scroll: { 
+    paddingBottom: 24 
+  },
+  grid: {
     flexDirection: 'row',
-    flexWrap:      'wrap',
+    flexWrap: 'wrap',
     justifyContent:'center',
     paddingHorizontal: 16,
-    marginTop:     16,
+    marginTop: 16,
   },
-  slot:        { margin: 8, alignItems: 'center' },
+  slot: { 
+    margin: 8, 
+    alignItems: 'center' 
+  },
   /* wrap image & icons */
   imageContainer: {
     position: 'relative',
     width: '100%',
     //height: '100%',
   },
-  imageWrapper:{ 
+  imageWrapper: { 
     borderWidth: 2, borderColor: '#e0e0e0',
     borderRadius: 8, overflow: 'hidden',
     justifyContent: 'center', alignItems: 'center',
@@ -708,35 +716,54 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 4,
   },
-  placeholder: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  plus:        { fontSize: 24, color: '#888', textAlign: 'center' },
-  slotLabel:   { marginTop: 6, fontSize: 14, fontWeight: '500' },
-  addSlot:     {
+  placeholder: { 
+    flex: 1, 
+    justifyContent: 'center', 
+    alignItems: 'center' 
+  },
+  plus: { 
+    fontSize: 24, 
+    color: '#888', 
+    textAlign: 'center' 
+  },
+  slotLabel: { 
+    marginTop: 6, 
+    fontSize: 14, 
+    fontWeight: '500' 
+  },
+  addSlot: {
     borderStyle: 'dashed',
     justifyContent: 'center'
   },
-
   buildBtn:    {
     marginHorizontal: 16,
     marginVertical: 12,
     backgroundColor: '#0072B2',
     height: 48,
     borderRadius: 8,
-    justifyContent:'center',
-    alignItems:    'center',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  buildText:   { color: '#fff', fontSize: 16, fontWeight: '600' },
-
-  resultBox:   {
+  buildText: {
+    color: '#fff', 
+    fontSize: 16, 
+    fontWeight: '600' 
+  },
+  resultBox: {
     marginHorizontal:16,
-    padding:       12,
+    padding: 12,
     backgroundColor:'#f1f1f1',
-    borderRadius:  8,
+    borderRadius: 8,
   },
-  resultTitle: { fontSize: 16, fontWeight: '700', marginBottom: 4 },
-  bold:        { fontWeight: '600' },
-
-  saveBtn:     {
+  resultTitle: { 
+    fontSize: 16,
+    fontWeight: '700', 
+    marginBottom: 4 
+  },
+  bold: { 
+    fontWeight: '600' 
+  },
+  saveBtn: {
     marginHorizontal: 16,
     backgroundColor: '#009E73',
     height: 48,
@@ -744,10 +771,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  saveText:    { color: '#fff', fontSize: 16, fontWeight: '600' },
-
-  disabledBtn: { opacity: 0.6 },
-
+  saveText: { 
+    color: '#fff', 
+    fontSize: 16, 
+    fontWeight: '600' 
+  },
+  disabledBtn: { 
+    opacity: 0.6 
+  },
   modalOverlay:{ 
     flex:1, backgroundColor:'rgba(0,0,0,0.4)',
     justifyContent:'center', alignItems:'center' 
@@ -759,7 +790,11 @@ const styles = StyleSheet.create({
     padding:20,
     alignItems:'center',
   },
-  modalTitle: { fontSize:18, fontWeight:'700', marginBottom:12 },
+  modalTitle: { 
+    fontSize:18, 
+    fontWeight:'700', 
+    marginBottom:12 
+  },
   modalInput: {
     width: '100%',
     borderWidth:1,
@@ -775,7 +810,6 @@ const styles = StyleSheet.create({
     width:'100%' 
   },
   modalBtn:    {
-    //flex:1,
     minWidth:80,
     marginHorizontal:4,
     padding:12,
@@ -783,9 +817,23 @@ const styles = StyleSheet.create({
     backgroundColor:'#009E73',
     alignItems:'center',
   },
-  modalBtnText:{ fontWeight:'600', color:'#fff' },
-
-  folderList: { width:'100%', maxHeight:150, marginBottom:16 },
+  modalBtnText:{ 
+    fontWeight:'600', 
+    color:'#fff' 
+  },
+  button: {
+    width: '100%', 
+    padding: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+    backgroundColor: '#f1f1f1', // Light gray background for buttons
+    marginVertical: 5,
+  },
+  folderList: { 
+    width:'100%', 
+    maxHeight:150, 
+    marginBottom:16 
+  },
   folderItem:{
     paddingVertical:12,
     paddingHorizontal:16,
@@ -794,8 +842,10 @@ const styles = StyleSheet.create({
     marginBottom:8,
     width:'100%',
   },
-
-  modalText:  { fontSize:16, textAlign:'center' },
+  modalText: {
+    fontSize:16, 
+    textAlign:'center' 
+  },
    errorOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
