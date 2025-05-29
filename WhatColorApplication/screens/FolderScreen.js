@@ -17,9 +17,7 @@ import * as SecureStore from 'expo-secure-store';
 import logo from "../assets/wclogo.png";
 import Wardrobe from '../assets/Wardrobe.png';
 import NavBar from './NavBar';
-import WardrobeIcon from '../assets/Wardrobe.png';
-import HomeIcon from '../assets/wc-icon.png';
-import MatchIcon from '../assets/match.png';
+
 import CustomHeader from './CustomHeader';
 
 const FolderScreen = () => {
@@ -338,7 +336,7 @@ const styles = StyleSheet.create({
     addButton: {
         marginTop: 20,
         padding: 15,
-        backgroundColor: "#000",
+        backgroundColor: "#009E73",
         borderRadius: 5,
         alignItems: "center",
         marginBottom: 25,

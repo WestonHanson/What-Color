@@ -10,8 +10,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Import icons
-import HomeIcon from '../assets/wc-inactive-icon.png';
-import HomeIconActive from '../assets/wc-icon.png'; // Active version for Home
+import HomeIcon from '../assets/home.png';
 import WardrobeIcon from '../assets/Wardrobe.png';
 import MatchIcon from '../assets/match.png';
 
@@ -26,14 +25,10 @@ export default function FooterNav() {
   const route = useRoute();
   const insets = useSafeAreaInsets();
 
-  return (
+   return (
     <View style={[styles.footer, { paddingBottom: insets.bottom || 12 }]}>
       {navButtons.map(({ label, icon, screen }) => {
         const isActive = route.name === screen;
-        const imageSource =
-          label === 'Home'
-            ? (isActive ? HomeIconActive : HomeIcon)
-            : icon;
         return (
           <TouchableOpacity
             key={label}
@@ -42,7 +37,7 @@ export default function FooterNav() {
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
             <Image
-                source={imageSource}
+                source={icon}
                 style={[
                     styles.footerIcon,
                     label === 'Home'
@@ -53,6 +48,8 @@ export default function FooterNav() {
             <Text style={[styles.footerText, isActive && styles.footerTextActive]}>
               {label}
             </Text>
+            {/* little dot under active tab */}
+            {isActive && <View style={styles.activeDot} />}
           </TouchableOpacity>
         );
       })}
@@ -89,6 +86,13 @@ const styles = StyleSheet.create({
   },
   footerTextActive: {
     color: '#000',
-    fontWeight: '600',
+    fontWeight: '700',
+  },
+  activeDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#D55E00',
+    marginTop: 4,
   },
 });

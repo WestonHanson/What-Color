@@ -1,23 +1,16 @@
 import React, { useState, useEffect } from 'react';
+import {
+  SafeAreaView, StyleSheet, View, Text
+} from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity, Alert, Modal, SafeAreaView } from 'react-native';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 // import * as ImagePicker from 'expo-image-picker';
 import * as SecureStore from 'expo-secure-store'; // For secure password and email
 import ImageButton from '../image-upload-button';
-import logo from '../assets/wclogo.png';
-import folderIcon from '../assets/foldericon.png'; // Path to folder icon
-import match from '../assets/match.png'; // Path to match icon
-import axios from 'axios';
-import Wardrobe from '../assets/Wardrobe.png';
+
 
 import CustomHeader  from './CustomHeader';
 import NavBar from './NavBar';
-
-import HomeIcon from '../assets/wc-icon.png';
-import HomeInactiveIcon from '../assets/wc-inactive-icon.png';
-import WardrobeIcon from '../assets/Wardrobe.png';
-import MatchIcon from '../assets/match.png';
 
 export default function HomePageScreen() {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -36,7 +29,7 @@ export default function HomePageScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <CustomHeader showLogo showMenuIcon={true} showHelp={true} />
+      <CustomHeader showLogo showMenuIcon={true} showHelp={true} helpScreen="Welcome" />
 
       <View style={styles.content}>
         <ImageButton

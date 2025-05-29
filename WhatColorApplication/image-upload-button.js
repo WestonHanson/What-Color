@@ -164,27 +164,6 @@ const styles = StyleSheet.create({
         resizeMode: 'contain', 
     },
 
-    // Code if we want to switch back to '+' button
-    // plusButton: {
-    //     width: 70,
-    //     height: 70,
-    //     borderRadius: 70/2,
-    //     borderWidth: 1.5,
-    //     borderColor: 'black',
-    //     justifyContent: 'center',
-    //     alignItems: 'center',
-    //     backgroundColor: '#f1f1f1',
-    //     padding: 0,
-    //     margin: 0
-    // },
-    // iconStyle: {
-    //     color: 'black', // Set icon color to white or your preferred color
-    //     fontSize: 40, // Set icon size if needed
-    //     padding: 0,
-    //     margin: 0,
-    //     textAlign: 'center',
-    //     lineHeight: 44, 
-    // },
 });
 
 export default ImageButton;

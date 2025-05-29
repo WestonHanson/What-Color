@@ -15,6 +15,7 @@ import ColorDetectionScreen from './screens/ColorDetectionScreen';
 import FolderContentsScreen from './screens/FolderContentsScreen';
 import PinScreen from './screens/PinScreen';
 import Livecolordetectionscreen from './livecolordetectionscreen';
+import BuildOutfitGuide from './screens/BuildOutfitGuide';
 
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -50,6 +51,11 @@ function DrawerNavigator() {
       <Drawer.Screen
         name="Quick Start Guide"
         component={WelcomeScreen}
+      />
+      <Drawer.Screen
+        name="Build Outfit Guide"
+        component={BuildOutfitGuide} 
+        options={{ headerShown: false }}
       />
     </Drawer.Navigator>
   );
