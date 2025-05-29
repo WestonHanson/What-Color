@@ -224,6 +224,8 @@ const LiveColorDetection = () =>{
         </View>
 
         <View style={styles.controlLayout}>
+        
+
           <View style={styles.recordButtonContainer}>
             <TouchableOpacity
               style={styles.controlButton}
